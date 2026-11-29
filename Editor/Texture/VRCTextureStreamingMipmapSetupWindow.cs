@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEngine;
 using UnityEditor;
 using System;
@@ -95,7 +96,7 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
     private Vector2 _excludedScroll;
     private string _lastLog = "";
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/Texture/Streaming Mipmap Setup")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Avatar Settings/Texture Streaming Mipmap", false, 4)]
     public static void OpenWindow()
     {
         var window = GetWindow<VRCTextureStreamingMipmapSetupWindow>(WindowTitle);
@@ -104,19 +105,19 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
         window.Show();
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Texture/Streaming Mipmap Setup", false, 31)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Settings/Texture Streaming Mipmap", false, 31)]
     private static void OpenWindowFromHierarchy()
     {
         OpenWindow();
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Texture/Streaming Mipmap Setup", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Settings/Texture Streaming Mipmap", true)]
     private static bool ValidateOpenWindowFromHierarchy()
     {
         return Selection.activeGameObject != null;
     }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Texture/Streaming Mipmap Setup", false, 2101)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Settings/Texture Streaming Mipmap", false, 2101)]
     private static void OpenWindowFromAssets()
     {
         OpenWindow();
@@ -124,11 +125,12 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
 
     private void OnGUI()
     {
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
         _scroll = EditorGUILayout.BeginScrollView(_scroll);
 
-        EditorGUILayout.LabelField("VRC Avatar Toolkit Plus / Streaming Mipmap Setup", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("VRC Avatar Toolkit Plus / ストリーミングミップマップ設定"), EditorStyles.boldLabel);
         EditorGUILayout.HelpBox(
-            "アバターやPrefabで使用されているTexture2Dを検出し、TextureImporter.streamingMipmaps のみをONにします。Generate Mip Maps、Max Texture Size、Compression、Crunch Compression等は変更しません。まずDry Runで解析してください。",
+            L("アバターやPrefabで使用されているTexture2Dを検出し、TextureImporter.streamingMipmaps のみをONにします。Generate Mip Maps、Max Texture Size、Compression、Crunch Compression等は変更しません。まずDry Runで解析してください。"),
             MessageType.Info);
 
         DrawTargetArea();
@@ -146,9 +148,9 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
 
     private void DrawTargetArea()
     {
-        EditorGUILayout.LabelField("対象", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("対象"), EditorStyles.boldLabel);
         EditorGUI.BeginChangeCheck();
-        _targetMode = (TargetMode)EditorGUILayout.EnumPopup("対象モード", _targetMode);
+        _targetMode = (TargetMode)Option(L("対象モード"), _targetMode);
         if (EditorGUI.EndChangeCheck())
         {
             PullCurrentSelection();
@@ -158,30 +160,30 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
         {
             if (_targetMode == TargetMode.選択中のヒエラルキー)
             {
-                EditorGUILayout.LabelField("Hierarchy選択", _hierarchyObjects.Count + " 件");
+                EditorGUILayout.LabelField(L("Hierarchy選択"), _hierarchyObjects.Count + L(" 件"));
                 DrawObjectList(_hierarchyObjects);
             }
             else if (_targetMode == TargetMode.選択中のPrefab)
             {
-                EditorGUILayout.LabelField("Prefab選択", _prefabAssets.Count + " 件");
+                EditorGUILayout.LabelField(L("Prefab選択"), _prefabAssets.Count + L(" 件"));
                 DrawObjectList(_prefabAssets);
             }
             else if (_targetMode == TargetMode.指定フォルダ内Prefab)
             {
-                _folder = (DefaultAsset)EditorGUILayout.ObjectField("対象フォルダ", _folder, typeof(DefaultAsset), false);
+                _folder = (DefaultAsset)EditorGUILayout.ObjectField(L("対象フォルダ"), _folder, typeof(DefaultAsset), false);
             }
             else
             {
-                EditorGUILayout.HelpBox("Project内のTexture2Dを直接すべて走査します。Prefabからの参照検出ではないため、上級者向けです。", MessageType.Warning);
+                EditorGUILayout.HelpBox(L("Project内のTexture2Dを直接すべて走査します。Prefabからの参照検出ではないため、上級者向けです。"), MessageType.Warning);
             }
 
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("現在の選択を取り込む", GUILayout.Width(180)))
+                if (GUILayout.Button(L("現在の選択を取り込む"), GUILayout.Width(180)))
                 {
                     PullCurrentSelection();
                 }
-                if (GUILayout.Button("対象クリア", GUILayout.Width(120)))
+                if (GUILayout.Button(L("対象クリア"), GUILayout.Width(120)))
                 {
                     _hierarchyObjects.Clear();
                     _prefabAssets.Clear();
@@ -195,7 +197,7 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
     {
         if (list.Count == 0)
         {
-            EditorGUILayout.LabelField("なし");
+            EditorGUILayout.LabelField(L("なし"));
             return;
         }
 
@@ -204,7 +206,7 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
             using (new EditorGUILayout.HorizontalScope())
             {
                 EditorGUILayout.ObjectField(list[i], typeof(GameObject), true);
-                if (GUILayout.Button("削除", GUILayout.Width(60)))
+                if (GUILayout.Button(L("削除"), GUILayout.Width(60)))
                 {
                     list.RemoveAt(i);
                     i--;
@@ -215,43 +217,43 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
 
     private void DrawExcludeOptions()
     {
-        EditorGUILayout.LabelField("除外設定", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("除外設定"), EditorStyles.boldLabel);
         using (new EditorGUILayout.VerticalScope("box"))
         {
-            _dryRun = EditorGUILayout.ToggleLeft("Dry Run（変更せず解析のみ）", _dryRun);
-            _includeAlreadyEnabledInTargetList = EditorGUILayout.ToggleLeft("既にStreaming MipmapsがONのTextureも対象一覧に表示", _includeAlreadyEnabledInTargetList);
-            _excludeTexturesWithoutMipmaps = EditorGUILayout.ToggleLeft("MipMap未生成のTextureを除外", _excludeTexturesWithoutMipmaps);
+            _dryRun = EditorGUILayout.ToggleLeft(L("Dry Run（変更せず解析のみ）"), _dryRun);
+            _includeAlreadyEnabledInTargetList = EditorGUILayout.ToggleLeft(L("既にStreaming MipmapsがONのTextureも対象一覧に表示"), _includeAlreadyEnabledInTargetList);
+            _excludeTexturesWithoutMipmaps = EditorGUILayout.ToggleLeft(L("MipMap未生成のTextureを除外"), _excludeTexturesWithoutMipmaps);
 
             EditorGUILayout.Space(4);
-            _excludeSmallTextures = EditorGUILayout.ToggleLeft("小さいTextureを除外", _excludeSmallTextures);
+            _excludeSmallTextures = EditorGUILayout.ToggleLeft(L("小さいTextureを除外"), _excludeSmallTextures);
             using (new EditorGUI.DisabledScope(!_excludeSmallTextures))
             {
-                _smallTextureThreshold = EditorGUILayout.IntField("小型判定しきい値", Mathf.Max(1, _smallTextureThreshold));
-                EditorGUILayout.LabelField("判定", "width <= threshold && height <= threshold");
+                _smallTextureThreshold = EditorGUILayout.IntField(L("小型判定しきい値"), Mathf.Max(1, _smallTextureThreshold));
+                EditorGUILayout.LabelField(L("判定"), L("幅・高さともにしきい値以下"));
             }
 
             EditorGUILayout.Space(4);
-            _excludeSpriteAndNon2D = EditorGUILayout.ToggleLeft("Sprite / 非Texture2D Shapeを除外", _excludeSpriteAndNon2D);
-            _excludeEditorGizmosPaths = EditorGUILayout.ToggleLeft("Editor / Gizmos / UI系フォルダを除外", _excludeEditorGizmosPaths);
+            _excludeSpriteAndNon2D = EditorGUILayout.ToggleLeft(L("Sprite / 非Texture2D Shapeを除外"), _excludeSpriteAndNon2D);
+            _excludeEditorGizmosPaths = EditorGUILayout.ToggleLeft(L("Editor / Gizmos / UI系フォルダを除外"), _excludeEditorGizmosPaths);
             using (new EditorGUI.DisabledScope(!_excludeEditorGizmosPaths))
             {
-                EditorGUILayout.LabelField("除外パスキーワード（1行1件）");
+                EditorGUILayout.LabelField(L("除外パスキーワード（1行1件）"));
                 _excludePathKeywords = EditorGUILayout.TextArea(_excludePathKeywords, GUILayout.MinHeight(70));
             }
 
             EditorGUILayout.Space(4);
-            _excludeNameKeywords = EditorGUILayout.ToggleLeft("名前キーワードで除外", _excludeNameKeywords);
+            _excludeNameKeywords = EditorGUILayout.ToggleLeft(L("名前キーワードで除外"), _excludeNameKeywords);
             using (new EditorGUI.DisabledScope(!_excludeNameKeywords))
             {
-                EditorGUILayout.LabelField("除外名キーワード（1行1件 / 大文字小文字無視）");
+                EditorGUILayout.LabelField(L("除外名キーワード（1行1件 / 大文字小文字無視）"));
                 _excludeNameKeywordsText = EditorGUILayout.TextArea(_excludeNameKeywordsText, GUILayout.MinHeight(80));
             }
 
             EditorGUILayout.Space(4);
-            _excludeShaderPropertyKeywords = EditorGUILayout.ToggleLeft("Shader Property名で Ramp / MatCap / LUT 系を除外", _excludeShaderPropertyKeywords);
+            _excludeShaderPropertyKeywords = EditorGUILayout.ToggleLeft(L("Shader Property名で Ramp / MatCap / LUT 系を除外"), _excludeShaderPropertyKeywords);
             using (new EditorGUI.DisabledScope(!_excludeShaderPropertyKeywords))
             {
-                EditorGUILayout.LabelField("除外Propertyキーワード（1行1件 / 大文字小文字無視）");
+                EditorGUILayout.LabelField(L("除外Propertyキーワード（1行1件 / 大文字小文字無視）"));
                 _excludePropertyKeywordsText = EditorGUILayout.TextArea(_excludePropertyKeywordsText, GUILayout.MinHeight(70));
             }
         }
@@ -261,14 +263,14 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
     {
         using (new EditorGUILayout.HorizontalScope())
         {
-            if (GUILayout.Button("解析", GUILayout.Height(32)))
+            if (GUILayout.Button(L("解析"), GUILayout.Height(32)))
             {
                 Scan();
             }
 
             using (new EditorGUI.DisabledScope(_targets.Count == 0))
             {
-                if (GUILayout.Button(_dryRun ? "Dry Runで確認" : "Streaming MipmapsをON", GUILayout.Height(32)))
+                if (GUILayout.Button(_dryRun ? L("Dry Runで確認") : L("Streaming MipmapsをON"), GUILayout.Height(32)))
                 {
                     ApplyStreamingMipmaps();
                 }
@@ -278,12 +280,12 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
 
     private void DrawResults()
     {
-        EditorGUILayout.LabelField("結果", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("結果"), EditorStyles.boldLabel);
 
         using (new EditorGUILayout.VerticalScope("box"))
         {
             int changeCount = _targets.Count(t => t.WouldChange);
-            EditorGUILayout.LabelField("対象Texture", _targets.Count + " 件 / 変更候補 " + changeCount + " 件");
+            EditorGUILayout.LabelField(L("対象Texture"), _targets.Count + L(" 件 / 変更候補 ") + changeCount + L(" 件"));
             _targetScroll = EditorGUILayout.BeginScrollView(_targetScroll, GUILayout.MinHeight(160), GUILayout.MaxHeight(260));
             foreach (var item in _targets)
             {
@@ -294,7 +296,7 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
 
         using (new EditorGUILayout.VerticalScope("box"))
         {
-            EditorGUILayout.LabelField("除外Texture", _excluded.Count + " 件");
+            EditorGUILayout.LabelField(L("除外Texture"), _excluded.Count + L(" 件"));
             _excludedScroll = EditorGUILayout.BeginScrollView(_excludedScroll, GUILayout.MinHeight(160), GUILayout.MaxHeight(260));
             foreach (var item in _excluded)
             {
@@ -318,17 +320,17 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
                 GUILayout.Label("Streaming:" + (item.StreamingMipmaps ? "ON" : "OFF"), GUILayout.Width(110));
             }
 
-            EditorGUILayout.LabelField("Path", item.AssetPath);
-            if (!string.IsNullOrEmpty(item.Source)) EditorGUILayout.LabelField("Source", item.Source);
-            if (!string.IsNullOrEmpty(item.PropertyName)) EditorGUILayout.LabelField("Property", item.PropertyName);
+            EditorGUILayout.LabelField(L("パス"), item.AssetPath);
+            if (!string.IsNullOrEmpty(item.Source)) EditorGUILayout.LabelField(T("参照元", "Source"), item.Source);
+            if (!string.IsNullOrEmpty(item.PropertyName)) EditorGUILayout.LabelField(L("プロパティ"), item.PropertyName);
 
             if (excluded)
             {
-                EditorGUILayout.LabelField("除外理由", item.Reason);
+                EditorGUILayout.LabelField(L("除外理由"), item.Reason);
             }
             else
             {
-                EditorGUILayout.LabelField("状態", item.WouldChange ? "OFF → ON" : "Already Enabled");
+                EditorGUILayout.LabelField(L("状態"), item.WouldChange ? "OFF → ON" : L("有効化済み"));
             }
         }
     }
@@ -337,15 +339,15 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
     {
         using (new EditorGUILayout.HorizontalScope())
         {
-            if (GUILayout.Button("ログをクリップボードにコピー", GUILayout.Width(220)))
+            if (GUILayout.Button(L("ログをクリップボードにコピー"), GUILayout.Width(220)))
             {
                 EditorGUIUtility.systemCopyBuffer = _lastLog ?? string.Empty;
             }
-            if (GUILayout.Button("ログウィンドウ表示", GUILayout.Width(180)))
+            if (GUILayout.Button(L("ログウィンドウ表示"), GUILayout.Width(180)))
             {
                 ToolkitLogWindow.ShowLog(LogWindowTitle, _lastLog ?? string.Empty);
             }
-            if (GUILayout.Button("Consoleへ出力", GUILayout.Width(140)))
+            if (GUILayout.Button(L("Consoleへ出力"), GUILayout.Width(140)))
             {
                 Debug.Log(_lastLog ?? string.Empty);
             }
@@ -405,7 +407,7 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
             AddCandidate(record);
         }
 
-        BuildLog("解析");
+        BuildLog(L("解析"));
         ToolkitLogWindow.ShowLog(LogWindowTitle, _lastLog);
     }
 
@@ -598,7 +600,7 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
         if (importer == null)
         {
             candidate.Kind = ResultKind.Excluded;
-            candidate.Reason = "TextureImporterを取得できない";
+            candidate.Reason = L("TextureImporterを取得できない");
             _excluded.Add(candidate);
             return;
         }
@@ -627,36 +629,36 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
         if (_excludeSpriteAndNon2D)
         {
             if (importer.textureType == TextureImporterType.Sprite) return "TextureImporterType.Sprite";
-            if (importer.textureShape != TextureImporterShape.Texture2D) return "TextureShapeがTexture2Dではない: " + importer.textureShape;
+            if (importer.textureShape != TextureImporterShape.Texture2D) return L("TextureShapeがTexture2Dではない: ") + importer.textureShape;
         }
 
         if (_excludeTexturesWithoutMipmaps && !importer.mipmapEnabled)
         {
-            return "MipMap未生成";
+            return L("MipMap未生成");
         }
 
         if (_excludeSmallTextures && c.Width <= _smallTextureThreshold && c.Height <= _smallTextureThreshold)
         {
-            return "小型Texture: " + c.Width + "x" + c.Height;
+            return L("小型Texture: ") + c.Width + "x" + c.Height;
         }
 
         if (_excludeEditorGizmosPaths)
         {
             string match = FirstContains(c.AssetPath, SplitLines(_excludePathKeywords));
-            if (!string.IsNullOrEmpty(match)) return "除外パス一致: " + match;
+            if (!string.IsNullOrEmpty(match)) return L("除外パス一致: ") + match;
         }
 
         if (_excludeNameKeywords)
         {
             string name = System.IO.Path.GetFileNameWithoutExtension(c.AssetPath);
             string match = FirstContains(name, SplitLines(_excludeNameKeywordsText));
-            if (!string.IsNullOrEmpty(match)) return "名前除外一致: " + match;
+            if (!string.IsNullOrEmpty(match)) return L("名前除外一致: ") + match;
         }
 
         if (_excludeShaderPropertyKeywords && !string.IsNullOrEmpty(c.PropertyName))
         {
             string match = FirstContains(c.PropertyName, SplitLines(_excludePropertyKeywordsText));
-            if (!string.IsNullOrEmpty(match)) return "Shader Property除外一致: " + match;
+            if (!string.IsNullOrEmpty(match)) return L("Shader Property除外一致: ") + match;
         }
 
         return string.Empty;
@@ -666,7 +668,7 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
     {
         if (_targets.Count == 0)
         {
-            EditorUtility.DisplayDialog(WindowTitle, "対象Textureがありません。", "OK");
+            EditorUtility.DisplayDialog(WindowTitle, L("対象Textureがありません。"), "OK");
             return;
         }
 
@@ -674,9 +676,9 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
         int already = 0;
         int failed = 0;
         var sb = new StringBuilder();
-        sb.AppendLine("# Streaming Mipmap Setup 実行ログ");
-        sb.AppendLine("Generated: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
-        sb.AppendLine("Dry Run: " + _dryRun);
+        sb.AppendLine(L("# Streaming Mipmap Setup 実行ログ"));
+        sb.AppendLine(L("生成日時: ") + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine(L("試行: ") + _dryRun);
         sb.AppendLine();
 
         try
@@ -690,7 +692,7 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
                 if (importer == null)
                 {
                     failed++;
-                    sb.AppendLine("[Failed] " + item.AssetPath + " / TextureImporter取得不可");
+                    sb.AppendLine(L("[失敗] ") + item.AssetPath + L(" / TextureImporter取得不可"));
                     continue;
                 }
 
@@ -698,21 +700,21 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
                 if (before)
                 {
                     already++;
-                    sb.AppendLine("[Already Enabled] " + item.AssetPath);
+                    sb.AppendLine(L("[有効化済み] ") + item.AssetPath);
                     continue;
                 }
 
                 if (_dryRun)
                 {
                     changed++;
-                    sb.AppendLine("[Would Change] OFF -> ON : " + item.AssetPath);
+                    sb.AppendLine(L("[変更予定] OFF → ON : ") + item.AssetPath);
                 }
                 else
                 {
                     importer.streamingMipmaps = true;
                     importer.SaveAndReimport();
                     changed++;
-                    sb.AppendLine("[Changed] OFF -> ON : " + item.AssetPath);
+                    sb.AppendLine(L("[変更済み] OFF → ON : ") + item.AssetPath);
                 }
             }
         }
@@ -728,11 +730,11 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
         }
 
         sb.AppendLine();
-        sb.AppendLine("# Summary");
-        sb.AppendLine("Change Candidate: " + changed);
-        sb.AppendLine("Already Enabled: " + already);
-        sb.AppendLine("Failed: " + failed);
-        sb.AppendLine("Excluded: " + _excluded.Count);
+        sb.AppendLine(L("# 集計"));
+        sb.AppendLine(T("変更候補: ", "Change Candidate: ") + changed);
+        sb.AppendLine(L("有効化済み: ") + already);
+        sb.AppendLine(T("失敗: ", "Failed: ") + failed);
+        sb.AppendLine(L("除外: ") + _excluded.Count);
 
         _lastLog = sb.ToString();
         Debug.Log(_lastLog);
@@ -745,30 +747,30 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
     private void BuildLog(string title)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("# Streaming Mipmap Setup " + title + "ログ");
-        sb.AppendLine("Generated: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
-        sb.AppendLine("Target Mode: " + _targetMode);
-        sb.AppendLine("Dry Run: " + _dryRun);
+        sb.AppendLine(L("# ミップマップ設定 ") + title + L("ログ"));
+        sb.AppendLine(L("生成日時: ") + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine(T("対象モード: ", "Target Mode: ") + _targetMode);
+        sb.AppendLine(L("試行: ") + _dryRun);
         sb.AppendLine();
 
-        sb.AppendLine("# Targets");
+        sb.AppendLine(L("# 対象"));
         foreach (var t in _targets)
         {
-            sb.AppendLine("- " + (t.WouldChange ? "[OFF -> ON] " : "[Already Enabled] ") + t.AssetPath + " | " + t.Width + "x" + t.Height + " | Mip:" + t.MipmapEnabled + " | Property:" + t.PropertyName);
+            sb.AppendLine("- " + (t.WouldChange ? "[OFF -> ON] " : L("[有効化済み] ")) + t.AssetPath + " | " + t.Width + "x" + t.Height + " | Mip:" + t.MipmapEnabled + L(" | プロパティ: ") + t.PropertyName);
         }
 
         sb.AppendLine();
-        sb.AppendLine("# Excluded");
+        sb.AppendLine(L("# 除外"));
         foreach (var e in _excluded)
         {
-            sb.AppendLine("- [Excluded] " + e.AssetPath + " | " + e.Width + "x" + e.Height + " | Reason: " + e.Reason + " | Property:" + e.PropertyName);
+            sb.AppendLine(L("- [除外] ") + e.AssetPath + " | " + e.Width + "x" + e.Height + L(" | 理由: ") + e.Reason + L(" | プロパティ: ") + e.PropertyName);
         }
 
         sb.AppendLine();
-        sb.AppendLine("# Summary");
-        sb.AppendLine("Targets: " + _targets.Count);
-        sb.AppendLine("Change Candidates: " + _targets.Count(x => x.WouldChange));
-        sb.AppendLine("Excluded: " + _excluded.Count);
+        sb.AppendLine(L("# 集計"));
+        sb.AppendLine(T("対象: ", "Targets: ") + _targets.Count);
+        sb.AppendLine(T("変更候補: ", "Change Candidates: ") + _targets.Count(x => x.WouldChange));
+        sb.AppendLine(L("除外: ") + _excluded.Count);
 
         _lastLog = sb.ToString();
         Debug.Log(_lastLog);
@@ -822,13 +824,14 @@ public sealed class VRCTextureStreamingMipmapSetupWindow : EditorWindow
 
         private void OnGUI()
         {
+            Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("コピー", GUILayout.Width(100)))
+                if (GUILayout.Button(L("コピー"), GUILayout.Width(100)))
                 {
                     EditorGUIUtility.systemCopyBuffer = _text ?? string.Empty;
                 }
-                if (GUILayout.Button("Consoleへ出力", GUILayout.Width(140)))
+                if (GUILayout.Button(L("Consoleへ出力"), GUILayout.Width(140)))
                 {
                     Debug.Log(_text ?? string.Empty);
                 }

@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEngine;
 using UnityEditor;
 using System;
@@ -73,7 +74,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         private Vector2 _usageScroll;
         private string _lastLog = string.Empty;
 
-        [MenuItem("Tools/VRC Avatar Toolkit Plus/Material/Material Copy Window")]
+        [MenuItem("Tools/VRC Avatar Toolkit Plus/Prefab & Material Copy", false, 5)]
         public static void OpenWindow()
         {
             var window = GetWindow<AvatarMaterialCopyWindow>(WindowTitle);
@@ -83,35 +84,35 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             window.Show();
         }
 
-        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Material/マテリアル複製・差し替えウィンドウ", false, 32)]
+        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Prefab & Material Copy/Open Window", false, 32)]
         private static void OpenWindowFromHierarchy()
         {
             OpenWindow();
         }
 
-        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Material/マテリアル複製・差し替えウィンドウ", true)]
+        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Prefab & Material Copy/Open Window", true)]
         private static bool ValidateOpenWindowFromHierarchy()
         {
             return Selection.activeGameObject != null;
         }
 
-        [MenuItem("Assets/VRC Avatar Toolkit Plus/Material/マテリアル複製・差し替えウィンドウ", false, 2102)]
+        [MenuItem("Assets/VRC Avatar Toolkit Plus/Prefab & Material Copy/Open Window", false, 2102)]
         private static void OpenWindowFromAssets()
         {
             OpenWindow();
         }
 
-        [MenuItem("Assets/VRC Avatar Toolkit Plus/Material/Prefabをマテリアルごと複製", false, 2103)]
+        [MenuItem("Assets/VRC Avatar Toolkit Plus/Prefab & Material Copy/Duplicate Prefab with Materials", false, 2103)]
         private static void DuplicateSelectedPrefabAssetsWithMaterials()
         {
             var prefabPaths = ToolkitSelectionUtility.GetSelectedPrefabAssetPaths();
             if (prefabPaths.Length == 0)
             {
-                EditorUtility.DisplayDialog(WindowTitle, "Prefab Assetを選択してください。", "OK");
+                EditorUtility.DisplayDialog(WindowTitle, L("Prefab Assetを選択してください。"), "OK");
                 return;
             }
 
-            var report = new ToolkitReportBuilder("Prefab Material Copy - Quick Duplicate");
+            var report = new ToolkitReportBuilder(L("Prefabとマテリアルのクイック複製"));
             var createdAssets = new List<UnityEngine.Object>();
             foreach (string path in prefabPaths)
             {
@@ -120,23 +121,23 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             FinishQuickAction(report, createdAssets);
         }
 
-        [MenuItem("Assets/VRC Avatar Toolkit Plus/Material/Prefabをマテリアルごと複製", true)]
+        [MenuItem("Assets/VRC Avatar Toolkit Plus/Prefab & Material Copy/Duplicate Prefab with Materials", true)]
         private static bool ValidateDuplicateSelectedPrefabAssetsWithMaterials()
         {
             return ToolkitSelectionUtility.GetSelectedPrefabAssetPaths().Length > 0;
         }
 
-        [MenuItem("Assets/VRC Avatar Toolkit Plus/Material/Prefab内マテリアルを複製して差し替え", false, 2104)]
+        [MenuItem("Assets/VRC Avatar Toolkit Plus/Prefab & Material Copy/Duplicate and Replace Materials", false, 2104)]
         private static void ReplaceSelectedPrefabAssetMaterials()
         {
             var prefabPaths = ToolkitSelectionUtility.GetSelectedPrefabAssetPaths();
             if (prefabPaths.Length == 0)
             {
-                EditorUtility.DisplayDialog(WindowTitle, "Prefab Assetを選択してください。", "OK");
+                EditorUtility.DisplayDialog(WindowTitle, L("Prefab Assetを選択してください。"), "OK");
                 return;
             }
 
-            var report = new ToolkitReportBuilder("Prefab Material Copy - Quick Replace");
+            var report = new ToolkitReportBuilder(L("Prefabのマテリアルをクイック差し替え"));
             var createdAssets = new List<UnityEngine.Object>();
             foreach (string path in prefabPaths)
             {
@@ -145,23 +146,23 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             FinishQuickAction(report, createdAssets);
         }
 
-        [MenuItem("Assets/VRC Avatar Toolkit Plus/Material/Prefab内マテリアルを複製して差し替え", true)]
+        [MenuItem("Assets/VRC Avatar Toolkit Plus/Prefab & Material Copy/Duplicate and Replace Materials", true)]
         private static bool ValidateReplaceSelectedPrefabAssetMaterials()
         {
             return ToolkitSelectionUtility.GetSelectedPrefabAssetPaths().Length > 0;
         }
 
-        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Material/マテリアルを複製して差し替え", false, 33)]
+        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Prefab & Material Copy/Duplicate and Replace Materials", false, 33)]
         private static void ReplaceSelectedHierarchyMaterials()
         {
             var roots = ToolkitSelectionUtility.NormalizeHierarchyRoots(Selection.gameObjects, preferPrefabInstanceRoot: true, requireAvatarDescriptor: false);
             if (roots.Length == 0)
             {
-                EditorUtility.DisplayDialog(WindowTitle, "Hierarchy上のGameObjectを選択してください。", "OK");
+                EditorUtility.DisplayDialog(WindowTitle, L("Hierarchy上のGameObjectを選択してください。"), "OK");
                 return;
             }
 
-            var report = new ToolkitReportBuilder("Hierarchy Material Copy - Quick Replace");
+            var report = new ToolkitReportBuilder(L("Hierarchyのマテリアルをクイック差し替え"));
             var createdAssets = new List<UnityEngine.Object>();
             foreach (var root in roots)
             {
@@ -170,7 +171,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             FinishQuickAction(report, createdAssets);
         }
 
-        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Material/マテリアルを複製して差し替え", true)]
+        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Prefab & Material Copy/Duplicate and Replace Materials", true)]
         private static bool ValidateReplaceSelectedHierarchyMaterials()
         {
             return Selection.activeGameObject != null && !EditorUtility.IsPersistent(Selection.activeGameObject);
@@ -178,11 +179,12 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private void OnGUI()
         {
+            Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
 
-            EditorGUILayout.LabelField("VRC Avatar Toolkit Plus / Avatar Material Copy", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(L("VRC Avatar Toolkit Plus / Prefabとマテリアルの複製"), EditorStyles.boldLabel);
             EditorGUILayout.HelpBox(
-                "アバターが参照しているMaterialを複製し、Rendererの参照を複製後Materialへ差し替えます。複製元と複製後アバターが同じMaterial Assetを共有してしまう事故を防ぐためのツールです。",
+                L("アバターが参照しているMaterialを複製し、Rendererの参照を複製後Materialへ差し替えます。複製元と複製後アバターが同じMaterial Assetを共有してしまう事故を防ぐためのツールです。"),
                 MessageType.Info);
 
             DrawTargetArea();
@@ -200,35 +202,35 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private void DrawTargetArea()
         {
-            EditorGUILayout.LabelField("対象", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(L("対象"), EditorStyles.boldLabel);
             using (new EditorGUILayout.VerticalScope("box"))
             {
                 EditorGUI.BeginChangeCheck();
-                _targetMode = (TargetMode)EditorGUILayout.EnumPopup("対象モード", _targetMode);
+                _targetMode = (TargetMode)Option(L("対象モード"), _targetMode);
                 if (EditorGUI.EndChangeCheck()) PullCurrentSelection();
 
-                _preferAvatarRoot = EditorGUILayout.ToggleLeft("VRCAvatarDescriptorが見つかる場合はアバタールートを対象にする", _preferAvatarRoot);
-                _includeInactive = EditorGUILayout.ToggleLeft("非アクティブObjectも走査", _includeInactive);
+                _preferAvatarRoot = EditorGUILayout.ToggleLeft(L("VRCAvatarDescriptorが見つかる場合はアバタールートを対象にする"), _preferAvatarRoot);
+                _includeInactive = EditorGUILayout.ToggleLeft(L("非アクティブObjectも走査"), _includeInactive);
 
                 if (_targetMode == TargetMode.選択中のヒエラルキー)
                 {
-                    EditorGUILayout.LabelField("Hierarchy選択", _hierarchyObjects.Count + " 件");
+                    EditorGUILayout.LabelField(L("Hierarchy選択"), _hierarchyObjects.Count + L(" 件"));
                     DrawObjectList(_hierarchyObjects, allowSceneObjects: true);
                 }
                 else
                 {
-                    EditorGUILayout.LabelField("Prefab選択", _prefabAssets.Count + " 件");
+                    EditorGUILayout.LabelField(L("Prefab選択"), _prefabAssets.Count + L(" 件"));
                     DrawObjectList(_prefabAssets, allowSceneObjects: false);
                 }
 
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    if (GUILayout.Button("現在の選択を取り込む", GUILayout.Width(180)))
+                    if (GUILayout.Button(L("現在の選択を取り込む"), GUILayout.Width(180)))
                     {
                         PullCurrentSelection();
                         Scan();
                     }
-                    if (GUILayout.Button("対象クリア", GUILayout.Width(120)))
+                    if (GUILayout.Button(L("対象クリア"), GUILayout.Width(120)))
                     {
                         _hierarchyObjects.Clear();
                         _prefabAssets.Clear();
@@ -241,19 +243,19 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private void DrawOptions()
         {
-            EditorGUILayout.LabelField("実行設定", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(L("実行設定"), EditorStyles.boldLabel);
             using (new EditorGUILayout.VerticalScope("box"))
             {
-                _executeMode = (ExecuteMode)EditorGUILayout.EnumPopup("実行モード", _executeMode);
-                _onlySelectedMaterials = EditorGUILayout.ToggleLeft("一覧でチェックONのMaterialだけ処理", _onlySelectedMaterials);
-                _createMaterialFolder = EditorGUILayout.ToggleLeft("対象ごとのMaterial保存フォルダを作成", _createMaterialFolder);
+                _executeMode = (ExecuteMode)Option(L("実行モード"), _executeMode);
+                _onlySelectedMaterials = EditorGUILayout.ToggleLeft(L("一覧でチェックONのMaterialだけ処理"), _onlySelectedMaterials);
+                _createMaterialFolder = EditorGUILayout.ToggleLeft(L("対象ごとのMaterial保存フォルダを作成"), _createMaterialFolder);
                 using (new EditorGUI.DisabledScope(!_createMaterialFolder))
                 {
-                    _materialFolderSuffix = EditorGUILayout.TextField("Materialフォルダ接尾辞", _materialFolderSuffix);
+                    _materialFolderSuffix = EditorGUILayout.TextField(L("Materialフォルダ接尾辞"), _materialFolderSuffix);
                 }
-                _duplicatedPrefabSuffix = EditorGUILayout.TextField("複製Prefab接尾辞", _duplicatedPrefabSuffix);
-                _destinationFolder = (DefaultAsset)EditorGUILayout.ObjectField("保存先フォルダ（未指定なら対象の近く）", _destinationFolder, typeof(DefaultAsset), false);
-                _selectCreatedAsset = EditorGUILayout.ToggleLeft("作成/変更したAssetを選択", _selectCreatedAsset);
+                _duplicatedPrefabSuffix = EditorGUILayout.TextField(L("複製Prefab接尾辞"), _duplicatedPrefabSuffix);
+                _destinationFolder = (DefaultAsset)EditorGUILayout.ObjectField(L("保存先フォルダ（未指定なら対象の近く）"), _destinationFolder, typeof(DefaultAsset), false);
+                _selectCreatedAsset = EditorGUILayout.ToggleLeft(L("作成/変更したAssetを選択"), _selectCreatedAsset);
             }
         }
 
@@ -261,12 +263,12 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         {
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("Material一覧を更新"))
+                if (GUILayout.Button(L("Material一覧を更新")))
                 {
                     Scan();
                 }
 
-                if (GUILayout.Button("実行"))
+                if (GUILayout.Button(T("実行", "Run")))
                 {
                     Execute();
                 }
@@ -274,15 +276,15 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("すべて選択", GUILayout.Width(120)))
+                if (GUILayout.Button(L("すべて選択"), GUILayout.Width(120)))
                 {
                     foreach (var usage in _usages) usage.Selected = true;
                 }
-                if (GUILayout.Button("すべて解除", GUILayout.Width(120)))
+                if (GUILayout.Button(L("すべて解除"), GUILayout.Width(120)))
                 {
                     foreach (var usage in _usages) usage.Selected = false;
                 }
-                if (GUILayout.Button("Replacementをクリア", GUILayout.Width(170)))
+                if (GUILayout.Button(L("Replacementをクリア"), GUILayout.Width(170)))
                 {
                     foreach (var usage in _usages) usage.Replacement = null;
                 }
@@ -291,9 +293,9 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private void DrawUsageList()
         {
-            EditorGUILayout.LabelField("使用Material一覧", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("検出対象", _targets.Count + " 件");
-            EditorGUILayout.LabelField("Material", _usages.Count + " 件");
+            EditorGUILayout.LabelField(L("使用Material一覧"), EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(L("検出対象"), _targets.Count + L(" 件"));
+            EditorGUILayout.LabelField(L("マテリアル"), _usages.Count + L(" 件"));
 
             _usageScroll = EditorGUILayout.BeginScrollView(_usageScroll, GUILayout.MinHeight(260));
             foreach (var usage in _usages)
@@ -303,17 +305,17 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     using (new EditorGUILayout.HorizontalScope())
                     {
                         usage.Selected = EditorGUILayout.Toggle(usage.Selected, GUILayout.Width(20));
-                        EditorGUILayout.ObjectField("Original", usage.Original, typeof(Material), false);
+                        EditorGUILayout.ObjectField(L("元マテリアル"), usage.Original, typeof(Material), false);
                     }
 
-                    usage.Replacement = (Material)EditorGUILayout.ObjectField("Replacement", usage.Replacement, typeof(Material), false);
-                    EditorGUILayout.LabelField("Original Path", string.IsNullOrEmpty(usage.OriginalPath) ? "<not asset>" : usage.OriginalPath);
-                    EditorGUILayout.LabelField("Suggested Copy", usage.SuggestedPath);
-                    EditorGUILayout.LabelField("Usage", usage.RendererCount + " Renderer / " + usage.SlotCount + " Slot");
+                    usage.Replacement = (Material)EditorGUILayout.ObjectField(L("差し替え先"), usage.Replacement, typeof(Material), false);
+                    EditorGUILayout.LabelField(L("元パス"), string.IsNullOrEmpty(usage.OriginalPath) ? L("<Assetではありません>") : usage.OriginalPath);
+                    EditorGUILayout.LabelField(L("複製先候補"), usage.SuggestedPath);
+                    EditorGUILayout.LabelField(L("使用状況"), usage.RendererCount + " Renderer / " + usage.SlotCount + L(" スロット"));
 
                     if (usage.Sources.Count > 0)
                     {
-                        EditorGUILayout.LabelField("Sources", usage.Sources.Count > 3 ? string.Join(" / ", usage.Sources.Take(3)) + " ..." : string.Join(" / ", usage.Sources));
+                        EditorGUILayout.LabelField(T("参照元", "Sources"), usage.Sources.Count > 3 ? string.Join(" / ", usage.Sources.Take(3)) + " ..." : string.Join(" / ", usage.Sources));
                     }
                 }
             }
@@ -324,15 +326,15 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         {
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("最後のログを開く"))
+                if (GUILayout.Button(L("最後のログを開く")))
                 {
                     ToolkitLogWindow.Open(LogWindowTitle, _lastLog);
                 }
-                if (GUILayout.Button("ログをコピー"))
+                if (GUILayout.Button(L("ログをコピー")))
                 {
                     EditorGUIUtility.systemCopyBuffer = _lastLog ?? string.Empty;
                 }
-                if (GUILayout.Button("Consoleへ出力"))
+                if (GUILayout.Button(L("Consoleへ出力")))
                 {
                     Debug.Log(_lastLog ?? string.Empty);
                 }
@@ -343,7 +345,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         {
             if (list.Count == 0)
             {
-                EditorGUILayout.LabelField("なし");
+                EditorGUILayout.LabelField(L("なし"));
                 return;
             }
 
@@ -352,7 +354,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 using (new EditorGUILayout.HorizontalScope())
                 {
                     list[i] = (GameObject)EditorGUILayout.ObjectField(list[i], typeof(GameObject), allowSceneObjects);
-                    if (GUILayout.Button("削除", GUILayout.Width(60)))
+                    if (GUILayout.Button(L("削除"), GUILayout.Width(60)))
                     {
                         list.RemoveAt(i);
                         i--;
@@ -398,12 +400,12 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             _usages.AddRange(map.Values.OrderBy(x => x.Original != null ? x.Original.name : string.Empty, StringComparer.OrdinalIgnoreCase));
             RefreshSuggestedPaths();
 
-            var report = new ToolkitReportBuilder("Avatar Material Copy Scan");
-            report.KeyValue("Target Count", _targets.Count);
-            report.KeyValue("Material Count", _usages.Count);
+            var report = new ToolkitReportBuilder(L("使用マテリアルの検索"));
+            report.KeyValue(T("対象数", "Target Count"), _targets.Count);
+            report.KeyValue(L("マテリアル数"), _usages.Count);
             foreach (var usage in _usages)
             {
-                report.Line("- " + GetMaterialLabel(usage.Original) + " / " + usage.SlotCount + " slots / " + usage.OriginalPath);
+                report.Line("- " + GetMaterialLabel(usage.Original) + " / " + usage.SlotCount + L(" スロット / ") + usage.OriginalPath);
             }
             _lastLog = report.ToString();
         }
@@ -462,13 +464,13 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 RefreshSuggestedPaths();
             }
 
-            var report = new ToolkitReportBuilder("Avatar Material Copy Execute");
+            var report = new ToolkitReportBuilder(L("アバターのマテリアル複製結果"));
             var createdAssets = new List<UnityEngine.Object>();
 
             BuildTargets(_targets);
             if (_targets.Count == 0)
             {
-                report.Warning("対象がありません。Hierarchy上のアバター、またはPrefab Assetを選択してください。");
+                report.Warning(L("対象がありません。Hierarchy上のアバター、またはPrefab Assetを選択してください。"));
                 CommitReport(report, createdAssets);
                 return;
             }
@@ -480,7 +482,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 {
                     if (!target.IsPrefabAsset)
                     {
-                        report.Warning("Prefab Asset複製モードはAssets上のPrefabだけが対象です: " + target.Label);
+                        report.Warning(L("Prefab Asset複製モードはAssets上のPrefabだけが対象です: ") + target.Label);
                         continue;
                     }
                     DuplicatePrefabAssetWithMaterials(target.PrefabAssetPath, GetDestinationFolderPathOrNull(), SafeSuffix(_duplicatedPrefabSuffix, "_Copy"), SafeSuffix(_materialFolderSuffix, "_Materials"), _createMaterialFolder, report, createdAssets, _onlySelectedMaterials ? GetSelectedOriginalMaterials() : null);
@@ -521,7 +523,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
             if (replacementMap.Count == 0)
             {
-                report.Warning("Replacementが指定されたMaterialがありません。");
+                report.Warning(L("Replacementが指定されたMaterialがありません。"));
                 return;
             }
 
@@ -533,7 +535,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     if (replaced > 0)
                     {
                         scope.Save();
-                        report.Info("Saved prefab: " + target.PrefabAssetPath);
+                        report.Info(L("保存したPrefab: ") + target.PrefabAssetPath);
                     }
                 }
             }
@@ -556,7 +558,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         {
             if (!ToolkitSelectionUtility.IsPrefabAssetPath(prefabAssetPath))
             {
-                report.Warning("Prefab Assetではありません: " + prefabAssetPath);
+                report.Warning(L("Prefab Assetではありません: ") + prefabAssetPath);
                 return;
             }
 
@@ -568,11 +570,11 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             string duplicatedPrefabPath = AssetDatabase.GenerateUniqueAssetPath(CombineAssetPath(outputFolder, SanitizeFileName(prefabName + prefabSuffix) + ".prefab"));
             if (!AssetDatabase.CopyAsset(prefabAssetPath, duplicatedPrefabPath))
             {
-                report.Error("Prefab複製に失敗しました: " + prefabAssetPath);
+                report.Error(L("Prefab複製に失敗しました: ") + prefabAssetPath);
                 return;
             }
 
-            report.Info("Prefab copied: " + duplicatedPrefabPath);
+            report.Info(L("複製したPrefab: ") + duplicatedPrefabPath);
             var duplicatedPrefabAsset = AssetDatabase.LoadAssetAtPath<GameObject>(duplicatedPrefabPath);
             if (duplicatedPrefabAsset != null) createdAssets.Add(duplicatedPrefabAsset);
 
@@ -590,7 +592,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         {
             if (!ToolkitSelectionUtility.IsPrefabAssetPath(prefabAssetPath))
             {
-                report.Warning("Prefab Assetではありません: " + prefabAssetPath);
+                report.Warning(L("Prefab Assetではありません: ") + prefabAssetPath);
                 return;
             }
 
@@ -606,11 +608,11 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 if (replaced > 0)
                 {
                     scope.Save();
-                    report.Info("Saved prefab: " + prefabAssetPath);
+                    report.Info(L("保存したPrefab: ") + prefabAssetPath);
                 }
                 else
                 {
-                    report.Info("差し替え対象Materialはありませんでした: " + prefabAssetPath);
+                    report.Info(L("差し替え対象Materialはありませんでした: ") + prefabAssetPath);
                 }
             }
         }
@@ -626,7 +628,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         {
             if (root == null)
             {
-                report.Warning("Hierarchy対象がnullです。");
+                report.Warning(L("Hierarchy対象がnullです。"));
                 return;
             }
 
@@ -642,11 +644,11 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             {
                 EditorUtility.SetDirty(root);
                 Undo.CollapseUndoOperations(undoGroup);
-                report.Info("Hierarchy materials replaced: " + ToolkitPathUtility.GetHierarchyPath(root));
+                report.Info(L("マテリアルを差し替えたHierarchy: ") + ToolkitPathUtility.GetHierarchyPath(root));
             }
             else
             {
-                report.Info("差し替え対象Materialはありませんでした: " + ToolkitPathUtility.GetHierarchyPath(root));
+                report.Info(L("差し替え対象Materialはありませんでした: ") + ToolkitPathUtility.GetHierarchyPath(root));
             }
         }
 
@@ -671,7 +673,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
                 map[usage.Original] = duplicated;
                 createdAssets.Add(duplicated);
-                report.Line("Material copied: " + GetMaterialLabel(usage.Original) + " -> " + AssetDatabase.GetAssetPath(duplicated));
+                report.Line(L("複製したマテリアル: ") + GetMaterialLabel(usage.Original) + " -> " + AssetDatabase.GetAssetPath(duplicated));
             }
 
             return map;
@@ -692,7 +694,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     return AssetDatabase.LoadAssetAtPath<Material>(targetPath);
                 }
 
-                report.Warning("Material Assetのコピーに失敗したため、新規Materialとして作成します: " + originalPath);
+                report.Warning(L("Material Assetのコピーに失敗したため、新規Materialとして作成します: ") + originalPath);
             }
 
             var copy = new Material(original)
@@ -730,10 +732,10 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 if (recordUndo) Undo.RecordObject(renderer, "Replace Avatar Materials");
                 renderer.sharedMaterials = materials;
                 EditorUtility.SetDirty(renderer);
-                report.Line("Renderer replaced: " + ToolkitPathUtility.GetHierarchyPath(renderer));
+                report.Line(L("差し替えたRenderer: ") + ToolkitPathUtility.GetHierarchyPath(renderer));
             }
 
-            report.KeyValue("Replaced Slots", replacedSlots);
+            report.KeyValue(L("差し替えたスロット数"), replacedSlots);
             return replacedSlots;
         }
 
@@ -839,7 +841,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             folderPath = folderPath.Replace('\\', '/').TrimEnd('/');
             if (AssetDatabase.IsValidFolder(folderPath)) return;
             if (!folderPath.StartsWith("Assets", StringComparison.Ordinal))
-                throw new ArgumentException("Assets配下のフォルダを指定してください: " + folderPath);
+                throw new ArgumentException(L("Assets配下のフォルダを指定してください: ") + folderPath);
 
             string current = "Assets";
             string[] parts = folderPath.Substring("Assets".Length).Trim('/').Split(new[] { '/' }, StringSplitOptions.RemoveEmptyEntries);

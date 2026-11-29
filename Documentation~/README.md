@@ -2,9 +2,20 @@
 
 ## メニュー
 
-- `Tools > VRC Avatar Toolkit Plus > Avatar Setup > 導入ウィンドウ`（`Window`は互換エイリアス）
-- `Tools > VRC Avatar Toolkit Plus > デバッグ > Avatar Debug Reporter`
-- `Tools > VRC Avatar Toolkit Plus > Avatar Preflight Fixer`
+Tools > VRC Avatar Toolkit Plus 配下のメニューは次の順序です。
+
+1. Avatar Setup → Toolkit Setup / Kiss Gimmick Setup
+2. Kiss Gimmick Position Adjuster
+3. Avatar Settings → Avatar Preflight Fixer / Texture Streaming Mipmap
+4. Prefab & Material Copy
+5. Avatar Repair → Duplicate Component Cleaner
+6. Quick Setup（従来版は Legacy）
+7. Debug
+8. Language → 日本語 / English
+
+言語はユーザーのEditorPrefsに保存します。初期値はEditorのロケールを参照し、日本語以外または取得できない場合は英語を使います。過去の実行ログは記録時の言語で表示されます。
+
+[Kissギミック導入と位置調整](KissPositionAdjuster.md)
 
 Avatar Preflight Fixerの手順・判定条件・安全性は [専用ドキュメント](AvatarPreflightFixer.md) を参照してください。
 
@@ -27,10 +38,10 @@ RBSは既知Prefab候補の検索による追加です。赤夜式 撫で音は�
 
 ## Material Copy
 
-- `Tools > VRC Avatar Toolkit Plus > Material > Material Copy Window`
-- `Assets` 右クリック > `VRC Avatar Toolkit Plus > Material > Prefabをマテリアルごと複製`
-- `Assets` 右クリック > `VRC Avatar Toolkit Plus > Material > Prefab内マテリアルを複製して差し替え`
-- `Hierarchy` 右クリック > `VRC Avatar Toolkit Plus > Material > マテリアルを複製して差し替え`
+- `Tools > VRC Avatar Toolkit Plus > Prefab & Material Copy`
+- `Assets` 右クリック > `VRC Avatar Toolkit Plus > Prefab & Material Copy > Duplicate Prefab with Materials`
+- `Assets` 右クリック > `VRC Avatar Toolkit Plus > Prefab & Material Copy > Duplicate and Replace Materials`
+- `Hierarchy` 右クリック > `VRC Avatar Toolkit Plus > Prefab & Material Copy > Duplicate and Replace Materials`
 
 Material Copy Window では、アバターや Prefab で使用している Material 一覧を表示し、Material Asset を複製して Renderer の参照を差し替えるか、手動指定した Material へ差し替えできます。
 
@@ -45,3 +56,5 @@ ToolkitはUI / UXの参照実装ですが、現行UIのすべてを標準とす�
 - [共通設計思想](https://github.com/Akiiray/vpm-repository/blob/main/docs/DESIGN_PRINCIPLES.md)
 
 機能一覧の正本は[Toolkit README](../README.md)、Release履歴は[CHANGELOG](../CHANGELOG.md)です。
+
+Toolkitの初回言語は日本語です。LanguageメニューからEnglishを選ぶと、次回もその設定を使用します。

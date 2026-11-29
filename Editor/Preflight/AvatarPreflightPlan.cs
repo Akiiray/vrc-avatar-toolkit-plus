@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -57,10 +58,10 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 lines.Add("Blend Shape Normals: Calculate / Legacy false → " +
                     (mode == PreflightBlendShapeMode.SdkLegacy ? "Calculate / Legacy true" : mode + " / Legacy false"));
             if (ChangeStreaming)
-                lines.Add("Streaming Mip Maps: false → true（Mip Maps: " + Mipmaps + "、Priority: " + Priority + " を維持）");
-            if (!HasChanges) lines.Add("変更不要／SDKチェック対象外");
-            if (!string.IsNullOrEmpty(BlendShapeReason)) lines.Add("BlendShapeスキップ: " + BlendShapeReason);
-            if (!string.IsNullOrEmpty(BlockReason)) lines.Add("適用不可: " + BlockReason);
+                lines.Add("Streaming Mip Maps: false → true（Mip Maps: " + Mipmaps + "、Priority: " + Priority + L(" を維持）"));
+            if (!HasChanges) lines.Add(L("変更不要／SDKチェック対象外"));
+            if (!string.IsNullOrEmpty(BlendShapeReason)) lines.Add(L("BlendShapeスキップ: ") + BlendShapeReason);
+            if (!string.IsNullOrEmpty(BlockReason)) lines.Add(L("適用不可: ") + BlockReason);
             return string.Join("\n", lines);
         }
 
@@ -77,6 +78,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
     internal sealed class AvatarPreflightPlan
     {
+        public readonly bool ScanLanguage = Japanese;
         public AvatarPreflightRequest Request;
         public readonly SortedDictionary<string, PreflightAsset> Assets =
             new SortedDictionary<string, PreflightAsset>(StringComparer.Ordinal);

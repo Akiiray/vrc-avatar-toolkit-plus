@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEngine;
 using UnityEditor;
 using System;
@@ -21,8 +22,8 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 /// </summary>
 public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
 {
-    private const string WindowTitle = "VRC重複コンポーネント検出・修正";
-    private const string LogWindowTitle = "VRC Avatar Toolkit Plus - 重複コンポーネントログ";
+    private static string WindowTitle => L("VRC重複コンポーネント検出・修正");
+    private static string LogWindowTitle => L("VRC Avatar Toolkit Plus - 重複コンポーネントログ");
 
     private enum TargetMode
     {
@@ -191,7 +192,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
     private Vector2 _resultScroll;
     private string _lastLog = "";
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/Dynamics/重複コンポーネント検出・修正ウィンドウ")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Avatar Repair/Duplicate Component Cleaner", false, 6)]
     public static void OpenWindow()
     {
         var window = GetWindow<VRCComponentDuplicateCleanerWindow>(WindowTitle);
@@ -200,19 +201,19 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         window.Show();
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Dynamics/重複コンポーネント検出・修正", false, 30)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Repair/Duplicate Component Cleaner", false, 30)]
     private static void OpenWindowFromHierarchy()
     {
         OpenWindow();
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Dynamics/重複コンポーネント検出・修正", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Repair/Duplicate Component Cleaner", true)]
     private static bool ValidateOpenWindowFromHierarchy()
     {
         return Selection.activeGameObject != null;
     }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Dynamics/重複コンポーネント検出・修正", false, 2100)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Repair/Duplicate Component Cleaner", false, 2100)]
     private static void OpenWindowFromAssets()
     {
         OpenWindow();
@@ -220,11 +221,12 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
 
     private void OnGUI()
     {
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
         _scroll = EditorGUILayout.BeginScrollView(_scroll);
 
-        EditorGUILayout.LabelField("VRC Avatar Toolkit Plus / 重複コンポーネント検出・修正", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("VRC Avatar Toolkit Plus / 重複コンポーネント検出・修正"), EditorStyles.boldLabel);
         EditorGUILayout.HelpBox(
-            "同一GameObjectに複数付いたVRC系コンポーネントを検出します。完全に同一と判定できるものだけを修正候補にします。まず検出、結果確認、個別選択、修正の順で使ってください。",
+            L("同一GameObjectに複数付いたVRC系コンポーネントを検出します。完全に同一と判定できるものだけを修正候補にします。まず検出、結果確認、個別選択、修正の順で使ってください。"),
             MessageType.Info);
 
         DrawTargetArea();
@@ -244,12 +246,12 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
 
     private void DrawTargetArea()
     {
-        EditorGUILayout.LabelField("対象", EditorStyles.boldLabel);
-        _targetMode = (TargetMode)EditorGUILayout.EnumPopup("対象モード", _targetMode);
+        EditorGUILayout.LabelField(L("対象"), EditorStyles.boldLabel);
+        _targetMode = (TargetMode)Option(L("対象モード"), _targetMode);
 
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("現在の選択を取り込む", GUILayout.Width(180))) PullCurrentSelection();
-        if (GUILayout.Button("対象リストをクリア", GUILayout.Width(160)))
+        if (GUILayout.Button(L("現在の選択を取り込む"), GUILayout.Width(180))) PullCurrentSelection();
+        if (GUILayout.Button(L("対象リストをクリア"), GUILayout.Width(160)))
         {
             _prefabAssets.Clear();
             _hierarchyObjects.Clear();
@@ -259,11 +261,11 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
 
         if (_targetMode == TargetMode.指定フォルダ内Prefab)
         {
-            _folder = EditorGUILayout.ObjectField("Prefabフォルダ", _folder, typeof(DefaultAsset), false) as DefaultAsset;
+            _folder = EditorGUILayout.ObjectField(L("Prefabフォルダ"), _folder, typeof(DefaultAsset), false) as DefaultAsset;
             string path = _folder != null ? AssetDatabase.GetAssetPath(_folder) : "";
             if (_folder != null && !AssetDatabase.IsValidFolder(path))
             {
-                EditorGUILayout.HelpBox("フォルダを指定してください。", MessageType.Warning);
+                EditorGUILayout.HelpBox(L("フォルダを指定してください。"), MessageType.Warning);
             }
         }
         else if (_targetMode == TargetMode.選択中のPrefab)
@@ -278,7 +280,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
 
     private void DrawComponentTargetArea()
     {
-        EditorGUILayout.LabelField("検出対象コンポーネント", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("検出対象コンポーネント"), EditorStyles.boldLabel);
         EditorGUILayout.BeginVertical(EditorStyles.helpBox);
         _scanPhysBone = EditorGUILayout.ToggleLeft("VRCPhysBone", _scanPhysBone);
         _scanPhysBoneCollider = EditorGUILayout.ToggleLeft("VRCPhysBoneCollider", _scanPhysBoneCollider);
@@ -288,34 +290,34 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
 
         if (!GetEnabledComponentDefs().Any())
         {
-            EditorGUILayout.HelpBox("最低1つは検出対象コンポーネントを選んでください。", MessageType.Warning);
+            EditorGUILayout.HelpBox(L("最低1つは検出対象コンポーネントを選んでください。"), MessageType.Warning);
         }
     }
 
     private void DrawDetectionOptions()
     {
-        EditorGUILayout.LabelField("検出設定", EditorStyles.boldLabel);
-        _detectionLevel = (DetectionLevel)EditorGUILayout.EnumPopup("判定レベル", _detectionLevel);
+        EditorGUILayout.LabelField(L("検出設定"), EditorStyles.boldLabel);
+        _detectionLevel = (DetectionLevel)Option(L("判定レベル"), _detectionLevel);
         if (_detectionLevel == DetectionLevel.レベル1_基本)
         {
-            EditorGUILayout.HelpBox("レベル1は主要項目のみで比較します。検出は広めですが、意図的な複数コンポーネントも候補に入りやすいです。修正前に詳細確認してください。", MessageType.Warning);
+            EditorGUILayout.HelpBox(L("レベル1は主要項目のみで比較します。検出は広めですが、意図的な複数コンポーネントも候補に入りやすいです。修正前に詳細確認してください。"), MessageType.Warning);
         }
         if (_detectionLevel == DetectionLevel.レベル3_完全比較)
         {
-            EditorGUILayout.HelpBox("レベル3はSerializedPropertyを可能な範囲で全比較します。自動修正に使うなら一番安全寄りです。", MessageType.Info);
+            EditorGUILayout.HelpBox(L("レベル3はSerializedPropertyを可能な範囲で全比較します。自動修正に使うなら一番安全寄りです。"), MessageType.Info);
         }
 
-        EditorGUILayout.LabelField("状態変化時の処理", EditorStyles.boldLabel);
-        _changedStatePolicy = (ChangedStatePolicy)EditorGUILayout.EnumPopup("処理方針", _changedStatePolicy);
-        _allowForceFix = EditorGUILayout.ToggleLeft("状態変化があっても強制修正を許可", _allowForceFix);
+        EditorGUILayout.LabelField(L("状態変化時の処理"), EditorStyles.boldLabel);
+        _changedStatePolicy = (ChangedStatePolicy)Option(L("処理方針"), _changedStatePolicy);
+        _allowForceFix = EditorGUILayout.ToggleLeft(L("状態変化があっても強制修正を許可"), _allowForceFix);
 
         if (_changedStatePolicy == ChangedStatePolicy.警告して続行 && !_allowForceFix)
         {
-            EditorGUILayout.HelpBox("警告して続行は、修正時に現在状態で再判定して処理します。検出時の参照をそのまま削除する設計ではありません。", MessageType.None);
+            EditorGUILayout.HelpBox(L("警告して続行は、修正時に現在状態で再判定して処理します。検出時の参照をそのまま削除する設計ではありません。"), MessageType.None);
         }
         if (_allowForceFix)
         {
-            EditorGUILayout.HelpBox("強制修正ONでも、削除対象は修正時点の現在状態から再取得します。ただし状態変化を無視するため危険です。", MessageType.Warning);
+            EditorGUILayout.HelpBox(L("強制修正ONでも、削除対象は修正時点の現在状態から再取得します。ただし状態変化を無視するため危険です。"), MessageType.Warning);
         }
     }
 
@@ -324,31 +326,31 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         EditorGUILayout.BeginHorizontal();
         using (new EditorGUI.DisabledScope(!GetEnabledComponentDefs().Any()))
         {
-            if (GUILayout.Button("検出実行", GUILayout.Height(32))) RunScan();
+            if (GUILayout.Button(L("検出実行"), GUILayout.Height(32))) RunScan();
         }
         using (new EditorGUI.DisabledScope(_results.Count == 0))
         {
-            if (GUILayout.Button("選択項目を修正", GUILayout.Height(32))) RunFixSelected();
+            if (GUILayout.Button(L("選択項目を修正"), GUILayout.Height(32))) RunFixSelected();
         }
         EditorGUILayout.EndHorizontal();
 
         using (new EditorGUI.DisabledScope(_results.Count == 0))
         {
             EditorGUILayout.BeginHorizontal();
-            if (GUILayout.Button("すべて選択")) SetAllResultsSelected(true);
-            if (GUILayout.Button("すべて解除")) SetAllResultsSelected(false);
-            if (GUILayout.Button("ログウィンドウを開く")) ShowLogWindow(_lastLog);
+            if (GUILayout.Button(L("すべて選択"))) SetAllResultsSelected(true);
+            if (GUILayout.Button(L("すべて解除"))) SetAllResultsSelected(false);
+            if (GUILayout.Button(L("ログウィンドウを開く"))) ShowLogWindow(_lastLog);
             EditorGUILayout.EndHorizontal();
         }
     }
 
     private void DrawResults()
     {
-        EditorGUILayout.LabelField($"検出結果: {_results.Count} 件", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField((ToolkitLanguage.Japanese ? $"検出結果: {_results.Count} 件" : $"Scan results: {_results.Count}"), EditorStyles.boldLabel);
 
         if (_results.Count == 0)
         {
-            EditorGUILayout.HelpBox("まだ検出結果はありません。", MessageType.None);
+            EditorGUILayout.HelpBox(L("まだ検出結果はありません。"), MessageType.None);
             return;
         }
 
@@ -361,13 +363,13 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
             result.Expanded = EditorGUILayout.Foldout(result.Expanded, result.DisplayName, true);
             GUILayout.FlexibleSpace();
             EditorGUILayout.LabelField(result.ComponentLabel, GUILayout.Width(150));
-            EditorGUILayout.LabelField($"数: {result.ComponentCountAtScan}", GUILayout.Width(65));
-            EditorGUILayout.LabelField($"削除候補: {result.DuplicateRemoveCandidateCount}", GUILayout.Width(95));
+            EditorGUILayout.LabelField((ToolkitLanguage.Japanese ? $"数: {result.ComponentCountAtScan}" : $"Count: {result.ComponentCountAtScan}"), GUILayout.Width(65));
+            EditorGUILayout.LabelField((ToolkitLanguage.Japanese ? $"削除候補: {result.DuplicateRemoveCandidateCount}" : $"Removal candidates: {result.DuplicateRemoveCandidateCount}"), GUILayout.Width(95));
             EditorGUILayout.EndHorizontal();
 
-            EditorGUILayout.LabelField("Object", result.ObjectPath);
+            EditorGUILayout.LabelField(L("オブジェクト"), result.ObjectPath);
             if (result.IsPrefabAsset) EditorGUILayout.LabelField("Prefab", result.PrefabAssetPath);
-            else EditorGUILayout.LabelField("Root", result.RootLabel);
+            else EditorGUILayout.LabelField(L("ルート"), result.RootLabel);
 
             if (result.Expanded)
             {
@@ -383,19 +385,19 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         using (new EditorGUI.DisabledScope(string.IsNullOrEmpty(_lastLog)))
         {
             EditorGUILayout.BeginHorizontal();
-            if (GUILayout.Button("最後のログをコピー"))
+            if (GUILayout.Button(L("最後のログをコピー")))
             {
                 EditorGUIUtility.systemCopyBuffer = _lastLog ?? "";
-                Debug.Log("重複コンポーネントログをクリップボードへコピーしました。");
+                Debug.Log(L("重複コンポーネントログをクリップボードへコピーしました。"));
             }
-            if (GUILayout.Button("最後のログを表示")) ShowLogWindow(_lastLog);
+            if (GUILayout.Button(L("最後のログを表示"))) ShowLogWindow(_lastLog);
             EditorGUILayout.EndHorizontal();
         }
     }
 
     private static void DrawObjectList(List<GameObject> list, string label, bool allowSceneObjects)
     {
-        EditorGUILayout.LabelField($"{label} 数: {list.Count}", EditorStyles.miniBoldLabel);
+        EditorGUILayout.LabelField((ToolkitLanguage.Japanese ? $"{label} 数: {list.Count}" : $"{label} count: {list.Count}"), EditorStyles.miniBoldLabel);
         int remove = -1;
         for (int i = 0; i < list.Count; i++)
         {
@@ -405,7 +407,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
             EditorGUILayout.EndHorizontal();
         }
         if (remove >= 0) list.RemoveAt(remove);
-        if (GUILayout.Button("+ 追加")) list.Add(null);
+        if (GUILayout.Button(L("+ 追加"))) list.Add(null);
     }
 
     private void PullCurrentSelection()
@@ -465,22 +467,22 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
         {
-            EditorUtility.DisplayDialog(WindowTitle, "Playモード中、またはPlayモードへ遷移中は実行できません。", "OK");
+            EditorUtility.DisplayDialog(WindowTitle, L("Playモード中、またはPlayモードへ遷移中は実行できません。"), "OK");
             return;
         }
 
         _results.Clear();
         var enabledDefs = GetEnabledComponentDefs().ToList();
         var log = new StringBuilder();
-        AppendHeader(log, "VRC重複コンポーネント検出");
-        log.AppendLine("対象コンポーネント: " + string.Join(", ", enabledDefs.Select(d => d.Label).ToArray()));
-        log.AppendLine("判定レベル: " + _detectionLevel);
+        AppendHeader(log, L("VRC重複コンポーネント検出"));
+        log.AppendLine(L("対象コンポーネント: ") + string.Join(", ", enabledDefs.Select(d => d.Label).ToArray()));
+        log.AppendLine(L("判定レベル: ") + _detectionLevel);
         log.AppendLine();
 
         List<ScanRoot> roots = CollectScanRoots(log);
         if (roots.Count == 0)
         {
-            log.AppendLine("対象がありません。");
+            log.AppendLine(L("対象がありません。"));
             CommitLog(log.ToString());
             return;
         }
@@ -492,9 +494,9 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         }
 
         log.AppendLine();
-        log.AppendLine($"検出対象Root数: {roots.Count}");
-        log.AppendLine($"重複検出Object数: {_results.Count}");
-        log.AppendLine($"削除候補Component数: {_results.Sum(r => r.DuplicateRemoveCandidateCount)}");
+        log.AppendLine((ToolkitLanguage.Japanese ? $"検出対象Root数: {roots.Count}" : $"Target roots: {roots.Count}"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"重複検出Object数: {_results.Count}" : $"Objects with duplicates: {_results.Count}"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"削除候補Component数: {_results.Sum(r => r.DuplicateRemoveCandidateCount)}" : $"Components eligible for removal: {_results.Sum(r => r.DuplicateRemoveCandidateCount)}"));
         CommitLog(log.ToString());
     }
 
@@ -519,7 +521,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         }
         catch (Exception ex)
         {
-            log.AppendLine($"  ERROR: Prefab読込失敗: {ex.GetType().Name}: {ex.Message}");
+            log.AppendLine((ToolkitLanguage.Japanese ? $"  ERROR: Prefab読込失敗: {ex.GetType().Name}: {ex.Message}" : $"  ERROR: Could not load prefab: {ex.GetType().Name}: {ex.Message}"));
         }
         finally
         {
@@ -554,7 +556,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
                     PrefabAssetPath = root.PrefabAssetPath,
                     RootLabel = root.Label,
                     ObjectPath = objectPath,
-                    DisplayName = $"{objectPath} / {def.Label}:{components.Count} / 削除候補:{removeCandidates}",
+                    DisplayName = (ToolkitLanguage.Japanese ? $"{objectPath} / {def.Label}:{components.Count} / 削除候補:{removeCandidates}" : $"{objectPath} / {def.Label}:{components.Count} / removal candidates:{removeCandidates}"),
                     ComponentCountAtScan = components.Count,
                     DuplicateRemoveCandidateCount = removeCandidates,
                     FingerprintAtScan = BuildFingerprint(objectPath, def, snapshots),
@@ -563,7 +565,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
                 };
 
                 _results.Add(result);
-                log.AppendLine($"  DUPLICATE: {objectPath} / {def.Label}:{components.Count} / 削除候補:{removeCandidates}");
+                log.AppendLine((ToolkitLanguage.Japanese ? $"  DUPLICATE: {objectPath} / {def.Label}:{components.Count} / 削除候補:{removeCandidates}" : $"  DUPLICATE: {objectPath} / {def.Label}:{components.Count} / removal candidates:{removeCandidates}"));
             }
         }
     }
@@ -572,30 +574,30 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode)
         {
-            EditorUtility.DisplayDialog(WindowTitle, "Playモード中、またはPlayモードへ遷移中は実行できません。", "OK");
+            EditorUtility.DisplayDialog(WindowTitle, L("Playモード中、またはPlayモードへ遷移中は実行できません。"), "OK");
             return;
         }
 
         List<ScanResult> targets = _results.Where(r => r.Selected).ToList();
         if (targets.Count == 0)
         {
-            EditorUtility.DisplayDialog(WindowTitle, "修正対象が選択されていません。", "OK");
+            EditorUtility.DisplayDialog(WindowTitle, L("修正対象が選択されていません。"), "OK");
             return;
         }
 
         string confirmMessage =
-            $"選択された {targets.Count} 件を修正します。\n\n" +
-            "設定が同一と判定されたコンポーネントのみ削除します。\n" +
-            "Hierarchy対象はUndo可能です。Prefab Asset対象はPrefabファイルへ保存されます。\n\n" +
-            "続行しますか？";
-        if (!EditorUtility.DisplayDialog(WindowTitle, confirmMessage, "修正実行", "キャンセル")) return;
+            (ToolkitLanguage.Japanese ? $"選択された {targets.Count} 件を修正します。\n\n" : $"Repair {targets.Count} selected items.\n\n") +
+            L("設定が同一と判定されたコンポーネントのみ削除します。\n") +
+            L("Hierarchy対象はUndo可能です。Prefab Asset対象はPrefabファイルへ保存されます。\n\n") +
+            L("続行しますか？");
+        if (!EditorUtility.DisplayDialog(WindowTitle, confirmMessage, L("修正実行"), L("キャンセル"))) return;
 
         var log = new StringBuilder();
-        AppendHeader(log, "VRC重複コンポーネント修正");
-        log.AppendLine($"選択項目: {targets.Count}");
-        log.AppendLine($"判定レベル: {_detectionLevel}");
-        log.AppendLine($"状態変化時の処理: {_changedStatePolicy}");
-        log.AppendLine($"強制修正許可: {_allowForceFix}");
+        AppendHeader(log, L("VRC重複コンポーネント修正"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"選択項目: {targets.Count}" : $"Selected: {targets.Count}"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"判定レベル: {_detectionLevel}" : $"Comparison level: {_detectionLevel}"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"状態変化時の処理: {_changedStatePolicy}" : $"Changed-state policy: {_changedStatePolicy}"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"強制修正許可: {_allowForceFix}" : $"Forced repair: {_allowForceFix}"));
         log.AppendLine();
 
         int fixedObjects = 0;
@@ -631,19 +633,19 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         AssetDatabase.Refresh();
 
         log.AppendLine();
-        log.AppendLine("--- Summary ---");
-        log.AppendLine($"修正Object数: {fixedObjects}");
-        log.AppendLine($"削除Component数: {removedComponents}");
-        log.AppendLine($"スキップ: {skipped}");
-        log.AppendLine($"失敗: {failed}");
-        log.AppendLine($"中断: {abort}");
+        log.AppendLine(L("--- 集計 ---"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"修正Object数: {fixedObjects}" : $"Repaired objects: {fixedObjects}"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"削除Component数: {removedComponents}" : $"Removed components: {removedComponents}"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"スキップ: {skipped}" : $"Skipped: {skipped}"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"失敗: {failed}" : $"Failed: {failed}"));
+        log.AppendLine((ToolkitLanguage.Japanese ? $"中断: {abort}" : $"Aborted: {abort}"));
 
         CommitLog(log.ToString());
 
         if (removedComponents > 0 || abort)
         {
             foreach (var r in _results) r.Selected = false;
-            EditorUtility.DisplayDialog(WindowTitle, "修正処理が完了しました。結果は古くなっている可能性があります。必要なら再度検出してください。", "OK");
+            EditorUtility.DisplayDialog(WindowTitle, L("修正処理が完了しました。結果は古くなっている可能性があります。必要なら再度検出してください。"), "OK");
         }
     }
 
@@ -652,7 +654,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         if (result.RootObject == null)
         {
             failed++;
-            log.AppendLine($"ERROR: Root参照切れ: {result.ObjectPath}");
+            log.AppendLine((ToolkitLanguage.Japanese ? $"ERROR: Root参照切れ: {result.ObjectPath}" : $"ERROR: Missing root: {result.ObjectPath}"));
             return;
         }
 
@@ -660,7 +662,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         if (target == null)
         {
             failed++;
-            log.AppendLine($"ERROR: Objectが見つかりません: {result.ObjectPath}");
+            log.AppendLine((ToolkitLanguage.Japanese ? $"ERROR: Objectが見つかりません: {result.ObjectPath}" : $"ERROR: Missing object: {result.ObjectPath}"));
             return;
         }
 
@@ -681,7 +683,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         try
         {
             loaded = PrefabUtility.LoadPrefabContents(prefabPath);
-            log.AppendLine($"[Prefab修正] {prefabPath}");
+            log.AppendLine((ToolkitLanguage.Japanese ? $"[Prefab修正] {prefabPath}" : $"[Prefab repair] {prefabPath}"));
 
             foreach (var result in results)
             {
@@ -690,7 +692,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
                 if (target == null)
                 {
                     failed++;
-                    log.AppendLine($"ERROR: Objectが見つかりません: {result.ObjectPath}");
+                    log.AppendLine((ToolkitLanguage.Japanese ? $"ERROR: Objectが見つかりません: {result.ObjectPath}" : $"ERROR: Missing object: {result.ObjectPath}"));
                     continue;
                 }
 
@@ -706,13 +708,13 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
             if (changed && !abort)
             {
                 PrefabUtility.SaveAsPrefabAsset(loaded, prefabPath);
-                log.AppendLine($"SAVE: {prefabPath}");
+                log.AppendLine((ToolkitLanguage.Japanese ? $"保存: {prefabPath}" : $"SAVE: {prefabPath}"));
             }
         }
         catch (Exception ex)
         {
             failed++;
-            log.AppendLine($"ERROR: Prefab修正失敗: {prefabPath} / {ex.GetType().Name}: {ex.Message}");
+            log.AppendLine((ToolkitLanguage.Japanese ? $"ERROR: Prefab修正失敗: {prefabPath} / {ex.GetType().Name}: {ex.Message}" : $"ERROR: Prefab repair failed: {prefabPath} / {ex.GetType().Name}: {ex.Message}"));
         }
         finally
         {
@@ -726,7 +728,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         if (def == null)
         {
             failed++;
-            log.AppendLine($"ERROR: 未知のコンポーネント種別: {result.ComponentLabel}");
+            log.AppendLine((ToolkitLanguage.Japanese ? $"ERROR: 未知のコンポーネント種別: {result.ComponentLabel}" : $"ERROR: Unknown component type: {result.ComponentLabel}"));
             return 0;
         }
 
@@ -737,26 +739,26 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         bool changed = currentFingerprint != result.FingerprintAtScan;
         if (changed)
         {
-            log.AppendLine($"CHANGED: {result.ObjectPath} / {def.Label}");
+            log.AppendLine((ToolkitLanguage.Japanese ? $"変更: {result.ObjectPath} / {def.Label}" : $"CHANGED: {result.ObjectPath} / {def.Label}"));
 
             if (_changedStatePolicy == ChangedStatePolicy.中断する && !_allowForceFix)
             {
                 abort = true;
                 skipped++;
-                log.AppendLine("  状態変化を検出したため中断しました。再度検出してください。");
+                log.AppendLine(L("  状態変化を検出したため中断しました。再度検出してください。"));
                 return 0;
             }
 
             if (_changedStatePolicy == ChangedStatePolicy.変更項目のみスキップ && !_allowForceFix)
             {
                 skipped++;
-                log.AppendLine("  SKIP: 検出時からコンポーネント構成または設定が変化しています。");
+                log.AppendLine(L("  SKIP: 検出時からコンポーネント構成または設定が変化しています。"));
                 return 0;
             }
 
             log.AppendLine(_allowForceFix
-                ? "  WARNING: 強制修正許可ONのため、現在状態に対して修正を試みます。"
-                : "  WARNING: 現在状態に対して再判定して修正を試みます。");
+                ? L("  WARNING: 強制修正許可ONのため、現在状態に対して修正を試みます。")
+                : L("  WARNING: 現在状態に対して再判定して修正を試みます。"));
         }
 
         List<DuplicateGroup> groups = FindDuplicateGroups(snapshots);
@@ -764,7 +766,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         if (removeCandidates <= 0)
         {
             skipped++;
-            log.AppendLine($"SKIP: {result.ObjectPath} / {def.Label} / 現在状態では削除候補がありません。");
+            log.AppendLine((ToolkitLanguage.Japanese ? $"SKIP: {result.ObjectPath} / {def.Label} / 現在状態では削除候補がありません。" : $"SKIP: {result.ObjectPath} / {def.Label} / no current removal candidates."));
             return 0;
         }
 
@@ -782,7 +784,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
             if (component == null)
             {
                 failed++;
-                log.AppendLine($"ERROR: 削除対象参照切れ: {result.ObjectPath} / {def.Label} index {i}");
+                log.AppendLine((ToolkitLanguage.Japanese ? $"ERROR: 削除対象参照切れ: {result.ObjectPath} / {def.Label} index {i}" : $"ERROR: Missing removal target: {result.ObjectPath} / {def.Label} index {i}"));
                 continue;
             }
 
@@ -797,7 +799,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
             }
 
             removed++;
-            log.AppendLine($"REMOVE: {result.ObjectPath} / {def.Label} index {i}");
+            log.AppendLine((ToolkitLanguage.Japanese ? $"削除: {result.ObjectPath} / {def.Label} index {i}" : $"REMOVE: {result.ObjectPath} / {def.Label} index {i}"));
         }
 
         if (!savePrefabAsset && removed > 0)
@@ -819,7 +821,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
             string folderPath = _folder != null ? AssetDatabase.GetAssetPath(_folder) : "";
             if (string.IsNullOrEmpty(folderPath) || !AssetDatabase.IsValidFolder(folderPath))
             {
-                log.AppendLine("ERROR: 有効なフォルダが指定されていません。");
+                log.AppendLine(L("ERROR: 有効なフォルダが指定されていません。"));
                 return roots;
             }
 
@@ -838,7 +840,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
                 string path = AssetDatabase.GetAssetPath(prefab);
                 if (!IsPrefabAssetPath(path))
                 {
-                    log.AppendLine($"SKIP: Prefabではありません: {prefab.name}");
+                    log.AppendLine((ToolkitLanguage.Japanese ? $"SKIP: Prefabではありません: {prefab.name}" : $"SKIP: Not a prefab: {prefab.name}"));
                     continue;
                 }
                 if (!roots.Any(r => r.PrefabAssetPath == path)) roots.Add(new ScanRoot { IsPrefabAsset = true, PrefabAssetPath = path, Label = path });
@@ -914,13 +916,13 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
     private static string BuildDetailsText(string objectPath, ComponentTargetDef def, List<ComponentSnapshot> snapshots, List<DuplicateGroup> groups)
     {
         var sb = new StringBuilder();
-        sb.AppendLine("Object: " + objectPath);
-        sb.AppendLine("Component: " + def.Label);
-        sb.AppendLine("Count: " + snapshots.Count);
-        sb.AppendLine("Duplicate Groups: " + groups.Count);
+        sb.AppendLine(L("オブジェクト: ") + objectPath);
+        sb.AppendLine(L("コンポーネント: ") + def.Label);
+        sb.AppendLine(L("件数: ") + snapshots.Count);
+        sb.AppendLine(L("重複グループ: ") + groups.Count);
         foreach (var g in groups)
         {
-            sb.AppendLine("Group: " + string.Join(", ", g.Indexes.Select(i => i.ToString()).ToArray()));
+            sb.AppendLine(L("グループ: ") + string.Join(", ", g.Indexes.Select(i => i.ToString()).ToArray()));
         }
         sb.AppendLine();
         for (int i = 0; i < snapshots.Count; i++)
@@ -948,7 +950,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         }
         catch (Exception ex)
         {
-            detailText = "<SerializedObject作成失敗> " + ex.Message;
+            detailText = L("<SerializedObject作成失敗> ") + ex.Message;
             return "<unreadable>";
         }
 
@@ -975,7 +977,7 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
         }
         catch (Exception ex)
         {
-            detailText = "<SerializedObject作成失敗> " + ex.Message;
+            detailText = L("<SerializedObject作成失敗> ") + ex.Message;
             return "<unreadable>";
         }
 
@@ -1157,9 +1159,9 @@ public sealed class VRCComponentDuplicateCleanerWindow : EditorWindow
     private static void AppendHeader(StringBuilder sb, string title)
     {
         sb.AppendLine("# " + title);
-        sb.AppendLine("Generated: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine(L("生成日時: ") + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
         sb.AppendLine("Unity: " + Application.unityVersion);
-        sb.AppendLine("Project: " + Application.dataPath);
+        sb.AppendLine(L("プロジェクト: ") + Application.dataPath);
         sb.AppendLine();
     }
 

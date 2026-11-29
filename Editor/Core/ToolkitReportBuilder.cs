@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEditor;
 using UnityEngine;
 using System;
@@ -142,34 +143,35 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private void OnGUI()
         {
+            Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
             EnsureStyles();
 
             using (new EditorGUILayout.HorizontalScope(EditorStyles.toolbar))
             {
-                if (GUILayout.Button("全コピー", EditorStyles.toolbarButton, GUILayout.Width(90)))
+                if (GUILayout.Button(L("全コピー"), EditorStyles.toolbarButton, GUILayout.Width(90)))
                 {
                     EditorGUIUtility.systemCopyBuffer = _text ?? string.Empty;
-                    Debug.Log("ログをクリップボードへコピーしました。");
+                    Debug.Log(L("ログをクリップボードへコピーしました。"));
                 }
 
-                if (GUILayout.Button("Consoleへ出力", EditorStyles.toolbarButton, GUILayout.Width(110)))
+                if (GUILayout.Button(L("Consoleへ出力"), EditorStyles.toolbarButton, GUILayout.Width(110)))
                 {
                     Debug.Log(_text ?? string.Empty);
                 }
 
-                if (GUILayout.Button("txt保存", EditorStyles.toolbarButton, GUILayout.Width(90)))
+                if (GUILayout.Button(L("txt保存"), EditorStyles.toolbarButton, GUILayout.Width(90)))
                 {
                     SaveTextFile();
                 }
 
-                if (GUILayout.Button("クリア", EditorStyles.toolbarButton, GUILayout.Width(70)))
+                if (GUILayout.Button(L("クリア"), EditorStyles.toolbarButton, GUILayout.Width(70)))
                 {
                     _text = string.Empty;
                     GUI.FocusControl(null);
                 }
 
                 GUILayout.FlexibleSpace();
-                EditorGUILayout.LabelField("Ctrl+A / Ctrl+C でもコピーできます", EditorStyles.miniLabel, GUILayout.Width(230));
+                EditorGUILayout.LabelField(L("Ctrl+A / Ctrl+C でもコピーできます"), EditorStyles.miniLabel, GUILayout.Width(230));
             }
 
             _scroll = EditorGUILayout.BeginScrollView(_scroll);
@@ -192,12 +194,12 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         private static void SaveTextFile()
         {
             string defaultName = "VRCAvatarToolkitPlusLog_" + DateTime.Now.ToString("yyyyMMdd_HHmmss") + ".txt";
-            string path = EditorUtility.SaveFilePanel("ログを保存", Application.dataPath, defaultName, "txt");
+            string path = EditorUtility.SaveFilePanel(L("ログを保存"), Application.dataPath, defaultName, "txt");
             if (string.IsNullOrEmpty(path)) return;
 
             File.WriteAllText(path, _text ?? string.Empty, Encoding.UTF8);
             AssetDatabase.Refresh();
-            Debug.Log("ログを保存しました: " + path);
+            Debug.Log(L("ログを保存しました: ") + path);
         }
     }
 }

@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using System;
 using System.Reflection;
 using UnityEditor;
@@ -26,7 +27,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 if (_property == null || _property.PropertyType != typeof(bool) ||
                     _property.GetGetMethod(true) == null || _property.GetSetMethod(true) == null)
                 {
-                    reason = "Legacy Blend Shape Normalsの読書きAPIを取得できません。";
+                    reason = L("Legacy Blend Shape Normalsの読書きAPIを取得できません。");
                     return false;
                 }
                 legacy = (bool)_property.GetValue(importer);
@@ -34,7 +35,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             }
             catch (Exception e)
             {
-                reason = "Legacy取得失敗: " + e.GetBaseException().Message;
+                reason = L("Legacy取得失敗: ") + e.GetBaseException().Message;
                 return false;
             }
         }
@@ -47,11 +48,11 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 if (before != value) _property.SetValue(importer, value);
                 if (!TryRead(importer, out var actual, out reason)) return false;
                 if (actual == value) return true;
-                reason = "Legacy設定値を確認できません（期待値: " + value + "、実際: " + actual + "）。";
+                reason = L("Legacy設定値を確認できません（期待値: ") + value + L("、実際: ") + actual + "）。";
             }
             catch (Exception e)
             {
-                reason = "Legacy設定失敗: " + e.GetBaseException().Message;
+                reason = L("Legacy設定失敗: ") + e.GetBaseException().Message;
             }
             return false;
         }

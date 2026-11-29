@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEngine;
 using UnityEditor;
 using System;
@@ -42,27 +43,27 @@ public class AkiirayAvatarSetupTool : EditorWindow
         PrefabOnly
     }
 
-    private static readonly GUIContent[] TargetModeLabels =
+    private static GUIContent[] TargetModeLabels => new GUIContent[]
     {
-        new GUIContent("Hierarchyで選択中のアバター"),
-        new GUIContent("Projectで選択中のPrefab"),
-        new GUIContent("Projectで選択中フォルダ内のPrefab"),
-        new GUIContent("Project内の全Prefab"),
+        new GUIContent(T("Hierarchyで選択中のアバター", "Hierarchy selection")),
+        new GUIContent(L("Projectで選択中のPrefab")),
+        new GUIContent(L("Projectで選択中フォルダ内のPrefab")),
+        new GUIContent(L("Project内の全Prefab")),
     };
 
-    private static readonly GUIContent[] KawaiiPoseInstallModeLabels =
+    private static GUIContent[] KawaiiPoseInstallModeLabels => new GUIContent[]
     {
-        new GUIContent("導入しない"),
-        new GUIContent("可愛いポーズ"),
-        new GUIContent("可愛いポーズ（8bit・足の高さなし）"),
-        new GUIContent("両方"),
+        new GUIContent(L("導入しない")),
+        new GUIContent(L("可愛いポーズ")),
+        new GUIContent(L("可愛いポーズ（8bit・足の高さなし）")),
+        new GUIContent(L("両方")),
     };
 
-    private static readonly GUIContent[] KawaiiPoseInstallBehaviorLabels =
+    private static GUIContent[] KawaiiPoseInstallBehaviorLabels => new GUIContent[]
     {
-        new GUIContent("プリセット自動適用・プレビルドなし"),
-        new GUIContent("公式導入（確認あり）"),
-        new GUIContent("Prefabのみ追加"),
+        new GUIContent(L("プリセット自動適用・プレビルドなし")),
+        new GUIContent(L("公式導入（確認あり）")),
+        new GUIContent(L("Prefabのみ追加")),
     };
 
     private sealed class SetupTarget
@@ -100,12 +101,12 @@ public class AkiirayAvatarSetupTool : EditorWindow
     private sealed class ToolDependencySnapshot
     {
         public bool Checked;
-        public string Aao = "未判定";
-        public string Lac = "未判定";
-        public string Rbs = "未判定";
-        public string Nade = "未判定";
-        public string LightLimitChanger = "未判定";
-        public string KawaiiPose = "未判定";
+        public string Aao = L("未判定");
+        public string Lac = L("未判定");
+        public string Rbs = L("未判定");
+        public string Nade = L("未判定");
+        public string LightLimitChanger = L("未判定");
+        public string KawaiiPose = L("未判定");
     }
 
     private sealed class AvatarInstallStatusSnapshot
@@ -224,13 +225,11 @@ public class AkiirayAvatarSetupTool : EditorWindow
         "RBS_Suimin",
     };
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/Avatar Setup/導入ウィンドウ", false, 0)]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Avatar Setup/Toolkit Setup", false, 0)]
     public static void Open()
     {
         ShowAvatarSetupWindow();
     }
-
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/Avatar Setup/Window", false, 1)]
     public static void OpenWindowAlias()
     {
         ShowAvatarSetupWindow();
@@ -252,28 +251,28 @@ public class AkiirayAvatarSetupTool : EditorWindow
         InitializeHierarchySlotsFromSelectionIfNeeded();
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/Add AAO Only")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Add AAO Only", false, 20)]
     public static void MenuAddAAOOnly() { OpenAndRunPreset(addAAO: true); }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/Add LAC Only")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Add LAC Only", false, 21)]
     public static void MenuAddLACOnly() { OpenAndRunPreset(addLAC: true); }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/Add RBS Suimin V2 Only")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Add RBS Suimin V2 Only", false, 22)]
     public static void MenuAddRBSOnly() { OpenAndRunPreset(addRBS: true); }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/Add Nade System Only")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Add Nade System Only", false, 23)]
     public static void MenuAddNadeOnly() { OpenAndRunPreset(addNadeSystem: true); }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/Add LightLimitChanger Only")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Add LightLimitChanger Only", false, 24)]
     public static void MenuAddLightLimitChangerOnly() { OpenAndRunPreset(addLightLimitChanger: true); }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/Add Kawaii Pose Only/可愛いポーズ")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Add Kawaii Pose Only/Standard", false, 25)]
     public static void MenuAddKawaiiNormalOnly() { OpenAndRunPreset(addKawaiiNormal: true); }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/Add Kawaii Pose Only/可愛いポーズ(8bit・足の高さなし)")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Add Kawaii Pose Only/8-bit without foot height", false, 26)]
     public static void MenuAddKawaii8bitOnly() { OpenAndRunPreset(addKawaii8bitNoFoot: true); }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/Setup All")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Setup All", false, 27)]
     public static void MenuSetupAll() { OpenAndRunPreset(addAAO: true, addLAC: true, addRBS: true, addNadeSystem: true, addLightLimitChanger: true, addKawaii8bitNoFoot: true); }
 
     private static void OpenAndRunPreset(
@@ -297,8 +296,9 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
     private void OnGUI()
     {
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
         mainScroll = EditorGUILayout.BeginScrollView(mainScroll);
-        EditorGUILayout.LabelField("VRC Avatar Toolkit Plus - Avatar Setup", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("アバター導入"), EditorStyles.boldLabel);
 
         var previewTargets = DrawTargetArea();
         DrawDependencyStatusCards();
@@ -313,26 +313,26 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
         using (new EditorGUILayout.VerticalScope("box"))
         {
-            EditorGUILayout.LabelField("対象選択・操作", EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(L("対象選択・操作"), EditorStyles.boldLabel);
             DrawTargetModePopup();
             EditorGUI.BeginChangeCheck();
-            requireAvatarDescriptor = EditorGUILayout.ToggleLeft("VRCAvatarDescriptorがあるPrefab/Hierarchyだけ対象", requireAvatarDescriptor);
+            requireAvatarDescriptor = EditorGUILayout.ToggleLeft(L("VRCAvatarDescriptorがあるPrefab/Hierarchyだけ対象"), requireAvatarDescriptor);
             if (EditorGUI.EndChangeCheck())
                 InvalidateTargetCache(clearTargets: targetMode == TargetMode.SelectedProjectFolderPrefabs || targetMode == TargetMode.AllProjectPrefabs);
 
             if (targetMode == TargetMode.SelectedProjectFolderPrefabs)
             {
-                EditorGUILayout.LabelField("対象フォルダ:", string.IsNullOrEmpty(selectedFolderPath) ? "<未指定>" : selectedFolderPath);
+                EditorGUILayout.LabelField(L("対象フォルダ:"), string.IsNullOrEmpty(selectedFolderPath) ? L("<未指定>") : selectedFolderPath);
                 using (new EditorGUILayout.HorizontalScope())
                 {
-                    if (GUILayout.Button("選択中フォルダを対象にする"))
+                    if (GUILayout.Button(L("選択中フォルダを対象にする")))
                     {
                         selectedFolderPath = GetSelectedFolderPath() ?? "";
                         InvalidateTargetCache(clearTargets: true);
                     }
-                    if (GUILayout.Button("対象Prefabを走査"))
+                    if (GUILayout.Button(L("対象Prefabを走査")))
                         RefreshTargetCache();
-                    if (GUILayout.Button("対象フォルダをクリア"))
+                    if (GUILayout.Button(L("対象フォルダをクリア")))
                     {
                         selectedFolderPath = "";
                         InvalidateTargetCache(clearTargets: true);
@@ -341,7 +341,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             }
             else if (targetMode == TargetMode.AllProjectPrefabs)
             {
-                if (GUILayout.Button("対象Prefabを走査"))
+                if (GUILayout.Button(L("対象Prefabを走査")))
                     RefreshTargetCache();
             }
 
@@ -353,7 +353,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("導入状態チェック", GUILayout.Height(28)))
+                if (GUILayout.Button(T("導入状態チェック", "Check installation status"), GUILayout.Height(28)))
                 {
                     RefreshToolDependencySnapshot();
                     detailedLog = Run(false, true);
@@ -361,10 +361,10 @@ public class AkiirayAvatarSetupTool : EditorWindow
                     RefreshAvatarInstallStatusSnapshot(previewTargets);
                 }
 
-                if (GUILayout.Button("すべて導入を選択", GUILayout.Height(28)))
+                if (GUILayout.Button(L("すべて導入を選択"), GUILayout.Height(28)))
                     SelectAllInstallOptions();
 
-                if (GUILayout.Button("すべて解除", GUILayout.Height(28)))
+                if (GUILayout.Button(L("すべて解除"), GUILayout.Height(28)))
                     ClearInstallOptions();
             }
         }
@@ -374,20 +374,20 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
     private void DrawDependencyStatusCards()
     {
-        showToolDependencyStatus = EditorGUILayout.Foldout(showToolDependencyStatus, "ツール導入状態", true);
+        showToolDependencyStatus = EditorGUILayout.Foldout(showToolDependencyStatus, L("ツール導入状態"), true);
         if (!showToolDependencyStatus)
             return;
         using (new EditorGUILayout.VerticalScope("box"))
         {
             if (!dependencySnapshot.Checked)
-                EditorGUILayout.HelpBox("導入状態チェックを実行すると、各ツールの導入状態をカードに表示します。", MessageType.Info);
+                EditorGUILayout.HelpBox(L("導入状態チェックを実行すると、各ツールの導入状態をカードに表示します。"), MessageType.Info);
 
             var cards = new[]
             {
                 new { Name = "AAO", Status = dependencySnapshot.Aao },
                 new { Name = "LAC", Status = dependencySnapshot.Lac },
                 new { Name = "RBS", Status = dependencySnapshot.Rbs },
-                new { Name = "赤夜式 撫で音", Status = dependencySnapshot.Nade },
+                new { Name = L("赤夜式 撫で音"), Status = dependencySnapshot.Nade },
                 new { Name = "LightLimitChanger", Status = dependencySnapshot.LightLimitChanger },
                 new { Name = "可愛いポーズ", Status = dependencySnapshot.KawaiiPose },
             };
@@ -425,10 +425,10 @@ public class AkiirayAvatarSetupTool : EditorWindow
     private string SanitizeStatusForUi(string status)
     {
         if (string.IsNullOrEmpty(status))
-            return "未判定";
+            return L("未判定");
 
-        return status.Replace("Type not found", "ツール未導入")
-            .Replace("型が見つかりません", "ツール未導入")
+        return status.Replace("Type not found", L("ツール未導入"))
+            .Replace(L("型が見つかりません"), L("ツール未導入"))
             .Replace("○ ", "")
             .Replace("× ", "");
     }
@@ -441,11 +441,11 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
             bool hasTargets = (previewTargets != null && previewTargets.Count > 0) || CanRefreshTargetsForRun();
             if (!hasTargets)
-                EditorGUILayout.HelpBox("導入対象のアバターが未選択です。ボタンの赤いアイコンは、実行対象がないため処理できない状態を示します。", MessageType.Warning);
+                EditorGUILayout.HelpBox(L("導入対象のアバターが未選択です。ボタンの赤いアイコンは、実行対象がないため処理できない状態を示します。"), MessageType.Warning);
 
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (DrawRunButton("導入テスト（DryRun）", hasTargets, 34))
+                if (DrawRunButton(L("導入テスト（DryRun）"), hasTargets, 34))
                 {
                     detailedLog = Run(false, false);
                     log = BuildConciseLog(detailedLog);
@@ -454,7 +454,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
                     RefreshAvatarInstallStatusSnapshot(previewTargets);
                 }
 
-                if (DrawRunButton("導入実行", hasTargets, 34))
+                if (DrawRunButton(L("導入実行"), hasTargets, 34))
                 {
                     detailedLog = Run(true, false);
                     log = BuildConciseLog(detailedLog);
@@ -462,17 +462,17 @@ public class AkiirayAvatarSetupTool : EditorWindow
                     RefreshAvatarInstallStatusSnapshot(previewTargets);
                 }
             }
-            EditorGUILayout.LabelField("簡易実行結果", EditorStyles.boldLabel);
-            EditorGUILayout.LabelField("DryRun: " + FormatRunStatus(lastDryRunStatus) + "    導入実行: " + FormatRunStatus(lastApplyStatus));
+            EditorGUILayout.LabelField(L("簡易実行結果"), EditorStyles.boldLabel);
+            EditorGUILayout.LabelField(L("試行結果: ") + FormatRunStatus(lastDryRunStatus) + L("    導入実行: ") + FormatRunStatus(lastApplyStatus));
         }
     }
 
     private void DrawInstallOptions(List<SetupTarget> previewTargets)
     {
-        EditorGUILayout.LabelField("個別導入設定", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("個別導入設定"), EditorStyles.boldLabel);
         DrawSingleAvatarInstallStatus(previewTargets);
-        allInstallKawaiiMode = DrawKawaiiPoseInstallModePopup("すべて導入時の可愛いポーズ", allInstallKawaiiMode);
-        kawaiiPoseInstallBehavior = DrawKawaiiPoseInstallBehaviorPopup("可愛いポーズ導入方式", kawaiiPoseInstallBehavior);
+        allInstallKawaiiMode = DrawKawaiiPoseInstallModePopup(L("すべて導入時の可愛いポーズ"), allInstallKawaiiMode);
+        kawaiiPoseInstallBehavior = DrawKawaiiPoseInstallBehaviorPopup(L("可愛いポーズ導入方式"), kawaiiPoseInstallBehavior);
         EditorGUILayout.HelpBox(GetKawaiiPoseInstallBehaviorDescription(), MessageType.Info);
 
         using (new EditorGUILayout.HorizontalScope())
@@ -485,49 +485,49 @@ public class AkiirayAvatarSetupTool : EditorWindow
                 {
                     using (new EditorGUILayout.HorizontalScope())
                     {
-                        EditorGUILayout.LabelField("LAC Preset", GUILayout.Width(90));
+                        EditorGUILayout.LabelField(L("LACプリセット"), GUILayout.Width(90));
                         lacPreset = (LacPresetMode)EditorGUILayout.EnumPopup(
                             lacPreset,
                             GUILayout.MinWidth(180),
                             GUILayout.ExpandWidth(true));
                     }
                 }
-                addRBS = EditorGUILayout.ToggleLeft("RBS 睡眠システム Ver2", addRBS);
-                addNadeSystem = EditorGUILayout.ToggleLeft("赤夜式 撫で音ギミック", addNadeSystem);
+                addRBS = EditorGUILayout.ToggleLeft(L("RBS 睡眠システム Ver2"), addRBS);
+                addNadeSystem = EditorGUILayout.ToggleLeft(L("赤夜式 撫で音ギミック"), addNadeSystem);
             }
 
             using (new EditorGUILayout.VerticalScope())
             {
                 addLightLimitChanger = EditorGUILayout.ToggleLeft("LightLimitChanger", addLightLimitChanger);
                 using (new EditorGUI.DisabledScope(!addLightLimitChanger))
-                    reinstallLightLimitChanger = EditorGUILayout.ToggleLeft("LightLimitChanger: 既存を削除して入れ直す", reinstallLightLimitChanger);
-                addKawaiiNormal = EditorGUILayout.ToggleLeft("可愛いポーズ", addKawaiiNormal);
-                addKawaii8bitNoFoot = EditorGUILayout.ToggleLeft("可愛いポーズ(8bit・足の高さなし)", addKawaii8bitNoFoot);
+                    reinstallLightLimitChanger = EditorGUILayout.ToggleLeft(L("LightLimitChanger: 既存を削除して入れ直す"), reinstallLightLimitChanger);
+                addKawaiiNormal = EditorGUILayout.ToggleLeft(L("可愛いポーズ"), addKawaiiNormal);
+                addKawaii8bitNoFoot = EditorGUILayout.ToggleLeft(L("可愛いポーズ(8bit・足の高さなし)"), addKawaii8bitNoFoot);
                 using (new EditorGUI.DisabledScope(!addKawaiiNormal && !addKawaii8bitNoFoot))
-                    reinstallKawaiiPose = EditorGUILayout.ToggleLeft("可愛いポーズ: 既存を削除して入れ直す", reinstallKawaiiPose);
+                    reinstallKawaiiPose = EditorGUILayout.ToggleLeft(L("可愛いポーズ: 既存を削除して入れ直す"), reinstallKawaiiPose);
             }
         }
 
-        EditorGUILayout.HelpBox("入れ直しを有効にすると、対象アバター内の既存Prefabを削除してから再導入します。手動調整済みの設定は失われる可能性があります。DryRunで確認してから実行してください。", MessageType.Warning);
+        EditorGUILayout.HelpBox(L("入れ直しを有効にすると、対象アバター内の既存Prefabを削除してから再導入します。手動調整済みの設定は失われる可能性があります。DryRunで確認してから実行してください。"), MessageType.Warning);
         using (new EditorGUI.DisabledScope(!addNadeSystem))
         {
-            showNadeSystemSettings = EditorGUILayout.Foldout(showNadeSystemSettings, "赤夜式 撫で音ギミック設定", true);
+            showNadeSystemSettings = EditorGUILayout.Foldout(showNadeSystemSettings, L("赤夜式 撫で音ギミック設定"), true);
         }
         if (showNadeSystemSettings)
         {
-            installNadeShadowForHands = EditorGUILayout.ToggleLeft("手へ影シェーダーを導入", installNadeShadowForHands);
-            installNadeShadowForHead = EditorGUILayout.ToggleLeft("頭へ影シェーダーを導入", installNadeShadowForHead);
-            installNadeFootSystem = EditorGUILayout.ToggleLeft("足へ撫で音ギミックを導入", installNadeFootSystem);
+            installNadeShadowForHands = EditorGUILayout.ToggleLeft(L("手へ影シェーダーを導入"), installNadeShadowForHands);
+            installNadeShadowForHead = EditorGUILayout.ToggleLeft(L("頭へ影シェーダーを導入"), installNadeShadowForHead);
+            installNadeFootSystem = EditorGUILayout.ToggleLeft(L("足へ撫で音ギミックを導入"), installNadeFootSystem);
             using (new EditorGUI.DisabledScope(!installNadeFootSystem))
-                installNadeShadowForFeet = EditorGUILayout.ToggleLeft("足へ影シェーダーを導入", installNadeShadowForFeet);
-            installNadeSphere = EditorGUILayout.ToggleLeft("カメラ撫でスフィアを導入", installNadeSphere);
+                installNadeShadowForFeet = EditorGUILayout.ToggleLeft(L("足へ影シェーダーを導入"), installNadeShadowForFeet);
+            installNadeSphere = EditorGUILayout.ToggleLeft(L("カメラ撫でスフィアを導入"), installNadeSphere);
             nadeContactRadius = EditorGUILayout.Slider("Contact Radius", nadeContactRadius, 0.01f, 1.0f);
-            nadeHeadOffsetY = EditorGUILayout.FloatField("Contact Offset Y", nadeHeadOffsetY);
-            reinstallNadeSystem = EditorGUILayout.ToggleLeft("赤夜式 撫で音を削除して入れ直す", reinstallNadeSystem);
-            EditorGUILayout.HelpBox("赤夜式 撫で音の公式Installer相当の設定です。入れ直しを有効にすると既存のNadeSystemを削除して再導入します。手動調整済みの設定は失われる可能性があります。DryRunで確認してから実行してください。", MessageType.Warning);
+            nadeHeadOffsetY = EditorGUILayout.FloatField(L("ContactのYオフセット"), nadeHeadOffsetY);
+            reinstallNadeSystem = EditorGUILayout.ToggleLeft(L("赤夜式 撫で音を削除して入れ直す"), reinstallNadeSystem);
+            EditorGUILayout.HelpBox(L("赤夜式 撫で音の公式Installer相当の設定です。入れ直しを有効にすると既存のNadeSystemを削除して再導入します。手動調整済みの設定は失われる可能性があります。DryRunで確認してから実行してください。"), MessageType.Warning);
         }
         if (addKawaiiNormal && addKawaii8bitNoFoot)
-            EditorGUILayout.HelpBox("可愛いポーズの「両方」導入は通常版と8bit版を同時に追加します。既存の可愛いポーズ系がある場合、入れ直しOFFでは重複防止のため追加をスキップします。", MessageType.Info);
+            EditorGUILayout.HelpBox(L("可愛いポーズの「両方」導入は通常版と8bit版を同時に追加します。既存の可愛いポーズ系がある場合、入れ直しOFFでは重複防止のため追加をスキップします。"), MessageType.Info);
     }
 
     private KawaiiPoseInstallMode DrawKawaiiPoseInstallModePopup(string label, KawaiiPoseInstallMode value)
@@ -538,7 +538,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
     private KawaiiPoseInstallBehavior DrawKawaiiPoseInstallBehaviorPopup(string label, KawaiiPoseInstallBehavior value)
     {
         return (KawaiiPoseInstallBehavior)EditorGUILayout.Popup(
-            new GUIContent(label, "可愛いポーズPrefabの追加方法と対応アバター用プリセットの扱いを選びます。"),
+            new GUIContent(label, L("可愛いポーズPrefabの追加方法と対応アバター用プリセットの扱いを選びます。")),
             (int)value,
             KawaiiPoseInstallBehaviorLabels);
     }
@@ -548,26 +548,26 @@ public class AkiirayAvatarSetupTool : EditorWindow
         switch (kawaiiPoseInstallBehavior)
         {
             case KawaiiPoseInstallBehavior.OfficialWithDialogs:
-                return "可愛いポーズ公式ツールのAddPrefabを呼びます。対応アバター用プリセットの適用確認やプレビルド確認が表示される場合があります。大量のPrefabに実行すると確認が多数表示される可能性があります。";
+                return L("可愛いポーズ公式ツールのAddPrefabを呼びます。対応アバター用プリセットの適用確認やプレビルド確認が表示される場合があります。大量のPrefabに実行すると確認が多数表示される可能性があります。");
             case KawaiiPoseInstallBehavior.PrefabOnly:
-                return "Prefabのみ追加します。対応アバター用プリセットの検索・適用とプレビルドは行いません。確認ダイアログも表示されません。";
+                return L("Prefabのみ追加します。対応アバター用プリセットの検索・適用とプレビルドは行いません。確認ダイアログも表示されません。");
             default:
-                return "対応アバター用プリセットが見つかった場合は自動適用し、プレビルドは実行しません。確認ダイアログは表示されません。大量のPrefabへの一括導入に推奨です。";
+                return L("対応アバター用プリセットが見つかった場合は自動適用し、プレビルドは実行しません。確認ダイアログは表示されません。大量のPrefabへの一括導入に推奨です。");
         }
     }
 
     private void DrawDetailedLog()
     {
-        showDetailedLog = EditorGUILayout.Foldout(showDetailedLog, "詳細ログ", true);
+        showDetailedLog = EditorGUILayout.Foldout(showDetailedLog, L("詳細ログ"), true);
         if (!showDetailedLog)
             return;
         using (new EditorGUILayout.VerticalScope("box"))
         {
             using (new EditorGUILayout.HorizontalScope())
             {
-                if (GUILayout.Button("クリップボードコピー", GUILayout.Width(150)))
+                if (GUILayout.Button(L("クリップボードコピー"), GUILayout.Width(150)))
                     EditorGUIUtility.systemCopyBuffer = string.IsNullOrEmpty(detailedLog) ? log : detailedLog;
-                if (GUILayout.Button("別ウィンドウで表示", GUILayout.Width(150)))
+                if (GUILayout.Button(L("別ウィンドウで表示"), GUILayout.Width(150)))
                     AvatarSetupLogWindow.ShowLog(string.IsNullOrEmpty(detailedLog) ? log : detailedLog);
             }
 
@@ -583,7 +583,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             return GUILayout.Button(label, GUILayout.Height(height));
 
         var errorIcon = EditorGUIUtility.IconContent("console.erroricon").image;
-        var content = new GUIContent(" " + label, errorIcon, "導入対象のアバターが未選択です");
+        var content = new GUIContent(" " + label, errorIcon, L("導入対象のアバターが未選択です"));
         return GUILayout.Button(content, GUILayout.Height(height));
     }
 
@@ -601,15 +601,15 @@ public class AkiirayAvatarSetupTool : EditorWindow
         EditorGUILayout.LabelField("AAO", GetTypeToolDependencyState(AAOTypeName));
         EditorGUILayout.LabelField("LAC", GetTypeToolDependencyState(LACTypeName));
         EditorGUILayout.LabelField("RBS", GetPrefabToolDependencyState(RBSPrefabNames));
-        EditorGUILayout.LabelField("赤夜式 撫で音", FormatToolDependencyStatus(IsNadeSystemToolAvailable()));
+        EditorGUILayout.LabelField(L("赤夜式 撫で音"), FormatToolDependencyStatus(IsNadeSystemToolAvailable()));
         EditorGUILayout.LabelField("LightLimitChanger", GetLightLimitChangerDependencyState());
-        EditorGUILayout.LabelField("可愛いポーズ", GetTypeToolDependencyState(KawaiiComponentTypeName));
+        EditorGUILayout.LabelField(L("可愛いポーズ"), GetTypeToolDependencyState(KawaiiComponentTypeName));
     }
 
     private void DrawTargetModePopup()
     {
         EditorGUI.BeginChangeCheck();
-        targetMode = (TargetMode)EditorGUILayout.Popup(new GUIContent("対象モード"), (int)targetMode, TargetModeLabels);
+        targetMode = (TargetMode)EditorGUILayout.Popup(new GUIContent(L("対象モード")), (int)targetMode, TargetModeLabels);
         if (EditorGUI.EndChangeCheck())
             InvalidateTargetCache(clearTargets: true);
     }
@@ -617,67 +617,25 @@ public class AkiirayAvatarSetupTool : EditorWindow
     private void DrawHierarchyAvatarSlots()
     {
         EnsureHierarchyAvatarSlots();
-        if (hierarchyAvatarSlots.Count == 0)
-            hierarchyAvatarSlots.Add(null);
-
-        EditorGUILayout.Space(4);
-        EditorGUILayout.LabelField("検出対象（Hierarchyのアバター）", EditorStyles.boldLabel);
-        EditorGUILayout.HelpBox("枠にHierarchy上のアバター、またはその子オブジェクトを入れてください。VRCAvatarDescriptorが見つかる親アバターを導入対象として扱います。", MessageType.Info);
-
-        for (int i = 0; i < hierarchyAvatarSlots.Count; i++)
-        {
-            using (new EditorGUILayout.HorizontalScope("box"))
-            {
-                EditorGUILayout.LabelField((i + 1) + "体目", EditorStyles.boldLabel, GUILayout.Width(48));
-                EditorGUI.BeginChangeCheck();
-                hierarchyAvatarSlots[i] = (GameObject)EditorGUILayout.ObjectField(hierarchyAvatarSlots[i], typeof(GameObject), true);
-                if (EditorGUI.EndChangeCheck())
-                    InvalidateTargetCache();
-
-                using (new EditorGUI.DisabledScope(hierarchyAvatarSlots.Count <= 1))
-                {
-                    if (GUILayout.Button("−", GUILayout.Width(28)))
-                    {
-                        hierarchyAvatarSlots.RemoveAt(i);
-                        InvalidateTargetCache();
-                        GUI.FocusControl(null);
-                        break;
-                    }
-                }
-            }
-        }
-
-        using (new EditorGUILayout.HorizontalScope())
-        {
-            if (GUILayout.Button("＋ 対象枠を追加"))
-            {
-                hierarchyAvatarSlots.Add(null);
-                InvalidateTargetCache();
-            }
-            if (GUILayout.Button("選択中のHierarchyを追加"))
-            {
-                AddSelectedHierarchyAvatarsToSlots();
-                InvalidateTargetCache();
-            }
-        }
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitEditorUtility.DrawHierarchySlots(hierarchyAvatarSlots, FindAvatarRootFlexible, () => InvalidateTargetCache());
     }
 
     private void DrawDetectedTargets(List<SetupTarget> previewTargets)
     {
         EditorGUILayout.Space(4);
-        EditorGUILayout.LabelField("検出された導入対象", EditorStyles.boldLabel);
-        EditorGUILayout.LabelField("対象数", previewTargets.Count.ToString());
+        EditorGUILayout.LabelField(L("検出された導入対象"), EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("対象数"), previewTargets.Count.ToString());
 
         if (previewTargets.Count == 0)
         {
-            EditorGUILayout.HelpBox("導入対象はまだ検出されていません。対象モードに合わせてHierarchyのアバター、ProjectのPrefab、またはProjectフォルダを選択してください。", MessageType.Warning);
+            EditorGUILayout.HelpBox(L("導入対象はまだ検出されていません。対象モードに合わせてHierarchyのアバター、ProjectのPrefab、またはProjectフォルダを選択してください。"), MessageType.Warning);
             return;
         }
 
         foreach (var t in previewTargets.Take(5))
-            EditorGUILayout.LabelField("● " + t.Label);
+            EditorGUILayout.LabelField(L("● ") + t.Label);
         if (previewTargets.Count > 5)
-            EditorGUILayout.LabelField("...他 " + (previewTargets.Count - 5) + " 件");
+            EditorGUILayout.LabelField(L("...他 ") + (previewTargets.Count - 5) + L(" 件"));
     }
 
     private void DrawSingleAvatarInstallStatus(List<SetupTarget> previewTargets)
@@ -688,13 +646,13 @@ public class AkiirayAvatarSetupTool : EditorWindow
             return;
 
         EditorGUILayout.Space(4);
-        EditorGUILayout.LabelField("選択アバターの導入状態", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("選択アバターの導入状態"), EditorStyles.boldLabel);
         EditorGUILayout.LabelField("AAO", avatarInstallStatusSnapshot.Aao);
         EditorGUILayout.LabelField("LAC", avatarInstallStatusSnapshot.Lac);
         EditorGUILayout.LabelField("RBS", avatarInstallStatusSnapshot.Rbs);
-        EditorGUILayout.LabelField("赤夜式 撫で音", avatarInstallStatusSnapshot.Nade);
+        EditorGUILayout.LabelField(L("赤夜式 撫で音"), avatarInstallStatusSnapshot.Nade);
         EditorGUILayout.LabelField("LightLimitChanger", avatarInstallStatusSnapshot.LightLimitChanger);
-        EditorGUILayout.LabelField("可愛いポーズ", avatarInstallStatusSnapshot.KawaiiPose);
+        EditorGUILayout.LabelField(L("可愛いポーズ"), avatarInstallStatusSnapshot.KawaiiPose);
         EditorGUILayout.Space(4);
     }
 
@@ -744,10 +702,10 @@ public class AkiirayAvatarSetupTool : EditorWindow
     {
         switch (status)
         {
-            case LastRunStatus.Success: return "✓ 成功";
-            case LastRunStatus.Warning: return "! 警告（詳細ログを確認）";
-            case LastRunStatus.Error: return "! エラー（詳細ログを確認）";
-            default: return "未実行";
+            case LastRunStatus.Success: return L("✓ 成功");
+            case LastRunStatus.Warning: return L("! 警告（詳細ログを確認）");
+            case LastRunStatus.Error: return L("! エラー（詳細ログを確認）");
+            default: return L("未実行");
         }
     }
 
@@ -785,7 +743,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             return FormatToolNotInstalledStatus();
 
         var count = avatarRoot.GetComponentsInChildren(type, true).Length;
-        return FormatAvatarInstallStatus(count > 0) + " / 数: " + count;
+        return FormatAvatarInstallStatus(count > 0) + L(" / 数: ") + count;
     }
 
     private string GetAvatarNadeInstallState(GameObject avatarRoot)
@@ -825,12 +783,12 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
     private string FormatAvatarInstallStatus(bool installed)
     {
-        return installed ? "○ 導入済" : "× 未導入";
+        return installed ? L("○ 導入済") : L("× 未導入");
     }
 
     private string FormatToolNotInstalledStatus()
     {
-        return "× ツール未導入";
+        return L("× ツール未導入");
     }
 
     private static bool HasRbsInstalled(GameObject avatarRoot)
@@ -860,25 +818,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
     private void AddSelectedHierarchyAvatarsToSlots()
     {
         EnsureHierarchyAvatarSlots();
-
-        var selectedRoots = Selection.gameObjects
-            .Where(x => x != null && !EditorUtility.IsPersistent(x))
-            .Select(FindAvatarRootFlexible)
-            .Where(x => x != null)
-            .Distinct()
-            .ToArray();
-
-        foreach (var root in selectedRoots)
-        {
-            if (hierarchyAvatarSlots.Contains(root))
-                continue;
-
-            var emptyIndex = hierarchyAvatarSlots.FindIndex(x => x == null);
-            if (emptyIndex >= 0)
-                hierarchyAvatarSlots[emptyIndex] = root;
-            else
-                hierarchyAvatarSlots.Add(root);
-        }
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitEditorUtility.AddHierarchySelection(hierarchyAvatarSlots, FindAvatarRootFlexible);
     }
 
     private string GetTypeToolDependencyState(string typeName)
@@ -894,20 +834,20 @@ public class AkiirayAvatarSetupTool : EditorWindow
     private string FormatToolDependencyStatus(bool installed)
     {
         if (!toolStatusChecked)
-            return "未判定";
-        return installed ? "○ 導入済み" : FormatToolNotInstalledStatus();
+            return L("未判定");
+        return installed ? L("○ 導入済み") : FormatToolNotInstalledStatus();
     }
 
     private string GetLightLimitChangerDependencyState()
     {
         if (!toolStatusChecked)
-            return "未判定";
+            return L("未判定");
 
         var variant = GetLightLimitChangerToolVariant();
         if (variant == LightLimitChangerVariant.NotInstalled)
             return FormatToolNotInstalledStatus();
 
-        return "○ 導入済み" + FormatLightLimitChangerVariantSuffix(variant);
+        return L("○ 導入済み") + FormatLightLimitChangerVariantSuffix(variant);
     }
 
     private void UpdateLastDryRunSummary(string detail)
@@ -922,7 +862,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             "AAO",
             "LAC",
             "RBS",
-            "赤夜式 撫で音",
+            L("赤夜式 撫で音"),
             "LightLimitChanger",
             "可愛いポーズ",
             "可愛いポーズ(8bit・足の高さなし)",
@@ -936,7 +876,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         }
 
         if (lastDryRunSummary.Count == 0)
-            lastDryRunSummary.Add("DryRunは完了しました（詳細は詳細ログを確認してください）");
+            lastDryRunSummary.Add(L("DryRunは完了しました（詳細は詳細ログを確認してください）"));
     }
 
     private string FindDryRunSummaryForLabel(string detail, string label)
@@ -949,26 +889,26 @@ public class AkiirayAvatarSetupTool : EditorWindow
                 continue;
 
             if (line.Contains("[DRY]"))
-                return "追加予定";
-            if (line.Contains("[SKIP] ツール未導入") || line.Contains("Tool not installed"))
-                return "ツール未導入";
-            if (line.Contains("導入未選択"))
-                return "導入未選択";
-            if (line.Contains("Already installed") || line.Contains("[INFO] Already installed"))
-                return "導入済みのためスキップ";
-            if (line.Contains("Not Installed"))
-                return "未導入";
-            if (line.Contains("Installed"))
-                return "導入済み";
+                return L("追加予定");
+            if (line.Contains(L("[SKIP] ツール未導入")) || line.Contains("Tool not installed"))
+                return L("ツール未導入");
+            if (line.Contains(L("導入未選択")))
+                return L("導入未選択");
+            if (line.Contains("Already installed") || line.Contains("導入済み"))
+                return L("導入済みのためスキップ");
+            if (line.Contains("Not Installed") || line.Contains("未導入"))
+                return T("未導入", "Not installed");
+            if (line.Contains("Installed") || line.Contains("導入済み"))
+                return T("導入済み", "Installed");
         }
 
         if (label == "LightLimitChanger")
         {
             var variant = GetLightLimitChangerToolVariant();
             if (variant == LightLimitChangerVariant.V1)
-                return "導入済み(V1)";
+                return L("導入済み(V1)");
             if (variant == LightLimitChangerVariant.V2)
-                return "導入済み(V2)";
+                return L("導入済み(V2)");
         }
 
         return "";
@@ -977,7 +917,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
     private string BuildConciseLog(string detail)
     {
         if (string.IsNullOrEmpty(detail))
-            return "実行結果はまだありません。";
+            return L("実行結果はまだありません。");
 
         var sb = new StringBuilder();
         foreach (var rawLine in detail.Split(new[] { '\n' }, StringSplitOptions.None))
@@ -985,16 +925,16 @@ public class AkiirayAvatarSetupTool : EditorWindow
             var line = rawLine.TrimEnd('\r');
             if (line.StartsWith("Mode: ", StringComparison.Ordinal))
             {
-                sb.AppendLine("動作: " + ToJapaneseMode(line.Substring(6)));
+                sb.AppendLine(L("動作: ") + ToJapaneseMode(line.Substring(6)));
             }
             else if (line.StartsWith("TargetCount: ", StringComparison.Ordinal))
             {
-                sb.AppendLine("対象数: " + line.Substring(13));
+                sb.AppendLine(T("対象数: ", "Target count: ") + line.Substring(13));
             }
             else if (line.StartsWith("## Target: ", StringComparison.Ordinal))
             {
                 sb.AppendLine();
-                sb.AppendLine("対象: " + line.Substring(11));
+                sb.AppendLine(T("対象: ", "Target: ") + line.Substring(11));
             }
             else if (line.Contains("[OK]") || line.Contains("[SKIP]") || line.Contains("[DRY]") || line.Contains("[INFO]") || line.Contains("[WARN]") || line.Contains("[ERROR]"))
             {
@@ -1002,7 +942,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             }
             else if (line.StartsWith("LightLimitChanger Variant: ", StringComparison.Ordinal))
             {
-                sb.AppendLine("LightLimitChanger判定: " + ToJapaneseLlcVariant(line.Substring(27)));
+                sb.AppendLine(L("LightLimitChanger判定: ") + ToJapaneseLlcVariant(line.Substring(27)));
             }
             else if (line.Contains(": Installed") || line.Contains(": Not Installed") || line.Contains(": Type not found") || line.Contains(": Tool not installed"))
             {
@@ -1015,40 +955,40 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
     private string ToJapaneseMode(string mode)
     {
-        if (mode == "Check Only") return "導入状態チェック";
-        if (mode == "Apply") return "導入実行";
-        if (mode == "Dry Run") return "導入テスト（DryRun）";
+        if (mode == "Check Only") return T("導入状態チェック", "Check installation");
+        if (mode == "Apply") return L("導入実行");
+        if (mode == "Dry Run") return L("導入テスト（DryRun）");
         return mode;
     }
 
     private string ToJapaneseLlcVariant(string variant)
     {
-        if (variant.StartsWith("V2 detected", StringComparison.Ordinal)) return "V2を検出";
-        if (variant.StartsWith("V1 detected", StringComparison.Ordinal)) return "V1を検出";
-        if (variant.StartsWith("unknown", StringComparison.Ordinal)) return "未判定";
+        if (variant.StartsWith("V2 detected", StringComparison.Ordinal)) return L("V2を検出");
+        if (variant.StartsWith("V1 detected", StringComparison.Ordinal)) return L("V1を検出");
+        if (variant.StartsWith("unknown", StringComparison.Ordinal)) return L("未判定");
         return variant;
     }
 
     private string ToJapaneseStatusLine(string line)
     {
-        return line.Replace("Tool not installed", "ツール未導入")
-            .Replace("Type not found", "ツール未導入")
-            .Replace("Not Installed", "未導入")
-            .Replace("Installed", "導入済")
-            .Replace("Count", "数")
-            .Replace("Component 数", "コンポーネント数")
-            .Replace("Name Hit 数", "名前一致数");
+        return line.Replace("Tool not installed", L("ツール未導入"))
+            .Replace("Type not found", L("ツール未導入"))
+            .Replace("Not Installed", T("未導入", "Not installed"))
+            .Replace("Installed", L("導入済"))
+            .Replace("Count", L("数"))
+            .Replace(L("Component 数"), L("コンポーネント数"))
+            .Replace(L("Name Hit 数"), L("名前一致数"));
     }
 
     private string ToJapaneseResultLine(string line)
     {
         string prefix = null;
-        if (line.Contains("[OK]")) prefix = "成功";
-        else if (line.Contains("[SKIP]")) prefix = "スキップ";
-        else if (line.Contains("[DRY]")) prefix = "テスト";
-        else if (line.Contains("[INFO]")) prefix = "情報";
-        else if (line.Contains("[WARN]")) prefix = "注意";
-        else if (line.Contains("[ERROR]")) prefix = "エラー";
+        if (line.Contains("[OK]")) prefix = L("成功");
+        else if (line.Contains("[SKIP]")) prefix = L("スキップ");
+        else if (line.Contains("[DRY]")) prefix = L("テスト");
+        else if (line.Contains("[INFO]")) prefix = L("情報");
+        else if (line.Contains("[WARN]")) prefix = L("注意");
+        else if (line.Contains("[ERROR]")) prefix = L("エラー");
 
         var translated = line.Replace("[OK]", "")
             .Replace("[SKIP]", "")
@@ -1056,20 +996,20 @@ public class AkiirayAvatarSetupTool : EditorWindow
             .Replace("[INFO]", "")
             .Replace("[WARN]", "")
             .Replace("[ERROR]", "")
-            .Replace("Already installed on avatar root", "アバター直下に既に導入済み")
-            .Replace("Already installed", "既に導入済み")
-            .Replace("Type not found", "ツール未導入")
-            .Replace("Prefab not found", "Prefabが見つかりません")
-            .Replace("Official AddPrefab(string) not found", "公式AddPrefab(string)が見つかりません")
-            .Replace("Add component", "コンポーネント追加")
-            .Replace("Added component", "コンポーネントを追加しました")
-            .Replace("Instantiate prefab", "Prefabを追加予定")
-            .Replace("Added prefab fallback", "Prefabフォールバックで追加しました")
-            .Replace("Called", "呼び出しました")
-            .Replace("Call", "呼び出し予定")
-            .Replace("Saved prefab", "Prefabを保存しました")
-            .Replace("DryRun can add it normally", "DryRunでは正常に追加できそうです")
-            .Replace("Not installed on avatar", "アバターに未導入")
+            .Replace("Already installed on avatar root", L("アバター直下に既に導入済み"))
+            .Replace("Already installed", L("既に導入済み"))
+            .Replace("Type not found", L("ツール未導入"))
+            .Replace("Prefab not found", L("Prefabが見つかりません"))
+            .Replace("Official AddPrefab(string) not found", L("公式AddPrefab(string)が見つかりません"))
+            .Replace("Add component", L("コンポーネント追加"))
+            .Replace("Added component", L("コンポーネントを追加しました"))
+            .Replace("Instantiate prefab", L("Prefabを追加予定"))
+            .Replace("Added prefab fallback", L("Prefabフォールバックで追加しました"))
+            .Replace("Called", L("呼び出しました"))
+            .Replace("Call", L("呼び出し予定"))
+            .Replace("Saved prefab", L("Prefabを保存しました"))
+            .Replace("DryRun can add it normally", L("DryRunでは正常に追加できそうです"))
+            .Replace("Not installed on avatar", L("アバターに未導入"))
             .Trim();
 
         while (translated.Contains("  "))
@@ -1113,31 +1053,31 @@ public class AkiirayAvatarSetupTool : EditorWindow
         kawaiiPresetDefinesCacheReady = false;
         var targets = RefreshTargetCache();
 
-        sb.AppendLine("# Akiiray Avatar Setup Report");
-        sb.AppendLine("Generated: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine(L("# アバター導入レポート"));
+        sb.AppendLine(L("生成日時: ") + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
         sb.AppendLine("Unity: " + Application.unityVersion);
-        sb.AppendLine("Mode: " + (checkOnly ? "Check Only" : (apply ? "Apply" : "Dry Run")));
-        sb.AppendLine("TargetMode: " + targetMode);
-        sb.AppendLine("TargetCount: " + targets.Count);
+        sb.AppendLine(L("モード: ") + (checkOnly ? L("確認のみ") : (apply ? L("適用") : L("試行"))));
+        sb.AppendLine(T("対象モード: ", "TargetMode: ") + targetMode);
+        sb.AppendLine(T("対象数: ", "TargetCount: ") + targets.Count);
         if (lastTargetScanCanceled)
-            sb.AppendLine("対象Prefab走査をキャンセルしました。");
+            sb.AppendLine(L("対象Prefab走査をキャンセルしました。"));
         sb.AppendLine();
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## Dependency Status");
+        sb.AppendLine(L("## 依存関係"));
         AppendDependencyStatus(sb);
         sb.AppendLine();
 
         if (targets.Count == 0)
         {
-            sb.AppendLine("対象がありません。Hierarchyのアバター、ProjectのPrefab、またはProjectフォルダを選択してください。");
+            sb.AppendLine(L("対象がありません。Hierarchyのアバター、ProjectのPrefab、またはProjectフォルダを選択してください。"));
             return sb.ToString();
         }
 
         foreach (var target in targets)
         {
             sb.AppendLine("============================================================");
-            sb.AppendLine("## Target: " + target.Label);
+            sb.AppendLine(L("## 対象: ") + target.Label);
             RunForTarget(sb, target, apply, checkOnly, targets.Count);
             sb.AppendLine();
         }
@@ -1163,13 +1103,13 @@ public class AkiirayAvatarSetupTool : EditorWindow
                     var avatarRoot = FindAvatarRootFlexible(loadedRoot);
                     if (avatarRoot == null)
                     {
-                        sb.AppendLine("[SKIP] VRCAvatarDescriptorが見つかりません。");
+                        sb.AppendLine(L("[SKIP] VRCAvatarDescriptorが見つかりません。"));
                         return;
                     }
 
                     RunForAvatarRoot(sb, avatarRoot, apply: true, checkOnly: checkOnly, isPrefabAsset: true, totalTargetCount: totalTargetCount);
                     PrefabUtility.SaveAsPrefabAsset(loadedRoot, target.PrefabAssetPath);
-                    sb.AppendLine("[OK] Saved prefab: " + target.PrefabAssetPath);
+                    sb.AppendLine(L("[OK] Prefabを保存: ") + target.PrefabAssetPath);
                 }
                 finally
                 {
@@ -1182,7 +1122,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
                 var avatarRoot = FindAvatarRootFlexible(prefabRoot);
                 if (avatarRoot == null)
                 {
-                    sb.AppendLine("[SKIP] VRCAvatarDescriptorが見つかりません。");
+                    sb.AppendLine(L("[SKIP] VRCAvatarDescriptorが見つかりません。"));
                     return;
                 }
 
@@ -1194,7 +1134,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             var avatarRoot = FindAvatarRootFlexible(target.SceneObject);
             if (avatarRoot == null)
             {
-                sb.AppendLine("[SKIP] VRCAvatarDescriptorが見つかりません。");
+                sb.AppendLine(L("[SKIP] VRCAvatarDescriptorが見つかりません。"));
                 return;
             }
 
@@ -1204,11 +1144,11 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
     private void RunForAvatarRoot(StringBuilder sb, GameObject avatarRoot, bool apply, bool checkOnly, bool isPrefabAsset, int totalTargetCount)
     {
-        sb.AppendLine("Avatar Root: " + GetPath(avatarRoot.transform));
-        sb.AppendLine("Asset Mode: " + (isPrefabAsset ? "Project Prefab" : "Hierarchy"));
+        sb.AppendLine(L("アバタールート: ") + GetPath(avatarRoot.transform));
+        sb.AppendLine(L("対象の種類: ") + (isPrefabAsset ? T("Project内Prefab", "Project Prefab") : "Hierarchy"));
         sb.AppendLine();
 
-        sb.AppendLine("-- Installed Before --");
+        sb.AppendLine(L("-- 導入前 --"));
         AppendInstallStatus(sb, avatarRoot);
         sb.AppendLine();
 
@@ -1225,11 +1165,11 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
         try
         {
-            sb.AppendLine("-- Actions --");
+            sb.AppendLine(L("-- 実行内容 --"));
             RunInstallOrSkip(sb, avatarRoot, "AAO", addAAO, IsTypeAvailable(AAOTypeName), () => InstallComponent(sb, avatarRoot, "AAO", AAOTypeName, apply, null));
             RunInstallOrSkip(sb, avatarRoot, "LAC", addLAC, IsTypeAvailable(LACTypeName), () => InstallLac(sb, avatarRoot, apply));
             RunInstallOrSkip(sb, avatarRoot, "RBS", addRBS, IsRbsToolAvailable(), () => InstallPrefabByName(sb, avatarRoot, "RBS", RBSPrefabNames, apply));
-            RunInstallOrSkip(sb, avatarRoot, "赤夜式 撫で音", addNadeSystem, IsNadeSystemToolAvailable(), () => InstallNadeSystemWithOptions(sb, avatarRoot, apply));
+            RunInstallOrSkip(sb, avatarRoot, L("赤夜式 撫で音"), addNadeSystem, IsNadeSystemToolAvailable(), () => InstallNadeSystemWithOptions(sb, avatarRoot, apply));
             RunInstallOrSkip(sb, avatarRoot, "LightLimitChanger", addLightLimitChanger, IsLightLimitChangerToolAvailable(), () => InstallLightLimitChangerWithReinstall(sb, avatarRoot, apply));
             RunKawaiiPoseInstallFamily(sb, avatarRoot, apply);
 
@@ -1253,7 +1193,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         }
 
         sb.AppendLine();
-        sb.AppendLine("-- Installed After --");
+        sb.AppendLine(L("-- 導入後 --"));
         AppendInstallStatus(sb, avatarRoot);
     }
 
@@ -1261,13 +1201,13 @@ public class AkiirayAvatarSetupTool : EditorWindow
     {
         if (!toolAvailable)
         {
-            sb.AppendLine(label + ": [SKIP] ツール未導入");
+            sb.AppendLine(label + L(": [SKIP] ツール未導入"));
             return;
         }
 
         if (!selected)
         {
-            sb.AppendLine(label + ": [SKIP] 導入未選択");
+            sb.AppendLine(label + L(": [SKIP] 導入未選択"));
             return;
         }
 
@@ -1322,7 +1262,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
     {
         if (variant == LightLimitChangerVariant.V2) return "（V2）";
         if (variant == LightLimitChangerVariant.V1) return "（V1）";
-        if (variant == LightLimitChangerVariant.PrefabOnly) return "（Prefabのみ）";
+        if (variant == LightLimitChangerVariant.PrefabOnly) return L("（Prefabのみ）");
         return "";
     }
 
@@ -1412,12 +1352,12 @@ public class AkiirayAvatarSetupTool : EditorWindow
             var folder = selectedFolderPath;
             if (!string.IsNullOrEmpty(folder) && AssetDatabase.IsValidFolder(folder))
             {
-                AddPrefabTargetsWithProgress(list, FindPrefabPathsInFolder(folder), "対象Prefab走査", folder);
+                AddPrefabTargetsWithProgress(list, FindPrefabPathsInFolder(folder), L("対象Prefab走査"), folder);
             }
         }
         else if (targetMode == TargetMode.AllProjectPrefabs)
         {
-            AddPrefabTargetsWithProgress(list, FindAllProjectPrefabPaths(), "対象Prefab走査", "Project内の全Prefab");
+            AddPrefabTargetsWithProgress(list, FindAllProjectPrefabPaths(), L("対象Prefab走査"), L("Project内の全Prefab"));
         }
 
         return list;
@@ -1432,7 +1372,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
                 if (paths.Length > 25 && EditorUtility.DisplayCancelableProgressBar(title, info + "\n" + paths[i], (float)i / paths.Length))
                 {
                     lastTargetScanCanceled = true;
-                    detailedLog = "対象Prefab走査をキャンセルしました。\n";
+                    detailedLog = L("対象Prefab走査をキャンセルしました。\n");
                     log = detailedLog;
                     break;
                 }
@@ -1467,15 +1407,15 @@ public class AkiirayAvatarSetupTool : EditorWindow
         AppendTypeLine(sb, "LAC Preset Enum", LACPresetEnumTypeName);
         AppendPrefabCandidateLine(sb, "RBS Prefab", RBSPrefabNames);
         AppendLightLimitChangerDependencyStatus(sb);
-        AppendTypeLine(sb, "LightLimitChanger V2 Component", LLCV2ComponentTypeName);
-        AppendTypeLine(sb, "LightLimitChanger V1 Settings", LLCV1SettingsTypeName);
-        AppendTypeLine(sb, "LightLimitChanger V2 ContextMenu", LLCV2ContextMenuTypeName);
-        AppendTypeLine(sb, "LightLimitChanger V1 Installer", LLCV1InstallerTypeName);
+        AppendTypeLine(sb, L("LightLimitChanger V2コンポーネント"), LLCV2ComponentTypeName);
+        AppendTypeLine(sb, L("LightLimitChanger V1設定"), LLCV1SettingsTypeName);
+        AppendTypeLine(sb, L("LightLimitChanger V2コンテキストメニュー"), LLCV2ContextMenuTypeName);
+        AppendTypeLine(sb, L("LightLimitChanger V1インストーラー"), LLCV1InstallerTypeName);
         AppendPrefabCandidateLine(sb, "LightLimitChanger Prefab", LLCPrefabNames);
-        AppendTypeLine(sb, "KawaiiPosing Component", KawaiiComponentTypeName);
-        AppendTypeLine(sb, "PosingSystem Component", PosingSystemComponentTypeName);
-        AppendTypeLine(sb, "PosingSystem Preset Defines", PosingSystemPresetDefinesTypeName);
-        AppendTypeLine(sb, "PosingSystem Official AddPrefab", PosingSystemMenuItemsTypeName);
+        AppendTypeLine(sb, L("KawaiiPosingコンポーネント"), KawaiiComponentTypeName);
+        AppendTypeLine(sb, L("PosingSystemコンポーネント"), PosingSystemComponentTypeName);
+        AppendTypeLine(sb, L("PosingSystemプリセット定義"), PosingSystemPresetDefinesTypeName);
+        AppendTypeLine(sb, L("PosingSystem公式AddPrefab"), PosingSystemMenuItemsTypeName);
         AppendTypeLine(sb, "RedNight NadeSystem", NadeSettingsTypeName);
 
         sb.AppendLine();
@@ -1490,7 +1430,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
     private void AppendTypeLine(StringBuilder sb, string label, string typeName)
     {
         var type = FindType(typeName);
-        sb.AppendLine(label + ": " + (type != null ? "OK / " + type.Assembly.GetName().Name : "NG / Tool not installed"));
+        sb.AppendLine(label + ": " + (type != null ? "OK / " + type.Assembly.GetName().Name : L("未検出 / ツール未導入")));
     }
 
     private void AppendLightLimitChangerDependencyStatus(StringBuilder sb)
@@ -1503,13 +1443,13 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var v1ApplyMethod = FindLightLimitChangerV1ApplyMethod();
         var prefab = FindPrefabByNames(LLCPrefabNames);
 
-        AppendResolvedTypeLine(sb, "LightLimitChanger V2 Component", v2ComponentType);
-        AppendResolvedTypeLine(sb, "LightLimitChanger V1 Settings", v1SettingsType);
-        AppendResolvedTypeLine(sb, "LightLimitChanger V2 ContextMenu", v2SetupType);
-        AppendResolvedTypeLine(sb, "LightLimitChanger V1 Installer", v1InstallerType);
-        sb.AppendLine("LightLimitChanger V2 Setup(): " + (v2SetupMethod != null ? "OK" : "NG / Method not found"));
-        sb.AppendLine("LightLimitChanger V1 ApplytoAvatar(MenuCommand): " + (v1ApplyMethod != null ? "OK" : "NG / Method not found"));
-        sb.AppendLine("LightLimitChanger Prefab: " + (prefab != null ? "OK / " + AssetDatabase.GetAssetPath(prefab) : "NG / Prefab not found"));
+        AppendResolvedTypeLine(sb, L("LightLimitChanger V2コンポーネント"), v2ComponentType);
+        AppendResolvedTypeLine(sb, L("LightLimitChanger V1設定"), v1SettingsType);
+        AppendResolvedTypeLine(sb, L("LightLimitChanger V2コンテキストメニュー"), v2SetupType);
+        AppendResolvedTypeLine(sb, L("LightLimitChanger V1インストーラー"), v1InstallerType);
+        sb.AppendLine("LightLimitChanger V2 Setup(): " + (v2SetupMethod != null ? "OK" : L("未検出 / メソッドなし")));
+        sb.AppendLine("LightLimitChanger V1 ApplytoAvatar(MenuCommand): " + (v1ApplyMethod != null ? "OK" : L("未検出 / メソッドなし")));
+        sb.AppendLine("LightLimitChanger Prefab: " + (prefab != null ? "OK / " + AssetDatabase.GetAssetPath(prefab) : L("未検出 / Prefabなし")));
 
         string variant;
         if (v2ComponentType != null)
@@ -1520,24 +1460,24 @@ public class AkiirayAvatarSetupTool : EditorWindow
             variant = "unknown / prefab fallback only";
         else
             variant = "unknown / not detected";
-        sb.AppendLine("LightLimitChanger Variant: " + variant);
+        sb.AppendLine(L("LightLimitChangerの種別: ") + variant);
     }
 
     private void AppendResolvedTypeLine(StringBuilder sb, string label, Type type)
     {
-        sb.AppendLine(label + ": " + (type != null ? "OK / " + type.Assembly.GetName().Name : "NG / Tool not installed"));
+        sb.AppendLine(label + ": " + (type != null ? "OK / " + type.Assembly.GetName().Name : L("未検出 / ツール未導入")));
     }
 
     private void AppendPackageVersion(StringBuilder sb, string packageName)
     {
         var version = TryReadPackageVersion(packageName);
-        sb.AppendLine(packageName + ": " + (string.IsNullOrEmpty(version) ? "<not found>" : version));
+        sb.AppendLine(packageName + ": " + (string.IsNullOrEmpty(version) ? L("<未検出>") : version));
     }
 
     private void AppendPrefabCandidateLine(StringBuilder sb, string label, string[] prefabNames)
     {
         var prefab = FindPrefabByNames(prefabNames);
-        sb.AppendLine(label + ": " + (prefab != null ? "OK / " + AssetDatabase.GetAssetPath(prefab) : "NG / Prefab not found"));
+        sb.AppendLine(label + ": " + (prefab != null ? "OK / " + AssetDatabase.GetAssetPath(prefab) : L("未検出 / Prefabなし")));
     }
 
     private void AppendInstallStatus(StringBuilder sb, GameObject avatarRoot)
@@ -1555,24 +1495,24 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var type = FindType(typeName);
         if (type == null)
         {
-            sb.AppendLine(label + ": Tool not installed");
+            sb.AppendLine(label + L(": ツール未導入"));
             return;
         }
 
         var comps = root.GetComponentsInChildren(type, true).OfType<Component>().ToArray();
-        sb.AppendLine(label + ": " + (comps.Length > 0 ? "Installed" : "Not Installed") + " / Count: " + comps.Length);
+        sb.AppendLine(label + ": " + (comps.Length > 0 ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + L(" / 件数: ") + comps.Length);
         foreach (var c in comps)
             sb.AppendLine("  - " + GetPath(c.transform));
     }
 
     private void AppendNadeStatus(StringBuilder sb, GameObject root)
     {
-        if (!IsNadeSystemToolAvailable()) { sb.AppendLine("赤夜式 撫で音: Tool not installed"); return; }
+        if (!IsNadeSystemToolAvailable()) { sb.AppendLine(L("赤夜式 撫で音: Tool not installed")); return; }
         var nadeSystems = root.GetComponentsInChildren<Transform>(true).Where(t => t.name == "NadeSystem").ToArray();
         var installed = nadeSystems.Length > 0;
         var type = FindType(NadeSettingsTypeName);
         if (!installed && type != null) installed = root.GetComponentsInChildren(type, true).Length > 0;
-        sb.AppendLine("赤夜式 撫で音: " + (installed ? "Installed" : "Not Installed") + " / NadeSystem Count: " + nadeSystems.Length);
+        sb.AppendLine(L("赤夜式 撫で音: ") + (installed ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + L(" / NadeSystem件数: ") + nadeSystems.Length);
     }
 
     private void AppendLacStatus(StringBuilder sb, GameObject root)
@@ -1580,12 +1520,12 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var type = FindType(LACTypeName);
         if (type == null)
         {
-            sb.AppendLine("LAC: Tool not installed");
+            sb.AppendLine(L("LAC: ツール未導入"));
             return;
         }
 
         var comps = root.GetComponentsInChildren(type, true).OfType<Component>().ToArray();
-        sb.AppendLine("LAC: " + (comps.Length > 0 ? "Installed" : "Not Installed") + " / Count: " + comps.Length);
+        sb.AppendLine("LAC: " + (comps.Length > 0 ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + L(" / 件数: ") + comps.Length);
         foreach (var c in comps)
         {
             sb.AppendLine("  - " + GetPath(c.transform));
@@ -1593,7 +1533,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             if (presetField != null)
             {
                 var value = presetField.GetValue(c);
-                sb.AppendLine("    Preset: " + (value != null ? value.ToString() : "<null>"));
+                sb.AppendLine(L("    プリセット: ") + (value != null ? value.ToString() : "<null>"));
             }
         }
     }
@@ -1605,7 +1545,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             .Distinct()
             .ToArray();
 
-        sb.AppendLine("RBS: " + (hits.Length > 0 ? "Installed" : "Not Installed") + " / Count: " + hits.Length);
+        sb.AppendLine("RBS: " + (hits.Length > 0 ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + L(" / 件数: ") + hits.Length);
         foreach (var h in hits)
             sb.AppendLine("  - " + GetPath(h));
     }
@@ -1613,7 +1553,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
     private void AppendLightLimitChangerStatus(StringBuilder sb, GameObject root)
     {
         var info = GetLightLimitChangerInstallInfo(root);
-        sb.AppendLine("LightLimitChanger: " + (info.HasAny ? "Installed" : "Not Installed") + FormatLightLimitChangerInstallSuffix(info) + " / Root Count: " + info.InstalledRoots.Count);
+        sb.AppendLine("LightLimitChanger: " + (info.HasAny ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + FormatLightLimitChangerInstallSuffix(info) + L(" / ルート数: ") + info.InstalledRoots.Count);
         foreach (var h in info.InstalledRoots)
             sb.AppendLine("  - " + GetPath(h.transform));
     }
@@ -1634,16 +1574,16 @@ public class AkiirayAvatarSetupTool : EditorWindow
     {
         if (!IsKawaiiPoseToolAvailable())
         {
-            sb.AppendLine("可愛いポーズツール: Tool not installed");
+            sb.AppendLine(L("可愛いポーズツール: Tool not installed"));
             return;
         }
 
         var info = GetKawaiiPoseInstallInfo(root);
-        sb.AppendLine("可愛いポーズツール: " + (info.HasAny ? "Installed" : "Not Installed") + FormatKawaiiPoseInstallSuffix(info) + " / Root Count: " + info.InstalledRoots.Count);
+        sb.AppendLine(L("可愛いポーズツール: ") + (info.HasAny ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + FormatKawaiiPoseInstallSuffix(info) + L(" / ルート数: ") + info.InstalledRoots.Count);
         foreach (var h in info.InstalledRoots)
             sb.AppendLine("  - " + GetPath(h.transform));
-        sb.AppendLine("  可愛いポーズ: " + (info.HasNormal ? "Found" : "Not Found"));
-        sb.AppendLine("  可愛いポーズ(8bit・足の高さなし): " + (info.HasEightBitNoFoot ? "Found" : "Not Found"));
+        sb.AppendLine(L("  可愛いポーズ: ") + (info.HasNormal ? L("検出") : T("未検出", "Not Found")));
+        sb.AppendLine(L("  可愛いポーズ(8bit・足の高さなし): ") + (info.HasEightBitNoFoot ? L("検出") : T("未検出", "Not Found")));
     }
 
     private void InstallComponent(StringBuilder sb, GameObject avatarRoot, string label, string typeName, bool apply, Action<Component> configure)
@@ -1651,20 +1591,20 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var type = FindType(typeName);
         if (type == null)
         {
-            sb.AppendLine(label + ": [SKIP] ツール未導入");
+            sb.AppendLine(label + L(": [SKIP] ツール未導入"));
             return;
         }
 
         var exists = avatarRoot.GetComponents(type).Length > 0;
         if (exists)
         {
-            sb.AppendLine(label + ": [SKIP] Already installed on avatar root");
+            sb.AppendLine(label + L(": [SKIP] アバタールートに導入済み"));
             return;
         }
 
         if (!apply)
         {
-            sb.AppendLine(label + ": [DRY] Add component " + typeName + " to " + avatarRoot.name);
+            sb.AppendLine(label + L(": [DRY] 追加予定のコンポーネント ") + typeName + L(" 対象: ") + avatarRoot.name);
             return;
         }
 
@@ -1672,7 +1612,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var comp = Undo.AddComponent(avatarRoot, type);
         configure?.Invoke(comp);
         EditorUtility.SetDirty(avatarRoot);
-        sb.AppendLine(label + ": [OK] Added component " + typeName);
+        sb.AppendLine(label + L(": [OK] コンポーネントを追加 ") + typeName);
     }
 
     private void InstallLac(StringBuilder sb, GameObject avatarRoot, bool apply)
@@ -1680,21 +1620,21 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var type = FindType(LACTypeName);
         if (type == null)
         {
-            sb.AppendLine("LAC: [SKIP] ツール未導入");
+            sb.AppendLine(L("LAC: [SKIP] ツール未導入"));
             return;
         }
 
         var existing = avatarRoot.GetComponents(type).OfType<Component>().FirstOrDefault();
         if (existing != null)
         {
-            sb.AppendLine("LAC: [INFO] Already installed on avatar root");
+            sb.AppendLine(L("LAC: [INFO] アバタールートに導入済み"));
             SetLacPreset(sb, existing, type, apply);
             return;
         }
 
         if (!apply)
         {
-            sb.AppendLine("LAC: [DRY] Add component and set Preset=" + lacPreset);
+            sb.AppendLine(L("LAC: [DRY] コンポーネントを追加しプリセットを設定予定: ") + lacPreset);
             return;
         }
 
@@ -1702,7 +1642,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var comp = Undo.AddComponent(avatarRoot, type);
         SetLacPreset(sb, comp, type, true);
         EditorUtility.SetDirty(avatarRoot);
-        sb.AppendLine("LAC: [OK] Added component");
+        sb.AppendLine(L("LAC: [OK] コンポーネントを追加"));
     }
 
     private void SetLacPreset(StringBuilder sb, Component comp, Type lacType, bool apply)
@@ -1712,14 +1652,14 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
         if (enumType == null || !enumType.IsEnum || presetField == null)
         {
-            sb.AppendLine("LAC: [WARN] Preset enum or field not found");
+            sb.AppendLine(L("LAC: [WARN] プリセットのenumまたはフィールドが見つかりません"));
             return;
         }
 
         var presetName = lacPreset.ToString();
         if (!Enum.GetNames(enumType).Contains(presetName))
         {
-            sb.AppendLine("LAC: [WARN] Preset not available in this version: " + presetName);
+            sb.AppendLine(L("LAC: [WARN] このバージョンにないプリセット: ") + presetName);
             return;
         }
 
@@ -1728,8 +1668,8 @@ public class AkiirayAvatarSetupTool : EditorWindow
             var dryApplyPreset = lacType.GetMethod("ApplyPreset", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance,
                 null, new[] { enumType }, null);
             sb.AppendLine(dryApplyPreset != null
-                ? "LAC: [DRY] Preset=" + presetName + " を公式ApplyPresetで適用予定です。"
-                : "LAC: [WARN] Preset名のみ設定予定です。公式ApplyPresetが見つからないため内部設定の完全な反映を保証できません。");
+                ? "LAC: [DRY] Preset=" + presetName + L(" を公式ApplyPresetで適用予定です。")
+                : L("LAC: [WARN] Preset名のみ設定予定です。公式ApplyPresetが見つからないため内部設定の完全な反映を保証できません。"));
             return;
         }
 
@@ -1740,13 +1680,13 @@ public class AkiirayAvatarSetupTool : EditorWindow
         if (applyPreset != null)
         {
             applyPreset.Invoke(comp, new[] { presetValue });
-            sb.AppendLine("LAC: [OK] Preset=" + presetName + " を公式ApplyPresetで適用しました。");
+            sb.AppendLine("LAC: [OK] Preset=" + presetName + L(" を公式ApplyPresetで適用しました。"));
             AppendLacPresetValues(sb, comp, lacType);
         }
         else
         {
             presetField.SetValue(comp, presetValue);
-            sb.AppendLine("LAC: [WARN] Preset名は設定しましたが、公式ApplyPresetが見つからないため内部設定の完全な反映を保証できません。");
+            sb.AppendLine(L("LAC: [WARN] Preset名は設定しましたが、公式ApplyPresetが見つからないため内部設定の完全な反映を保証できません。"));
         }
         EditorUtility.SetDirty(comp);
     }
@@ -1770,7 +1710,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var info = GetLightLimitChangerInstallInfo(avatarRoot);
         if (info.HasAny && !reinstallLightLimitChanger)
         {
-            sb.AppendLine("LightLimitChanger: [SKIP] 既に導入済みです。");
+            sb.AppendLine(L("LightLimitChanger: [SKIP] 既に導入済みです。"));
             return;
         }
 
@@ -1779,7 +1719,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             var count = info.InstalledRoots.Distinct().Count();
             if (!apply)
             {
-                sb.AppendLine("LightLimitChanger: [DRY] 既存のLightLimitChanger系Prefab " + count + "件を削除し、再導入予定です。");
+                sb.AppendLine(L("LightLimitChanger: [DRY] 既存のLightLimitChanger系Prefab ") + count + L("件を削除し、再導入予定です。"));
                 AppendLightLimitChangerDryInstallPlan(sb, avatarRoot);
                 return;
             }
@@ -1789,26 +1729,26 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
         InstallLightLimitChangerOfficial(sb, avatarRoot, apply);
         if (info.HasAny && reinstallLightLimitChanger)
-            sb.AppendLine("LightLimitChanger: " + (apply ? "[OK] 再導入しました。" : "[DRY] 再導入予定です。"));
+            sb.AppendLine("LightLimitChanger: " + (apply ? L("[OK] 再導入しました。") : L("[DRY] 再導入予定です。")));
     }
 
     private void InstallLightLimitChangerOfficial(StringBuilder sb, GameObject avatarRoot, bool apply)
     {
         if (GetLightLimitChangerInstallInfo(avatarRoot).HasAny)
         {
-            sb.AppendLine("LightLimitChanger: [SKIP] Already installed");
+            sb.AppendLine(L("LightLimitChanger: [SKIP] 導入済み"));
             return;
         }
 
         if (!apply && IsLightLimitChangerToolAvailable())
-            sb.AppendLine("LightLimitChanger: [INFO] Not installed on avatar / DryRun can add it normally");
+            sb.AppendLine(L("LightLimitChanger: [INFO] アバターに未導入。試行では追加可能"));
 
         var setupMethod = FindLightLimitChangerV2SetupMethod();
         if (setupMethod != null)
         {
             if (!apply)
             {
-                sb.AppendLine("LightLimitChanger: [DRY] Call official Setup() with avatar selected (V2 style)");
+                sb.AppendLine(L("LightLimitChanger: [DRY] アバターを選択して公式Setup()を実行予定（V2）"));
                 return;
             }
 
@@ -1821,7 +1761,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         {
             if (!apply)
             {
-                sb.AppendLine("LightLimitChanger: [DRY] Call ApplytoAvatar(MenuCommand) with avatar selected (V1 style)");
+                sb.AppendLine(L("LightLimitChanger: [DRY] アバターを選択してApplytoAvatar(MenuCommand)を実行予定（V1）"));
                 return;
             }
 
@@ -1836,12 +1776,12 @@ public class AkiirayAvatarSetupTool : EditorWindow
     {
         if (FindLightLimitChangerV2SetupMethod() != null)
         {
-            sb.AppendLine("LightLimitChanger: [DRY] Call official Setup() with avatar selected (V2 style)");
+            sb.AppendLine(L("LightLimitChanger: [DRY] アバターを選択して公式Setup()を実行予定（V2）"));
             return;
         }
         if (FindLightLimitChangerV1ApplyMethod() != null)
         {
-            sb.AppendLine("LightLimitChanger: [DRY] Call ApplytoAvatar(MenuCommand) with avatar selected (V1 style)");
+            sb.AppendLine(L("LightLimitChanger: [DRY] アバターを選択してApplytoAvatar(MenuCommand)を実行予定（V1）"));
             return;
         }
 
@@ -1853,13 +1793,13 @@ public class AkiirayAvatarSetupTool : EditorWindow
         bool selected = addKawaiiNormal || addKawaii8bitNoFoot;
         if (!selected)
         {
-            sb.AppendLine("可愛いポーズ: [SKIP] 導入未選択");
+            sb.AppendLine(L("可愛いポーズ: [SKIP] 導入未選択"));
             return;
         }
 
         if (!IsKawaiiPoseToolAvailable())
         {
-            sb.AppendLine("可愛いポーズ: [SKIP] ツール未導入");
+            sb.AppendLine(L("可愛いポーズ: [SKIP] ツール未導入"));
             return;
         }
 
@@ -1869,7 +1809,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             var names = new List<string>();
             if (addKawaiiNormal) names.Add(KawaiiPoseNormalObjectName);
             if (addKawaii8bitNoFoot) names.Add(KawaiiPoseEightBitNoFootObjectName);
-            sb.AppendLine(string.Join(" / ", names) + ": [SKIP] 可愛いポーズ系が既に導入済みです。入れ替える場合は「可愛いポーズを入れ直す」を有効にしてください。");
+            sb.AppendLine(string.Join(" / ", names) + L(": [SKIP] 可愛いポーズ系が既に導入済みです。入れ替える場合は「可愛いポーズを入れ直す」を有効にしてください。"));
             return;
         }
 
@@ -1878,7 +1818,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
             RemoveKawaiiPoseInstallations(avatarRoot, apply, sb);
             if (!apply)
             {
-                sb.AppendLine("可愛いポーズ: [DRY] 選択された可愛いポーズ系Prefabを再導入予定です。");
+                sb.AppendLine(L("可愛いポーズ: [DRY] 選択された可愛いポーズ系Prefabを再導入予定です。"));
                 if (addKawaiiNormal)
                     AppendKawaiiPoseDryInstallPlan(sb, avatarRoot, KawaiiPoseNormalObjectName);
                 if (addKawaii8bitNoFoot)
@@ -1901,19 +1841,19 @@ public class AkiirayAvatarSetupTool : EditorWindow
         }
         catch (Exception ex)
         {
-            sb.AppendLine("LightLimitChanger: [WARN] " + label + " failed: " + GetInvocationErrorMessage(ex));
-            sb.AppendLine("LightLimitChanger: [INFO] Try next install method.");
+            sb.AppendLine("LightLimitChanger: [WARN] " + label + L(" 失敗: ") + GetInvocationErrorMessage(ex));
+            sb.AppendLine(L("LightLimitChanger: [INFO] 次の導入方式を試します。"));
             return false;
         }
 
         if (HasLightLimitChanger(avatarRoot))
         {
-            sb.AppendLine("LightLimitChanger: [OK] Called " + label);
+            sb.AppendLine(L("LightLimitChanger: [OK] 実行: ") + label);
             return true;
         }
 
-        sb.AppendLine("LightLimitChanger: [WARN] " + label + " completed but install marker was not detected on avatar.");
-        sb.AppendLine("LightLimitChanger: [INFO] Try next install method.");
+        sb.AppendLine("LightLimitChanger: [WARN] " + label + L(" は完了しましたが、アバターに導入を確認できません。"));
+        sb.AppendLine(L("LightLimitChanger: [INFO] 次の導入方式を試します。"));
         return false;
     }
 
@@ -1947,31 +1887,31 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var prefab = FindPrefabByNames(LLCPrefabNames);
         if (prefab == null)
         {
-            sb.AppendLine("LightLimitChanger: [SKIP] V2 Setup(), V1 ApplytoAvatar(MenuCommand), and prefab were not found. Tried prefabs: " + string.Join(", ", LLCPrefabNames));
+            sb.AppendLine(L("LightLimitChanger: [SKIP] V2 Setup()、V1 ApplytoAvatar(MenuCommand)、Prefabが見つかりません。検索対象: ") + string.Join(", ", LLCPrefabNames));
             return;
         }
 
         if (!PrefabHasAnyComponentType(prefab, LLCInstalledTypeNames))
         {
-            sb.AppendLine("LightLimitChanger: [WARN] Prefab found but known V1/V2 component types were not detected: " + AssetDatabase.GetAssetPath(prefab));
+            sb.AppendLine(L("LightLimitChanger: [WARN] Prefabを検出しましたが既知のV1/V2型がありません: ") + AssetDatabase.GetAssetPath(prefab));
         }
 
         if (!apply)
         {
-            sb.AppendLine("LightLimitChanger: [DRY] Instantiate prefab " + AssetDatabase.GetAssetPath(prefab) + " under " + avatarRoot.name + " (V1 fallback)");
+            sb.AppendLine(L("LightLimitChanger: [DRY] 追加予定のPrefab: ") + AssetDatabase.GetAssetPath(prefab) + L(" 配置先: ") + avatarRoot.name + L("（V1代替方式）"));
             return;
         }
 
         var instanceObj = PrefabUtility.InstantiatePrefab(prefab, avatarRoot.transform) as GameObject;
         if (instanceObj == null)
         {
-            sb.AppendLine("LightLimitChanger: [ERROR] InstantiatePrefab returned null");
+            sb.AppendLine(L("LightLimitChanger: [ERROR] Prefabを生成できませんでした"));
             return;
         }
 
         Undo.RegisterCreatedObjectUndo(instanceObj, "Add LightLimitChanger");
         EditorUtility.SetDirty(instanceObj);
-        sb.AppendLine("LightLimitChanger: [OK] Added prefab fallback " + GetPath(instanceObj.transform));
+        sb.AppendLine(L("LightLimitChanger: [OK] 代替方式でPrefabを追加 ") + GetPath(instanceObj.transform));
     }
 
     private static bool HasLightLimitChanger(GameObject avatarRoot)
@@ -2075,13 +2015,13 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
         if (!apply)
         {
-            sb.AppendLine("可愛いポーズ: [DRY] 既存の可愛いポーズ系Prefab " + roots.Count + "件を削除予定です。");
+            sb.AppendLine(L("可愛いポーズ: [DRY] 既存の可愛いポーズ系Prefab ") + roots.Count + L("件を削除予定です。"));
             return roots.Count;
         }
 
         foreach (var root in roots)
             Undo.DestroyObjectImmediate(root);
-        sb.AppendLine("可愛いポーズ: [OK] 既存の可愛いポーズ系Prefab " + roots.Count + "件を削除しました。");
+        sb.AppendLine(L("可愛いポーズ: [OK] 既存の可愛いポーズ系Prefab ") + roots.Count + L("件を削除しました。"));
         return roots.Count;
     }
 
@@ -2092,22 +2032,22 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
         if (!apply)
         {
-            sb.AppendLine("LightLimitChanger: [DRY] 既存のLightLimitChanger系Prefab " + roots.Count + "件を削除予定です。");
+            sb.AppendLine(L("LightLimitChanger: [DRY] 既存のLightLimitChanger系Prefab ") + roots.Count + L("件を削除予定です。"));
             return roots.Count;
         }
 
         foreach (var root in roots)
             Undo.DestroyObjectImmediate(root);
-        sb.AppendLine("LightLimitChanger: [OK] 既存のLightLimitChanger系Prefab " + roots.Count + "件を削除しました。");
+        sb.AppendLine(L("LightLimitChanger: [OK] 既存のLightLimitChanger系Prefab ") + roots.Count + L("件を削除しました。"));
         return roots.Count;
     }
 
     private string FormatKawaiiPoseInstallSuffix(KawaiiPoseInstallInfo info)
     {
-        if (info.HasNormal && info.HasEightBitNoFoot) return "（通常 + 8bit）";
-        if (info.HasNormal) return "（通常）";
+        if (info.HasNormal && info.HasEightBitNoFoot) return L("（通常 + 8bit）");
+        if (info.HasNormal) return L("（通常）");
         if (info.HasEightBitNoFoot) return "（8bit）";
-        return info.HasAny ? "（Prefabのみ/種別不明）" : "";
+        return info.HasAny ? L("（Prefabのみ/種別不明）") : "";
     }
 
     private string FormatLightLimitChangerInstallSuffix(LightLimitChangerInstallInfo info)
@@ -2115,7 +2055,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var parts = new List<string>();
         if (info.HasV1) parts.Add("V1");
         if (info.HasV2) parts.Add("V2");
-        if (info.HasPrefabOnly) parts.Add("Prefabのみ");
+        if (info.HasPrefabOnly) parts.Add(L("Prefabのみ"));
         return parts.Count > 0 ? "（" + string.Join(" + ", parts) + "）" : "";
     }
 
@@ -2152,12 +2092,12 @@ public class AkiirayAvatarSetupTool : EditorWindow
         switch (kawaiiPoseInstallBehavior)
         {
             case KawaiiPoseInstallBehavior.OfficialWithDialogs:
-                sb.AppendLine(prefabName + ": [DRY] 公式AddPrefabを実行予定。対応アバター用プリセット適用確認やプレビルド確認が表示される場合があります。");
+                sb.AppendLine(prefabName + L(": [DRY] 公式AddPrefabを実行予定。対応アバター用プリセット適用確認やプレビルド確認が表示される場合があります。"));
                 return;
             case KawaiiPoseInstallBehavior.PrefabOnly:
                 {
                     var prefab = FindKawaiiPrefabByExactNameCached(prefabName);
-                    sb.AppendLine(prefabName + ": [DRY] Prefabのみ追加予定です。対応アバター用プリセット適用とプレビルドは行いません。" + (prefab != null ? " Prefab: " + AssetDatabase.GetAssetPath(prefab) : ""));
+                    sb.AppendLine(prefabName + L(": [DRY] Prefabのみ追加予定です。対応アバター用プリセット適用とプレビルドは行いません。") + (prefab != null ? " Prefab: " + AssetDatabase.GetAssetPath(prefab) : ""));
                     return;
                 }
             default:
@@ -2165,9 +2105,9 @@ public class AkiirayAvatarSetupTool : EditorWindow
                     var prefab = FindKawaiiPrefabByExactNameCached(prefabName);
                     var presetMatch = FindKawaiiPresetMatch(avatarRoot, prefab);
                     if (presetMatch != null)
-                        sb.AppendLine(prefabName + ": [DRY] Prefabを追加し、対応アバター用プリセット「" + presetMatch.AvatarName + "」を自動適用予定です。プレビルドは実行しません。");
+                        sb.AppendLine(prefabName + L(": [DRY] Prefabを追加し、対応アバター用プリセット「") + presetMatch.AvatarName + L("」を自動適用予定です。プレビルドは実行しません。"));
                     else
-                        sb.AppendLine(prefabName + ": [DRY] Prefabを追加予定です。対応アバター用プリセットは見つかりませんでした。プレビルドは実行しません。");
+                        sb.AppendLine(prefabName + L(": [DRY] Prefabを追加予定です。対応アバター用プリセットは見つかりませんでした。プレビルドは実行しません。"));
                     return;
                 }
         }
@@ -2178,7 +2118,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var componentType = FindType(KawaiiComponentTypeName);
         if (componentType == null)
         {
-            sb.AppendLine(prefabName + ": [SKIP] KawaiiPosing type not found");
+            sb.AppendLine(prefabName + L(": [SKIP] KawaiiPosing型が見つかりません"));
             return;
         }
 
@@ -2188,7 +2128,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
         if (exists)
         {
-            sb.AppendLine(prefabName + ": [SKIP] Already installed");
+            sb.AppendLine(prefabName + L(": [SKIP] 導入済み"));
             return;
         }
 
@@ -2197,18 +2137,18 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var addPrefab = menuType?.GetMethod("AddPrefab", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Static, null, new[] { typeof(string) }, null);
         if (addPrefab == null)
         {
-            sb.AppendLine(prefabName + ": [SKIP] Official AddPrefab(string) not found");
+            sb.AppendLine(prefabName + L(": [SKIP] 公式AddPrefab(string)が見つかりません"));
             return;
         }
 
         if (!apply)
         {
-            sb.AppendLine(prefabName + ": [DRY] 公式AddPrefabを実行予定。対応アバター用プリセット適用確認やプレビルド確認が表示される場合があります。");
+            sb.AppendLine(prefabName + L(": [DRY] 公式AddPrefabを実行予定。対応アバター用プリセット適用確認やプレビルド確認が表示される場合があります。"));
             return;
         }
 
         InvokeWithSelection(avatarRoot, () => addPrefab.Invoke(null, new object[] { prefabName }));
-        sb.AppendLine(prefabName + ": [OK] 公式AddPrefabを実行しました。公式ツール側の確認ダイアログが表示される場合があります。");
+        sb.AppendLine(prefabName + L(": [OK] 公式AddPrefabを実行しました。公式ツール側の確認ダイアログが表示される場合があります。"));
     }
 
     private void InstallKawaiiPrefabOnly(StringBuilder sb, GameObject avatarRoot, string prefabName, bool apply)
@@ -2216,27 +2156,27 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var prefab = FindKawaiiPrefabByExactNameCached(prefabName);
         if (prefab == null)
         {
-            sb.AppendLine(prefabName + ": [SKIP] Prefab not found for silent install");
+            sb.AppendLine(prefabName + L(": [SKIP] 確認なし導入に対応するPrefabがありません"));
             return;
         }
 
         var prefabPath = AssetDatabase.GetAssetPath(prefab);
         if (!apply)
         {
-            sb.AppendLine(prefabName + ": [DRY] Prefabのみ追加予定です。対応アバター用プリセット適用とプレビルドは行いません。Prefab: " + prefabPath);
+            sb.AppendLine(prefabName + L(": [DRY] Prefabのみ追加予定です。対応アバター用プリセット適用とプレビルドは行いません。Prefab: ") + prefabPath);
             return;
         }
 
         var instanceObj = PrefabUtility.InstantiatePrefab(prefab, avatarRoot.transform) as GameObject;
         if (instanceObj == null)
         {
-            sb.AppendLine(prefabName + ": [ERROR] Silent install prefab failed: InstantiatePrefab returned null");
+            sb.AppendLine(prefabName + L(": [ERROR] 確認なし導入でPrefabを生成できませんでした"));
             return;
         }
 
         Undo.RegisterCreatedObjectUndo(instanceObj, "Add " + prefabName);
         EditorUtility.SetDirty(instanceObj);
-        sb.AppendLine(prefabName + ": [OK] Prefabのみ追加しました。対応アバター用プリセット適用とプレビルドは行っていません。Prefab: " + prefabPath);
+        sb.AppendLine(prefabName + L(": [OK] Prefabのみ追加しました。対応アバター用プリセット適用とプレビルドは行っていません。Prefab: ") + prefabPath);
     }
 
     private void InstallKawaiiPresetAutoSkipPrebuild(StringBuilder sb, GameObject avatarRoot, string prefabName, bool apply)
@@ -2244,7 +2184,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var componentType = FindType(KawaiiComponentTypeName);
         if (componentType == null)
         {
-            sb.AppendLine(prefabName + ": [SKIP] KawaiiPosing type not found");
+            sb.AppendLine(prefabName + L(": [SKIP] KawaiiPosing型が見つかりません"));
             return;
         }
 
@@ -2254,14 +2194,14 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
         if (exists)
         {
-            sb.AppendLine(prefabName + ": [SKIP] Already installed");
+            sb.AppendLine(prefabName + L(": [SKIP] 導入済み"));
             return;
         }
 
         var prefab = FindKawaiiPrefabByExactNameCached(prefabName);
         if (prefab == null)
         {
-            sb.AppendLine(prefabName + ": [SKIP] Prefab not found");
+            sb.AppendLine(prefabName + L(": [SKIP] Prefabが見つかりません"));
             return;
         }
 
@@ -2269,16 +2209,16 @@ public class AkiirayAvatarSetupTool : EditorWindow
         if (!apply)
         {
             if (presetMatch != null)
-                sb.AppendLine(prefabName + ": [DRY] Prefabを追加し、対応アバター用プリセット「" + presetMatch.AvatarName + "」を自動適用予定です。プレビルドは実行しません。");
+                sb.AppendLine(prefabName + L(": [DRY] Prefabを追加し、対応アバター用プリセット「") + presetMatch.AvatarName + L("」を自動適用予定です。プレビルドは実行しません。"));
             else
-                sb.AppendLine(prefabName + ": [DRY] Prefabを追加予定です。対応アバター用プリセットは見つかりませんでした。プレビルドは実行しません。");
+                sb.AppendLine(prefabName + L(": [DRY] Prefabを追加予定です。対応アバター用プリセットは見つかりませんでした。プレビルドは実行しません。"));
             return;
         }
 
         var instanceObj = PrefabUtility.InstantiatePrefab(prefab, avatarRoot.transform) as GameObject;
         if (instanceObj == null)
         {
-            sb.AppendLine(prefabName + ": [ERROR] InstantiatePrefab returned null");
+            sb.AppendLine(prefabName + L(": [ERROR] Prefabを生成できませんでした"));
             return;
         }
 
@@ -2287,20 +2227,20 @@ public class AkiirayAvatarSetupTool : EditorWindow
 
         if (presetMatch == null)
         {
-            sb.AppendLine(prefabName + ": [OK] Prefabを追加しました。対応アバター用プリセットは見つかりませんでした。プレビルドは実行していません。");
+            sb.AppendLine(prefabName + L(": [OK] Prefabを追加しました。対応アバター用プリセットは見つかりませんでした。プレビルドは実行していません。"));
             return;
         }
 
         try
         {
             if (ApplyKawaiiPresetToInstance(instanceObj, presetMatch.Preset, sb))
-                sb.AppendLine(prefabName + ": [OK] Prefabを追加し、対応アバター用プリセット「" + presetMatch.AvatarName + "」を自動適用しました。プレビルドは実行していません。");
+                sb.AppendLine(prefabName + L(": [OK] Prefabを追加し、対応アバター用プリセット「") + presetMatch.AvatarName + L("」を自動適用しました。プレビルドは実行していません。"));
             else
-                sb.AppendLine(prefabName + ": [WARN] Prefabは追加しましたが、対応アバター用プリセットの適用に失敗しました: PosingSystemコンポーネントまたはPresetが見つかりません。");
+                sb.AppendLine(prefabName + L(": [WARN] Prefabは追加しましたが、対応アバター用プリセットの適用に失敗しました: PosingSystemコンポーネントまたはPresetが見つかりません。"));
         }
         catch (Exception ex)
         {
-            sb.AppendLine(prefabName + ": [WARN] Prefabは追加しましたが、対応アバター用プリセットの適用に失敗しました: " + GetInvocationErrorMessage(ex));
+            sb.AppendLine(prefabName + L(": [WARN] Prefabは追加しましたが、対応アバター用プリセットの適用に失敗しました: ") + GetInvocationErrorMessage(ex));
         }
     }
 
@@ -2515,37 +2455,37 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var existing = avatarRoot.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == "NadeSystem");
         if (existing != null && !reinstallNadeSystem)
         {
-            sb.AppendLine("赤夜式 撫で音: [SKIP] 既にNadeSystemが導入済みです。設定を変更する場合は「赤夜式 撫で音を削除して入れ直す」を有効にしてください。");
+            sb.AppendLine(L("赤夜式 撫で音: [SKIP] 既にNadeSystemが導入済みです。設定を変更する場合は「赤夜式 撫で音を削除して入れ直す」を有効にしてください。"));
             return;
         }
 
         var nadePrefab = FindNadePrefab(NadeSystemGUID, "NadeSystem");
         if (nadePrefab == null)
         {
-            sb.AppendLine("赤夜式 撫で音: [ERROR] NadeSystem Prefabが見つかりません。");
+            sb.AppendLine(L("赤夜式 撫で音: [ERROR] NadeSystem Prefabが見つかりません。"));
             return;
         }
 
         if (!apply)
         {
-            if (existing != null) sb.AppendLine("赤夜式 撫で音: [DRY] 既存のNadeSystemを削除して再導入予定です。");
-            sb.AppendLine("赤夜式 撫で音: [DRY] NadeSystem Prefabを追加予定です。");
-            sb.AppendLine(string.Format("赤夜式 撫で音: [DRY] Contact Radius={0}, Contact Offset Y={1} を適用予定です。", nadeContactRadius, nadeHeadOffsetY));
-            sb.AppendLine("赤夜式 撫で音: [DRY] FootSystem: " + (installNadeFootSystem ? "ON（FootSystem と FootSystemMenu を追加予定）" : "OFF"));
-            sb.AppendLine(string.Format("赤夜式 撫で音: [DRY] 影シェーダー: 手={0}, 頭={1}, 足={2}", OnOff(installNadeShadowForHands), OnOff(installNadeShadowForHead), OnOff(installNadeFootSystem && installNadeShadowForFeet)));
-            sb.AppendLine("赤夜式 撫で音: [DRY] カメラ撫でスフィア: " + OnOff(installNadeSphere));
+            if (existing != null) sb.AppendLine(L("赤夜式 撫で音: [DRY] 既存のNadeSystemを削除して再導入予定です。"));
+            sb.AppendLine(L("赤夜式 撫で音: [DRY] NadeSystem Prefabを追加予定です。"));
+            sb.AppendLine(string.Format(L("赤夜式 撫で音: [DRY] Contact Radius={0}, Contact Offset Y={1} を適用予定です。"), nadeContactRadius, nadeHeadOffsetY));
+            sb.AppendLine(L("赤夜式 撫で音: [DRY] FootSystem: ") + (installNadeFootSystem ? L("ON（FootSystem と FootSystemMenu を追加予定）") : "OFF"));
+            sb.AppendLine(string.Format(L("赤夜式 撫で音: [DRY] 影シェーダー: 手={0}, 頭={1}, 足={2}"), OnOff(installNadeShadowForHands), OnOff(installNadeShadowForHead), OnOff(installNadeFootSystem && installNadeShadowForFeet)));
+            sb.AppendLine(L("赤夜式 撫で音: [DRY] カメラ撫でスフィア: ") + OnOff(installNadeSphere));
             return;
         }
 
         if (existing != null)
         {
             Undo.DestroyObjectImmediate(existing.gameObject);
-            sb.AppendLine("赤夜式 撫で音: [OK] 既存のNadeSystemを削除しました。");
+            sb.AppendLine(L("赤夜式 撫で音: [OK] 既存のNadeSystemを削除しました。"));
         }
 
         var nadeSystem = InstantiateNadePrefab(nadePrefab, avatarRoot.transform, sb, "NadeSystem");
         if (nadeSystem == null) return;
-        sb.AppendLine("赤夜式 撫で音: [OK] NadeSystem Prefabを追加しました。");
+        sb.AppendLine(L("赤夜式 撫で音: [OK] NadeSystem Prefabを追加しました。"));
 
         var rxHeadMain = RequireNadeTransform(sb, nadeSystem.transform, "RxHeadMain");
         var headSystem = RequireNadeTransform(sb, nadeSystem.transform, "HeadSystem");
@@ -2561,7 +2501,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         {
             footSystem = InstantiateNadePrefab(FindNadePrefab(FootSystemGUID, "FootSystem"), nadeSystem.transform, sb, "FootSystem");
             var footMenu = InstantiateNadePrefab(FindNadePrefab(FootSystemMenuGUID, "FootSystemMenu"), nadeControl, sb, "FootSystemMenu");
-            if (footSystem != null && footMenu != null) sb.AppendLine("赤夜式 撫で音: [OK] FootSystem と FootSystemMenu を追加しました。");
+            if (footSystem != null && footMenu != null) sb.AppendLine(L("赤夜式 撫で音: [OK] FootSystem と FootSystemMenu を追加しました。"));
         }
 
         var shadowPrefab = FindNadePrefab(NadeShadowGUID, "NadeShadow");
@@ -2583,21 +2523,21 @@ public class AkiirayAvatarSetupTool : EditorWindow
         {
             InstantiateNadePrefab(FindNadePrefab(DummyLightGUID, "DummyLight"), nadeSystem.transform, sb, "DummyLight");
             InstantiateNadePrefab(FindNadePrefab(NadeShadowMenuGUID, "NadeShadowMenu"), exMenu, sb, "NadeShadowMenu");
-            sb.AppendLine(string.Format("赤夜式 撫で音: [OK] 影シェーダーを追加しました（手: {0}, 頭: {1}, 足: {2}）。", OnOff(installNadeShadowForHands), OnOff(installNadeShadowForHead), OnOff(installNadeFootSystem && installNadeShadowForFeet)));
+            sb.AppendLine(string.Format(L("赤夜式 撫で音: [OK] 影シェーダーを追加しました（手: {0}, 頭: {1}, 足: {2}）。"), OnOff(installNadeShadowForHands), OnOff(installNadeShadowForHead), OnOff(installNadeFootSystem && installNadeShadowForFeet)));
         }
 
         if (installNadeSphere)
         {
             var sphere = InstantiateNadePrefab(FindNadePrefab(NadeSphereGUID, "NadeSphere"), nadeSystem.transform, sb, "NadeSphere");
             var sphereMenu = InstantiateNadePrefab(FindNadePrefab(NadeSphereMenuGUID, "NadeSphereMenu"), nadeControl, sb, "NadeSphereMenu");
-            if (sphere != null && sphereMenu != null) sb.AppendLine("赤夜式 撫で音: [OK] カメラ撫でスフィアを追加しました。");
+            if (sphere != null && sphereMenu != null) sb.AppendLine(L("赤夜式 撫で音: [OK] カメラ撫でスフィアを追加しました。"));
         }
 
         if (headSystem != null)
         {
             Undo.RecordObject(headSystem.gameObject, "Initialize Nade HeadSystem");
             headSystem.gameObject.SetActive(false);
-            sb.AppendLine("赤夜式 撫で音: [OK] HeadSystemを初期状態に戻しました。");
+            sb.AppendLine(L("赤夜式 撫で音: [OK] HeadSystemを初期状態に戻しました。"));
         }
     }
 
@@ -2611,19 +2551,19 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var animator = avatarRoot.GetComponentInChildren<Animator>(true);
         var headBone = animator != null && animator.isHuman ? animator.GetBoneTransform(HumanBodyBones.Head) : null;
         Vector3 headPosition = headBone != null ? headBone.position : avatarRoot.transform.position;
-        if (headBone == null) sb.AppendLine("赤夜式 撫で音: [WARN] Head boneを取得できないためAvatar Root位置を使用します。");
+        if (headBone == null) sb.AppendLine(L("赤夜式 撫で音: [WARN] Head boneを取得できないためAvatar Root位置を使用します。"));
 
         var descriptor = avatarRoot.GetComponent("VRCAvatarDescriptor");
         Vector3 viewPosition;
         if (!TryGetVector3Member(descriptor, "ViewPosition", out viewPosition))
         {
             viewPosition = avatarRoot.transform.InverseTransformPoint(headPosition);
-            sb.AppendLine("赤夜式 撫で音: [WARN] ViewPositionを取得できないためHead bone位置を使用します。");
+            sb.AppendLine(L("赤夜式 撫で音: [WARN] ViewPositionを取得できないためHead bone位置を使用します。"));
         }
         Undo.RecordObjects(new UnityEngine.Object[] { rxHeadMain, headSystem }, "Configure Nade contacts");
         rxHeadMain.position = headPosition + avatarRoot.transform.up * nadeHeadOffsetY;
         headSystem.position = avatarRoot.transform.TransformPoint(viewPosition);
-        sb.AppendLine(string.Format("赤夜式 撫で音: [{0}] Contact Radius={1}, Contact Offset Y={2} を適用しました。", radiusSet ? "OK" : "WARN", nadeContactRadius, nadeHeadOffsetY));
+        sb.AppendLine(string.Format(L("赤夜式 撫で音: [{0}] Contact Radius={1}, Contact Offset Y={2} を適用しました。"), radiusSet ? "OK" : "WARN", nadeContactRadius, nadeHeadOffsetY));
     }
 
     private static bool SetFloatMember(object target, string name, float value)
@@ -2654,16 +2594,16 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var found = root != null ? root.Find(path) : null;
         if (found == null && root != null && path.IndexOf('/') < 0)
             found = root.GetComponentsInChildren<Transform>(true).FirstOrDefault(t => t.name == path);
-        if (found == null) sb.AppendLine("赤夜式 撫で音: [ERROR] 必須オブジェクト '" + path + "' が見つかりません。NadeSystem Prefabの構造が想定と異なる可能性があります。");
+        if (found == null) sb.AppendLine(L("赤夜式 撫で音: [ERROR] 必須オブジェクト '") + path + L("' が見つかりません。NadeSystem Prefabの構造が想定と異なる可能性があります。"));
         return found;
     }
 
     private GameObject InstantiateNadePrefab(GameObject prefab, Transform parent, StringBuilder sb, string label)
     {
-        if (prefab == null) { sb.AppendLine("赤夜式 撫で音: [ERROR] " + label + " Prefabが見つかりません。"); return null; }
-        if (parent == null) { sb.AppendLine("赤夜式 撫で音: [ERROR] " + label + " の追加先が見つかりません。"); return null; }
+        if (prefab == null) { sb.AppendLine(L("赤夜式 撫で音: [ERROR] ") + label + L(" Prefabが見つかりません。")); return null; }
+        if (parent == null) { sb.AppendLine(L("赤夜式 撫で音: [ERROR] ") + label + L(" の追加先が見つかりません。")); return null; }
         var instance = PrefabUtility.InstantiatePrefab(prefab, parent) as GameObject;
-        if (instance == null) { sb.AppendLine("赤夜式 撫で音: [ERROR] " + label + " の追加に失敗しました。"); return null; }
+        if (instance == null) { sb.AppendLine(L("赤夜式 撫で音: [ERROR] ") + label + L(" の追加に失敗しました。")); return null; }
         Undo.RegisterCreatedObjectUndo(instance, "Add " + label);
         return instance;
     }
@@ -2692,7 +2632,7 @@ public class AkiirayAvatarSetupTool : EditorWindow
         {
             if (avatarRoot.GetComponentsInChildren<Transform>(true).Any(t => t.name == name))
             {
-                sb.AppendLine(label + ": [SKIP] Already installed: " + name);
+                sb.AppendLine(label + L(": [SKIP] 導入済み: ") + name);
                 return;
             }
         }
@@ -2700,26 +2640,26 @@ public class AkiirayAvatarSetupTool : EditorWindow
         var prefab = FindPrefabByNames(prefabNames);
         if (prefab == null)
         {
-            sb.AppendLine(label + ": [SKIP] Prefab not found. Tried: " + string.Join(", ", prefabNames));
+            sb.AppendLine(label + L(": [SKIP] Prefabが見つかりません。検索対象: ") + string.Join(", ", prefabNames));
             return;
         }
 
         if (!apply)
         {
-            sb.AppendLine(label + ": [DRY] Instantiate prefab " + AssetDatabase.GetAssetPath(prefab) + " under " + avatarRoot.name);
+            sb.AppendLine(label + L(": [DRY] 追加予定のPrefab: ") + AssetDatabase.GetAssetPath(prefab) + L(" 配置先: ") + avatarRoot.name);
             return;
         }
 
         var instanceObj = PrefabUtility.InstantiatePrefab(prefab, avatarRoot.transform) as GameObject;
         if (instanceObj == null)
         {
-            sb.AppendLine(label + ": [ERROR] InstantiatePrefab returned null");
+            sb.AppendLine(label + L(": [ERROR] Prefabを生成できませんでした"));
             return;
         }
 
         Undo.RegisterCreatedObjectUndo(instanceObj, "Add " + label);
         EditorUtility.SetDirty(instanceObj);
-        sb.AppendLine(label + ": [OK] Added " + GetPath(instanceObj.transform));
+        sb.AppendLine(label + L(": [OK] 追加: ") + GetPath(instanceObj.transform));
     }
 
     private GameObject FindPrefabByNames(string[] names)
@@ -2917,23 +2857,24 @@ public class AvatarSetupLogWindow : EditorWindow
 
     public static void ShowLog(string text)
     {
-        var window = GetWindow<AvatarSetupLogWindow>("Avatar Setup 詳細ログ");
-        window.log = string.IsNullOrEmpty(text) ? "詳細ログはまだありません。" : text;
+        var window = GetWindow<AvatarSetupLogWindow>(L("Avatar Setup 詳細ログ"));
+        window.log = string.IsNullOrEmpty(text) ? L("詳細ログはまだありません。") : text;
         window.Focus();
     }
 
     private void OnGUI()
     {
-        EditorGUILayout.LabelField("Avatar Setup 詳細ログ", EditorStyles.boldLabel);
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
+        EditorGUILayout.LabelField(L("Avatar Setup 詳細ログ"), EditorStyles.boldLabel);
 
         using (new EditorGUILayout.HorizontalScope())
         {
-            if (GUILayout.Button("ログをコピー"))
+            if (GUILayout.Button(L("ログをコピー")))
             {
                 EditorGUIUtility.systemCopyBuffer = log;
             }
 
-            if (GUILayout.Button("Consoleへ出力"))
+            if (GUILayout.Button(L("Consoleへ出力")))
             {
                 Debug.Log(log);
             }

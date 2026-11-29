@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEditor;
 using UnityEngine;
 using System;
@@ -22,12 +23,12 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 throw new ArgumentException("Prefab path is empty.", nameof(prefabAssetPath));
 
             if (!ToolkitSelectionUtility.IsPrefabAssetPath(prefabAssetPath))
-                throw new ArgumentException("指定されたパスはPrefab Assetではありません: " + prefabAssetPath, nameof(prefabAssetPath));
+                throw new ArgumentException(L("指定されたパスはPrefab Assetではありません: ") + prefabAssetPath, nameof(prefabAssetPath));
 
             Path = prefabAssetPath;
             Root = PrefabUtility.LoadPrefabContents(prefabAssetPath);
             if (Root == null)
-                throw new InvalidOperationException("Prefabを読み込めませんでした: " + prefabAssetPath);
+                throw new InvalidOperationException(L("Prefabを読み込めませんでした: ") + prefabAssetPath);
         }
 
         public void Save()

@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -27,7 +28,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             var renderer = avatar.VisemeSkinnedMesh;
             var mesh = renderer ? renderer.sharedMesh : null;
             if (!head || !mesh || !renderer.transform.IsChildOf(avatar.transform))
-                throw new InvalidOperationException("Humanoid Head とアバター内の Viseme Renderer が必要です。");
+                throw new InvalidOperationException(L("Humanoid Head とアバター内の Viseme Renderer が必要です。"));
 
             // BakeMesh(false) の結果を回転と平行移動でワールドへ戻す。
             // 対応する Renderer のスケールを二重適用しない。
@@ -43,7 +44,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 var points = baked.vertices.Select(toFace.MultiplyPoint3x4).ToArray();
                 var normals = baked.normals.Select(toFace.MultiplyVector).ToArray();
                 if (points.Length != mesh.vertexCount || normals.Length != points.Length || points.Length == 0)
-                    throw new InvalidOperationException("顔メッシュの頂点または法線を取得できません。");
+                    throw new InvalidOperationException(L("顔メッシュの頂点または法線を取得できません。"));
 
                 var regions = new List<int[]>();
                 var names = avatar.VisemeBlendShapes ?? Array.Empty<string>();
@@ -65,7 +66,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 }
 
                 if (regions.Count < 2)
-                    throw new InvalidOperationException("有効な Viseme の変位領域が2種類未満です。現在位置を維持します。");
+                    throw new InvalidOperationException(L("有効な Viseme の変位領域が2種類未満です。現在位置を維持します。"));
                 var consensus = Median(regions.Select(r => Median(r.Select(i => points[i]))));
                 var accepted = regions.Where(r => Vector3.Distance(Median(r.Select(i => points[i])), consensus) <= .045f * scale).ToArray();
                 var votes = new int[points.Length];
@@ -73,7 +74,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     foreach (int index in region) votes[index]++;
                 var shared = Enumerable.Range(0, points.Length).Where(i => votes[i] >= 2).ToArray();
                 if (shared.Length < 8)
-                    throw new InvalidOperationException("複数の Viseme で一致する口元領域が不足しています。");
+                    throw new InvalidOperationException(L("複数の Viseme で一致する口元領域が不足しています。"));
 
                 var middle = Median(shared.Select(i => points[i]));
                 var width = Mathf.Max(.004f * scale, shared.Select(i => Mathf.Abs(points[i].x - middle.x))
@@ -90,11 +91,11 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     front = FindFront(normals);
                 }
                 if (front.Length < 5)
-                    throw new InvalidOperationException("顔の正面を特定できません。");
+                    throw new InvalidOperationException(L("顔の正面を特定できません。"));
                 var mouth = Median(front);
                 var relative = mouth - frame.inverse.MultiplyPoint3x4(head.position);
                 if (relative.magnitude > .20f * scale || relative.z < -.035f * scale)
-                    throw new InvalidOperationException("口元候補が Head 付近にありません。ボーン、正面方向、スケールを確認してください。");
+                    throw new InvalidOperationException(L("口元候補が Head 付近にありません。ボーン、正面方向、スケールを確認してください。"));
 
                 bool projected = Project(mouth, points, normals, triangles, .015f * scale, out var surface);
                 var strip = Enumerable.Range(0, points.Length)
@@ -133,7 +134,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 Vector3.Dot(x.normalized, target.right) < .999f ||
                 Vector3.Dot(y.normalized, target.up) < .999f ||
                 Vector3.Dot(z.normalized, target.forward) < .999f)
-                throw new InvalidOperationException("負、非一様、またはせん断を含むスケールには対応していません。");
+                throw new InvalidOperationException(L("負、非一様、またはせん断を含むスケールには対応していません。"));
             return s;
         }
 

@@ -28,7 +28,7 @@ VRC Avatar Toolkit Plus は、VRChat アバター制作・改変作業を効率�
 
 ## Avatar Preflight Fixer
 
-`Tools > VRC Avatar Toolkit Plus > Avatar Preflight Fixer`
+`Tools > VRC Avatar Toolkit Plus > Avatar Settings > Avatar Preflight Fixer`
 
 SDK 3.10.5のビルド阻害エラーを基準に、複数アバターが参照するImporterを一括修正します。
 
@@ -46,7 +46,7 @@ BlendShape NormalsはSDK Auto Fix相当のLegacy有効化（初期値）、Impor
 
 ## Avatar Setup
 
-`Tools > VRC Avatar Toolkit Plus > Avatar Setup`
+`Tools > VRC Avatar Toolkit Plus > Avatar Setup > Toolkit Setup`
 
 アバターへの各種ツール・ギミックの導入を支援するメイン機能です。
 
@@ -73,13 +73,15 @@ BlendShape NormalsはSDK Auto Fix相当のLegacy有効化（初期値）、Impor
 
 ---
 
-## Kissギミック位置調整
+## Kissギミック導入・位置調整
+
+`Avatar Setup > Kiss Gimmick Setup` で、選択したHierarchyアバターにRealKiss・JustKissSFXのMA版Prefabを導入できます。通常のToolkit SetupとQuick Setupは独立しています。`Language > 日本語 / English` で各ウィンドウの表示言語を選択できます。
 
 導入済みの RealKissSystem・JustKissSFX の位置を推定し、Scene View で確認・微調整してから適用できます。 [操作・対応構成](Documentation~/KissPositionAdjuster.md)
 
 ## Material Copy
 
-`Tools > VRC Avatar Toolkit Plus > Material > Material Copy Window`
+`Tools > VRC Avatar Toolkit Plus > Prefab & Material Copy`
 
 アバターや Prefab で使用されている Material を複製し、安全に差し替えるためのツールです。
 
@@ -150,7 +152,7 @@ Hierarchy の右クリックメニューから利用できる項目も用意さ�
 
 ## VRC Dynamics Duplicate Cleaner
 
-`Tools > VRC Avatar Toolkit Plus > Dynamics`
+`Tools > VRC Avatar Toolkit Plus > Avatar Repair > Duplicate Component Cleaner`
 
 同一 GameObject に重複して存在する VRC Dynamics コンポーネントを検出し、安全に整理します。
 

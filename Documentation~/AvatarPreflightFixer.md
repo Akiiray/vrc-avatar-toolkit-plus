@@ -2,7 +2,7 @@
 
 ## 使い方
 
-1. `Tools > VRC Avatar Toolkit Plus > Avatar Preflight Fixer` を開きます。
+1. `Tools > VRC Avatar Toolkit Plus > Avatar Settings > Avatar Preflight Fixer` を開きます。
 2. Hierarchyの選択対象／全アバター、またはPrefabフォルダを指定します。フォルダ検索はサブフォルダのON/OFFを選べます。
 3. 修正項目とBlendShape方式を選択します。
 4. 「解析／変更プレビュー」で変更前後、参照元アバター、共有、フォルダ外参照、適用不可理由を確認します。

@@ -4,6 +4,9 @@
 
 ### Added
 
+- メニューを用途別に整理し、Languageから日本語・英語を選択できます。
+- 専用のKiss Gimmick Setupで複数アバターへの導入と自動位置調整、詳細ウィンドウでXYZの相対調整ができます。
+
 - 導入済みのRealKissSystemとJustKissSFXを調整する専用ウィンドウを追加しました。
 - 複数Visemeを使った位置推定、Scene Viewのプレビュー、微調整、一括適用とUndo／Redoに対応しました。
 

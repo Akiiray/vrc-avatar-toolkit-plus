@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEngine;
 using UnityEditor;
 using System;
@@ -11,7 +12,7 @@ public class AvatarDebugReporter : EditorWindow
     private Vector2 scroll;
     private string report = "";
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/Avatar Debug Reporter")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Avatar Debug Reporter", false, 60)]
     public static void Open()
     {
         GetWindow<AvatarDebugReporter>("Avatar Debug Reporter");
@@ -19,14 +20,15 @@ public class AvatarDebugReporter : EditorWindow
 
     private void OnGUI()
     {
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
         EditorGUILayout.LabelField("Avatar Debug Reporter", EditorStyles.boldLabel);
 
-        if (GUILayout.Button("選択中アバターを解析"))
+        if (GUILayout.Button(L("選択中アバターを解析")))
         {
             var selected = Selection.activeGameObject;
             if (selected == null)
             {
-                report = "GameObjectが選択されていません。";
+                report = L("GameObjectが選択されていません。");
             }
             else
             {
@@ -36,12 +38,12 @@ public class AvatarDebugReporter : EditorWindow
 
         EditorGUILayout.BeginHorizontal();
 
-        if (GUILayout.Button("クリップボードへコピー"))
+        if (GUILayout.Button(L("クリップボードへコピー")))
         {
             EditorGUIUtility.systemCopyBuffer = report;
         }
 
-        if (GUILayout.Button("Consoleへ出力"))
+        if (GUILayout.Button(L("Consoleへ出力")))
         {
             Debug.Log(report);
         }
@@ -59,30 +61,30 @@ public class AvatarDebugReporter : EditorWindow
 
         var avatarRoot = FindAvatarRoot(selected);
 
-        sb.AppendLine("# Avatar Debug Report");
-        sb.AppendLine("Generated: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+        sb.AppendLine(L("# アバターデバッグレポート"));
+        sb.AppendLine(L("生成日時: ") + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
         sb.AppendLine("Unity: " + Application.unityVersion);
         sb.AppendLine();
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## Target");
-        sb.AppendLine("Selected: " + GetPath(selected.transform));
-        sb.AppendLine("Avatar Root: " + (avatarRoot != null ? GetPath(avatarRoot.transform) : "<not found>"));
+        sb.AppendLine(L("## 対象"));
+        sb.AppendLine(L("選択中: ") + GetPath(selected.transform));
+        sb.AppendLine(L("アバタールート: ") + (avatarRoot != null ? GetPath(avatarRoot.transform) : L("<未検出>")));
         sb.AppendLine();
 
         if (avatarRoot == null)
         {
-            sb.AppendLine("VRCAvatarDescriptorを持つ親が見つかりません。");
+            sb.AppendLine(L("VRCAvatarDescriptorを持つ親が見つかりません。"));
             return sb.ToString();
         }
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## Dependency Summary");
+        sb.AppendLine(L("## 依存関係の概要"));
         AppendPackageSummary(sb);
         sb.AppendLine();
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## Component Type Status");
+        sb.AppendLine(L("## コンポーネント型の状態"));
         AppendTypeStatus(sb, "AAO / Avatar Optimizer", new[]
         {
             "Anatawa12.AvatarOptimizer.TraceAndOptimize",
@@ -111,7 +113,7 @@ public class AvatarDebugReporter : EditorWindow
             "io.github.azukimochi.LightLimitChanger",
         });
 
-        AppendTypeStatus(sb, "可愛いポーズツール", new[]
+        AppendTypeStatus(sb, L("可愛いポーズツール"), new[]
         {
             "jp.unisakistudio.kawaiiposing.KawaiiPosing",
         });
@@ -124,17 +126,17 @@ public class AvatarDebugReporter : EditorWindow
         sb.AppendLine();
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## Installed Summary");
+        sb.AppendLine(L("## 導入状況"));
         AppendInstalledSummary(sb, avatarRoot);
         sb.AppendLine();
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## KawaiiPosing Detail");
+        sb.AppendLine(L("## KawaiiPosingの詳細"));
         AppendComponentPathList(sb, avatarRoot, "jp.unisakistudio.kawaiiposing.KawaiiPosing");
         sb.AppendLine();
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## LightLimitChanger Detail");
+        sb.AppendLine(L("## LightLimitChangerの詳細"));
         AppendLightLimitChangerVariant(sb);
         AppendComponentPathList(sb, avatarRoot, "io.github.azukimochi.LightLimitChangerComponent");
         AppendComponentPathList(sb, avatarRoot, "io.github.azukimochi.LightLimitChangerSettings");
@@ -142,12 +144,12 @@ public class AvatarDebugReporter : EditorWindow
         sb.AppendLine();
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## NadeSystem Detail");
+        sb.AppendLine(L("## NadeSystemの詳細"));
         AppendComponentPathList(sb, avatarRoot, "RedNightWorks.NadeSystem.NadeSystemSettings");
         sb.AppendLine();
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## Direct Children");
+        sb.AppendLine(L("## 直下の子"));
         foreach (Transform child in avatarRoot.transform)
         {
             sb.AppendLine("- " + child.name);
@@ -156,7 +158,7 @@ public class AvatarDebugReporter : EditorWindow
         sb.AppendLine();
 
         sb.AppendLine("============================================================");
-        sb.AppendLine("## Hierarchy Component Summary");
+        sb.AppendLine(L("## 階層内のコンポーネント集計"));
         AppendHierarchyComponentSummary(sb, avatarRoot);
 
         return sb.ToString();
@@ -172,15 +174,15 @@ public class AvatarDebugReporter : EditorWindow
 
         if (v2Component != null || v2ContextMenu != null)
         {
-            sb.AppendLine("LightLimitChanger Variant: V2 detected");
+            sb.AppendLine(L("LightLimitChangerの種別: V2を検出"));
         }
         else if (v1Settings != null || v1Installer != null)
         {
-            sb.AppendLine("LightLimitChanger Variant: V1 detected");
+            sb.AppendLine(L("LightLimitChangerの種別: V1を検出"));
         }
         else
         {
-            sb.AppendLine("LightLimitChanger Variant: unknown / not detected");
+            sb.AppendLine(L("LightLimitChangerの種別: 不明・未検出"));
         }
     }
 
@@ -203,9 +205,9 @@ public class AvatarDebugReporter : EditorWindow
             "RBS_Suimin-Menu-ja_JP"
         });
 
-        AppendSimpleInstalled(sb, "赤夜式 撫で音", avatarRoot, nadeType);
-        AppendSimpleInstalled(sb, "LightLimitChanger V2 Component", avatarRoot, llcV2Type);
-        AppendSimpleInstalled(sb, "LightLimitChanger V1 Settings", avatarRoot, llcV1Type);
+        AppendSimpleInstalled(sb, L("赤夜式 撫で音"), avatarRoot, nadeType);
+        AppendSimpleInstalled(sb, L("LightLimitChanger V2コンポーネント"), avatarRoot, llcV2Type);
+        AppendSimpleInstalled(sb, L("LightLimitChanger V1設定"), avatarRoot, llcV1Type);
         AppendPrefabNameInstalled(sb, "LightLimitChanger Prefab", avatarRoot, new[] { "Light Limit Changer", "LightLimitChanger" });
         AppendKawaiiInstalled(sb, avatarRoot, kawaiiType);
     }
@@ -214,12 +216,12 @@ public class AvatarDebugReporter : EditorWindow
     {
         if (type == null)
         {
-            sb.AppendLine(label + ": Type not found");
+            sb.AppendLine(label + L(": 型が見つかりません"));
             return;
         }
 
         var comps = root.GetComponentsInChildren(type, true);
-        sb.AppendLine(label + ": " + (comps.Length > 0 ? "Installed" : "Not Installed") + " / Count: " + comps.Length);
+        sb.AppendLine(label + ": " + (comps.Length > 0 ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + L(" / 件数: ") + comps.Length);
 
         foreach (var comp in comps)
         {
@@ -233,12 +235,12 @@ public class AvatarDebugReporter : EditorWindow
     {
         if (lacType == null)
         {
-            sb.AppendLine("LAC: Type not found");
+            sb.AppendLine(L("LAC: 型が見つかりません"));
             return;
         }
 
         var comps = root.GetComponentsInChildren(lacType, true);
-        sb.AppendLine("LAC: " + (comps.Length > 0 ? "Installed" : "Not Installed") + " / Count: " + comps.Length);
+        sb.AppendLine("LAC: " + (comps.Length > 0 ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + L(" / 件数: ") + comps.Length);
 
         foreach (var comp in comps)
         {
@@ -251,14 +253,14 @@ public class AvatarDebugReporter : EditorWindow
             if (presetField != null)
             {
                 object value = presetField.GetValue(comp);
-                sb.AppendLine("    Preset: " + (value != null ? value.ToString() : "<null>"));
+                sb.AppendLine(L("    プリセット: ") + (value != null ? value.ToString() : "<null>"));
             }
         }
 
         var enumType = FindType("dev.limitex.avatar.compressor.CompressorPreset");
         if (enumType != null && enumType.IsEnum)
         {
-            sb.AppendLine("  Available Presets: " + string.Join(", ", Enum.GetNames(enumType)));
+            sb.AppendLine(L("  利用できるプリセット: ") + string.Join(", ", Enum.GetNames(enumType)));
         }
     }
 
@@ -266,12 +268,12 @@ public class AvatarDebugReporter : EditorWindow
     {
         if (kawaiiType == null)
         {
-            sb.AppendLine("可愛いポーズツール: Type not found");
+            sb.AppendLine(L("可愛いポーズツール: Type not found"));
             return;
         }
 
         var comps = root.GetComponentsInChildren(kawaiiType, true);
-        sb.AppendLine("可愛いポーズツール: " + (comps.Length > 0 ? "Installed" : "Not Installed") + " / Count: " + comps.Length);
+        sb.AppendLine(L("可愛いポーズツール: ") + (comps.Length > 0 ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + L(" / 件数: ") + comps.Length);
 
         bool normal = false;
         bool eightBitNoFoot = false;
@@ -290,9 +292,9 @@ public class AvatarDebugReporter : EditorWindow
             sb.AppendLine("  - " + path);
         }
 
-        sb.AppendLine("  Variant 判定:");
-        sb.AppendLine("    可愛いポーズ: " + (normal ? "Found" : "Not Found"));
-        sb.AppendLine("    可愛いポーズ(8bit・足の高さなし): " + (eightBitNoFoot ? "Found" : "Not Found"));
+        sb.AppendLine(L("  Variant 判定:"));
+        sb.AppendLine(L("    可愛いポーズ: ") + (normal ? L("検出") : T("未検出", "Not Found")));
+        sb.AppendLine(L("    可愛いポーズ(8bit・足の高さなし): ") + (eightBitNoFoot ? L("検出") : T("未検出", "Not Found")));
     }
 
     private static void AppendPrefabNameInstalled(StringBuilder sb, string label, GameObject root, string[] names)
@@ -311,7 +313,7 @@ public class AvatarDebugReporter : EditorWindow
             }
         }
 
-        sb.AppendLine(label + ": " + (hits.Count > 0 ? "Installed" : "Not Installed") + " / Count: " + hits.Count);
+        sb.AppendLine(label + ": " + (hits.Count > 0 ? T("導入済み", "Installed") : T("未導入", "Not Installed")) + L(" / 件数: ") + hits.Count);
 
         foreach (var h in hits.Distinct())
         {
@@ -325,7 +327,7 @@ public class AvatarDebugReporter : EditorWindow
 
         if (type == null)
         {
-            sb.AppendLine(fullTypeName + ": Type not found");
+            sb.AppendLine(fullTypeName + L(": 型が見つかりません"));
             return;
         }
 
@@ -357,10 +359,10 @@ public class AvatarDebugReporter : EditorWindow
 
             any = true;
             sb.AppendLine("[OK] " + type.FullName);
-            sb.AppendLine("     Assembly: " + type.Assembly.GetName().Name);
+            sb.AppendLine(L("     アセンブリ: ") + type.Assembly.GetName().Name);
         }
 
-        sb.AppendLine("Status: " + (any ? "Detected" : "Not Detected"));
+        sb.AppendLine(L("状態: ") + (any ? L("検出済み") : T("未検出", "Not Detected")));
         sb.AppendLine();
     }
 
@@ -382,7 +384,7 @@ public class AvatarDebugReporter : EditorWindow
         foreach (var packageName in packageNames)
         {
             string version = TryReadPackageVersion(packageName);
-            sb.AppendLine(packageName + ": " + (string.IsNullOrEmpty(version) ? "<not found>" : version));
+            sb.AppendLine(packageName + ": " + (string.IsNullOrEmpty(version) ? L("<未検出>") : version));
         }
     }
 
@@ -397,16 +399,16 @@ public class AvatarDebugReporter : EditorWindow
         string text = json.text;
         string marker = "\"version\"";
         int index = text.IndexOf(marker, StringComparison.OrdinalIgnoreCase);
-        if (index < 0) return "<version unknown>";
+        if (index < 0) return L("<バージョン不明>");
 
         int colon = text.IndexOf(':', index);
-        if (colon < 0) return "<version unknown>";
+        if (colon < 0) return L("<バージョン不明>");
 
         int firstQuote = text.IndexOf('"', colon + 1);
         int secondQuote = text.IndexOf('"', firstQuote + 1);
 
         if (firstQuote < 0 || secondQuote < 0)
-            return "<version unknown>";
+            return L("<バージョン不明>");
 
         return text.Substring(firstQuote + 1, secondQuote - firstQuote - 1);
     }
@@ -424,8 +426,8 @@ public class AvatarDebugReporter : EditorWindow
             dict[name]++;
         }
 
-        sb.AppendLine("GameObject Count: " + root.GetComponentsInChildren<Transform>(true).Length);
-        sb.AppendLine("Component Type Count: " + dict.Count);
+        sb.AppendLine(L("GameObject数: ") + root.GetComponentsInChildren<Transform>(true).Length);
+        sb.AppendLine(L("コンポーネント型の数: ") + dict.Count);
 
         foreach (var kv in dict)
         {

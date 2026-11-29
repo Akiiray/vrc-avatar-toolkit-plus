@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEngine;
 using UnityEditor;
 using UnityEditor.Animations;
@@ -11,7 +12,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 {
 public static class AvatarComponentDebugTools
 {
-    private const string WindowTitle = "VRC Avatar Toolkit Plus - デバッグレポート";
+    private static string WindowTitle => L("VRC Avatar Toolkit Plus - デバッグレポート");
     private const string AvatarDescriptorFullName = "VRC.SDK3.Avatars.Components.VRCAvatarDescriptor";
     private const string ExpressionParametersFullName = "VRC.SDK3.Avatars.ScriptableObjects.VRCExpressionParameters";
 
@@ -20,10 +21,10 @@ public static class AvatarComponentDebugTools
     // shown in a copy-friendly EditorWindow.
     // ---------------------------------------------------------------------
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/選択中オブジェクトのコンポーネント型を表示")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Component Types", false, 60)]
     public static void PrintSelectedComponentTypes()
     {
-        var report = new DebugReportBuilder("Selected Component Types");
+        var report = new DebugReportBuilder(L("選択対象のコンポーネント型"));
 
         if (!TryGetSelectedGameObject(report, out var go))
         {
@@ -35,10 +36,10 @@ public static class AvatarComponentDebugTools
         ShowReport(report);
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/選択中オブジェクトのSerializedPropertyを表示")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Serialized Properties", false, 61)]
     public static void PrintSelectedSerializedProperties()
     {
-        var report = new DebugReportBuilder("Selected Serialized Properties");
+        var report = new DebugReportBuilder(L("選択対象のシリアライズ済みプロパティ"));
 
         if (!TryGetSelectedGameObject(report, out var go))
         {
@@ -50,10 +51,10 @@ public static class AvatarComponentDebugTools
         ShowReport(report);
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/選択中オブジェクトのField情報を表示")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Fields", false, 62)]
     public static void PrintSelectedFieldInfo()
     {
-        var report = new DebugReportBuilder("Selected Field Info");
+        var report = new DebugReportBuilder(L("選択対象のフィールド情報"));
 
         if (!TryGetSelectedGameObject(report, out var go))
         {
@@ -69,10 +70,10 @@ public static class AvatarComponentDebugTools
     // Added debug/development features.
     // ---------------------------------------------------------------------
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/選択中オブジェクトの完全レポートを表示")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Object Report", false, 63)]
     public static void ShowFullSelectedDebugReport()
     {
-        var report = new DebugReportBuilder("Full Selected Debug Report");
+        var report = new DebugReportBuilder(L("選択対象の詳細デバッグレポート"));
 
         if (!TryGetSelectedGameObject(report, out var go))
         {
@@ -90,10 +91,10 @@ public static class AvatarComponentDebugTools
         ShowReport(report);
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/選択中アバターのパラメーターを表示")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Avatar Parameters", false, 64)]
     public static void ShowSelectedAvatarParameters()
     {
-        var report = new DebugReportBuilder("Selected Avatar Parameters");
+        var report = new DebugReportBuilder(L("選択アバターのパラメーター"));
 
         if (!TryGetSelectedGameObject(report, out var go))
         {
@@ -104,8 +105,8 @@ public static class AvatarComponentDebugTools
         var descriptor = FindAvatarDescriptor(go);
         if (descriptor == null)
         {
-            report.Warning("選択中のGameObject自身、親、子にVRCAvatarDescriptorが見つかりませんでした。");
-            report.Line("アバターのルート、またはアバター配下のGameObjectを選択してください。");
+            report.Warning(L("選択中のGameObject自身、親、子にVRCAvatarDescriptorが見つかりませんでした。"));
+            report.Line(L("アバターのルート、またはアバター配下のGameObjectを選択してください。"));
             ShowReport(report);
             return;
         }
@@ -117,20 +118,20 @@ public static class AvatarComponentDebugTools
         ShowReport(report);
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/Scene内すべてのアバターパラメーターを表示")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Scene Avatar Parameters", false, 65)]
     public static void ShowAllAvatarParametersInScene()
     {
-        var report = new DebugReportBuilder("All Avatar Parameters In Scene");
+        var report = new DebugReportBuilder(L("シーン内の全アバターのパラメーター"));
         var descriptors = FindAllAvatarDescriptorsInScene();
 
         if (descriptors.Count == 0)
         {
-            report.Warning("現在のScene内にVRCAvatarDescriptorが見つかりませんでした。");
+            report.Warning(L("現在のScene内にVRCAvatarDescriptorが見つかりませんでした。"));
             ShowReport(report);
             return;
         }
 
-        report.Line($"Avatar Descriptor Count: {descriptors.Count}");
+        report.Line(string.Format(L("Avatar Descriptor数: {0}"), descriptors.Count));
         report.Blank();
 
         foreach (var descriptor in descriptors)
@@ -144,10 +145,10 @@ public static class AvatarComponentDebugTools
         ShowReport(report);
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/選択中Prefabの開発用情報を表示")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Prefab Information", false, 66)]
     public static void ShowSelectedPrefabDevelopmentInfo()
     {
-        var report = new DebugReportBuilder("Selected Prefab Development Info");
+        var report = new DebugReportBuilder(L("選択Prefabの開発情報"));
 
         if (!TryGetSelectedGameObject(report, out var go))
         {
@@ -163,10 +164,10 @@ public static class AvatarComponentDebugTools
         ShowReport(report);
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/デバッグメニューを開く")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Debug Window", false, 67)]
     public static void OpenDebugReportWindow()
     {
-        AvatarDebugReportWindow.Open("ここにデバッグ結果が表示されます。\n上の「デバッグメニュー」から調査したい項目を実行してください。\nHierarchy右クリックからも実行できます。", WindowTitle);
+        AvatarDebugReportWindow.Open(L("ここにデバッグ結果が表示されます。\n上の「デバッグメニュー」から調査したい項目を実行してください。\nHierarchy右クリックからも実行できます。"), WindowTitle);
     }
 
 
@@ -175,28 +176,28 @@ public static class AvatarComponentDebugTools
     // GameObject/ 以下のMenuItemはHierarchyの右クリックメニューにも出ます。
     // ---------------------------------------------------------------------
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/選択中オブジェクトの完全レポート", false, 20)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Object Report", false, 20)]
     public static void ContextShowFullSelectedDebugReport()
     {
         ShowFullSelectedDebugReport();
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/選択中Prefabの開発用情報", false, 21)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Prefab Information", false, 21)]
     public static void ContextShowSelectedPrefabDevelopmentInfo()
     {
         ShowSelectedPrefabDevelopmentInfo();
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/このオブジェクトを含むアバターのパラメーター", false, 22)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Avatar Parameters", false, 22)]
     public static void ContextShowContainingAvatarParameters()
     {
         ShowSelectedAvatarParameters();
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/このオブジェクト配下のコンポーネント集計", false, 23)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Component Summary", false, 23)]
     public static void ContextShowHierarchyComponentSummary()
     {
-        var report = new DebugReportBuilder("Hierarchy Component Summary");
+        var report = new DebugReportBuilder(L("階層内のコンポーネント集計"));
         if (!TryGetSelectedGameObject(report, out var go))
         {
             ShowReport(report);
@@ -208,10 +209,10 @@ public static class AvatarComponentDebugTools
         ShowReport(report);
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/このオブジェクト配下の参照Asset一覧", false, 24)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Referenced Assets", false, 24)]
     public static void ContextShowReferencedAssets()
     {
-        var report = new DebugReportBuilder("Referenced Assets In Selected Hierarchy");
+        var report = new DebugReportBuilder(L("選択階層で参照されるアセット"));
         if (!TryGetSelectedGameObject(report, out var go))
         {
             ShowReport(report);
@@ -223,17 +224,17 @@ public static class AvatarComponentDebugTools
         ShowReport(report);
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/デバッグメニューを開く", false, 25)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Debug Window", false, 25)]
     public static void ContextOpenDebugReportWindow()
     {
         OpenDebugReportWindow();
     }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/選択中オブジェクトの完全レポート", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/選択中Prefabの開発用情報", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/このオブジェクトを含むアバターのパラメーター", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/このオブジェクト配下のコンポーネント集計", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/このオブジェクト配下の参照Asset一覧", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Object Report", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Prefab Information", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Avatar Parameters", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Component Summary", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Referenced Assets", true)]
     private static bool ValidateContextNeedsGameObject()
     {
         return Selection.activeGameObject != null;
@@ -244,7 +245,7 @@ public static class AvatarComponentDebugTools
         go = Selection.activeGameObject;
         if (go != null) return true;
 
-        report.Warning("GameObjectを選択してください。");
+        report.Warning(L("GameObjectを選択してください。"));
         return false;
     }
 
@@ -258,52 +259,52 @@ public static class AvatarComponentDebugTools
     private static void AppendBasicGameObjectInfo(DebugReportBuilder report, GameObject go)
     {
         report.Section($"GameObject: {GetPath(go.transform)}");
-        report.Line($"Name: {go.name}");
-        report.Line($"Active Self: {go.activeSelf}");
-        report.Line($"Active In Hierarchy: {go.activeInHierarchy}");
-        report.Line($"Layer: {LayerMask.LayerToName(go.layer)} ({go.layer})");
-        report.Line($"Tag: {go.tag}");
-        report.Line($"Transform Local Position: {go.transform.localPosition}");
-        report.Line($"Transform Local Rotation: {go.transform.localEulerAngles}");
-        report.Line($"Transform Local Scale: {go.transform.localScale}");
+        report.Line(string.Format(L("名前: {0}"), go.name));
+        report.Line(string.Format(L("自身の有効状態: {0}"), go.activeSelf));
+        report.Line(string.Format(L("階層内での有効状態: {0}"), go.activeInHierarchy));
+        report.Line(string.Format(L("レイヤー: {0} ({1})"), LayerMask.LayerToName(go.layer), go.layer));
+        report.Line(string.Format(L("タグ: {0}"), go.tag));
+        report.Line(string.Format(L("ローカル位置: {0}"), go.transform.localPosition));
+        report.Line(string.Format(L("ローカル回転: {0}"), go.transform.localEulerAngles));
+        report.Line(string.Format(L("ローカルスケール: {0}"), go.transform.localScale));
         report.Blank();
     }
 
     private static void AppendSelectedComponentTypes(DebugReportBuilder report, GameObject go)
     {
-        report.Section($"Selected GameObject Component Types: {go.name}");
+        report.Section((ToolkitLanguage.Japanese ? $"選択中のコンポーネント型: {go.name}" : $"Selected GameObject Component Types: {go.name}"));
 
         var components = go.GetComponents<Component>();
         foreach (var c in components)
         {
             if (c == null)
             {
-                report.Line("Missing Component");
+                report.Line(L("欠落コンポーネント"));
                 continue;
             }
 
             Type t = c.GetType();
-            report.Line($"Component Name: {t.Name}");
-            report.Line($"Full Name: {t.FullName}");
-            report.Line($"Assembly: {t.Assembly.GetName().Name}");
+            report.Line(string.Format(L("コンポーネント名: {0}"), t.Name));
+            report.Line(string.Format(L("完全修飾名: {0}"), t.FullName));
+            report.Line(string.Format(L("アセンブリ: {0}"), t.Assembly.GetName().Name));
             report.Blank();
         }
     }
 
     private static void AppendSerializedProperties(DebugReportBuilder report, GameObject go, bool includeValues)
     {
-        report.Section($"Serialized Properties: {go.name}");
+        report.Section((ToolkitLanguage.Japanese ? $"シリアライズ済みプロパティ: {go.name}" : $"Serialized Properties: {go.name}"));
 
         var components = go.GetComponents<Component>();
         foreach (var c in components)
         {
             if (c == null)
             {
-                report.Line("--- Missing Component ---");
+                report.Line(L("--- 欠落コンポーネント ---"));
                 continue;
             }
 
-            report.Subsection($"Component: {c.GetType().FullName}");
+            report.Subsection(string.Format(L("コンポーネント: {0}"), c.GetType().FullName));
 
             try
             {
@@ -320,7 +321,7 @@ public static class AvatarComponentDebugTools
             }
             catch (Exception ex)
             {
-                report.Warning($"SerializedProperty取得中に例外: {ex.GetType().Name}: {ex.Message}");
+                report.Warning((ToolkitLanguage.Japanese ? $"SerializedProperty取得中に例外: {ex.GetType().Name}: {ex.Message}" : $"Error reading SerializedProperty: {ex.GetType().Name}: {ex.Message}"));
             }
 
             report.Blank();
@@ -329,19 +330,19 @@ public static class AvatarComponentDebugTools
 
     private static void AppendFieldInfo(DebugReportBuilder report, GameObject go)
     {
-        report.Section($"Field Info: {go.name}");
+        report.Section((ToolkitLanguage.Japanese ? $"フィールド情報: {go.name}" : $"Field Info: {go.name}"));
 
         var components = go.GetComponents<Component>();
         foreach (var c in components)
         {
             if (c == null)
             {
-                report.Line("--- Missing Component ---");
+                report.Line(L("--- 欠落コンポーネント ---"));
                 continue;
             }
 
             Type type = c.GetType();
-            report.Subsection($"Component: {type.FullName}");
+            report.Subsection(string.Format(L("コンポーネント: {0}"), type.FullName));
 
             FieldInfo[] fields = type.GetFields(
                 BindingFlags.Public |
@@ -362,12 +363,12 @@ public static class AvatarComponentDebugTools
                     valueText = " / Value: <unreadable>";
                 }
 
-                report.Line($"Field: {f.Name} / Type: {f.FieldType.FullName}{valueText}");
+                report.Line(string.Format(L("フィールド: {0} / 型: {1}{2}"), f.Name, f.FieldType.FullName, valueText));
 
                 if (f.FieldType.IsEnum)
                 {
                     string[] enumNames = Enum.GetNames(f.FieldType);
-                    report.Line($"Enum Values: {string.Join(", ", enumNames)}");
+                    report.Line(string.Format(L("列挙値: {0}"), string.Join(", ", enumNames)));
                 }
             }
 
@@ -377,37 +378,37 @@ public static class AvatarComponentDebugTools
 
     private static void AppendAvatarDescriptorSummary(DebugReportBuilder report, GameObject avatarRoot)
     {
-        report.Section($"Avatar: {GetPath(avatarRoot.transform)}");
-        report.Line($"Avatar Root Name: {avatarRoot.name}");
-        report.Line($"Scene Path: {UnityEngine.SceneManagement.SceneManager.GetActiveScene().path}");
+        report.Section((ToolkitLanguage.Japanese ? $"アバター: {GetPath(avatarRoot.transform)}" : $"Avatar: {GetPath(avatarRoot.transform)}"));
+        report.Line(string.Format(L("アバタールート名: {0}"), avatarRoot.name));
+        report.Line(string.Format(L("シーンのパス: {0}"), UnityEngine.SceneManagement.SceneManager.GetActiveScene().path));
         report.Blank();
     }
 
     private static void AppendExpressionParametersFromDescriptor(DebugReportBuilder report, Component descriptor)
     {
-        report.Subsection("Expression Parameters Asset");
+        report.Subsection(L("Expression Parametersアセット"));
 
         UnityEngine.Object parametersAsset = GetObjectReferenceFromSerializedProperty(descriptor, "expressionParameters");
         if (parametersAsset == null)
         {
-            report.Warning("expressionParameters が未設定です。");
+            report.Warning(L("expressionParameters が未設定です。"));
             report.Blank();
             return;
         }
 
-        report.Line($"Asset Name: {parametersAsset.name}");
-        report.Line($"Asset Path: {AssetDatabase.GetAssetPath(parametersAsset)}");
+        report.Line(string.Format(L("アセット名: {0}"), parametersAsset.name));
+        report.Line(string.Format(L("アセットのパス: {0}"), AssetDatabase.GetAssetPath(parametersAsset)));
 
         SerializedObject so = new SerializedObject(parametersAsset);
         SerializedProperty parameters = so.FindProperty("parameters");
         if (parameters == null || !parameters.isArray)
         {
-            report.Warning("parameters 配列が見つかりませんでした。SDKの内部構造が変わっている可能性があります。");
+            report.Warning(L("parameters 配列が見つかりませんでした。SDKの内部構造が変わっている可能性があります。"));
             report.Blank();
             return;
         }
 
-        report.Line($"Parameter Count: {parameters.arraySize}");
+        report.Line(string.Format(L("パラメーター数: {0}"), parameters.arraySize));
 
         for (int i = 0; i < parameters.arraySize; i++)
         {
@@ -426,11 +427,11 @@ public static class AvatarComponentDebugTools
 
     private static void AppendAnimatorControllerParametersFromDescriptor(DebugReportBuilder report, Component descriptor)
     {
-        report.Subsection("Playable Layer Animator Parameters");
+        report.Subsection(L("Playable LayerのAnimatorパラメーター"));
 
         SerializedObject so = new SerializedObject(descriptor);
-        AppendAnimatorControllerParametersFromLayerArray(report, so.FindProperty("baseAnimationLayers"), "Base Animation Layers");
-        AppendAnimatorControllerParametersFromLayerArray(report, so.FindProperty("specialAnimationLayers"), "Special Animation Layers");
+        AppendAnimatorControllerParametersFromLayerArray(report, so.FindProperty("baseAnimationLayers"), L("基本アニメーションレイヤー"));
+        AppendAnimatorControllerParametersFromLayerArray(report, so.FindProperty("specialAnimationLayers"), L("特殊アニメーションレイヤー"));
         report.Blank();
     }
 
@@ -440,7 +441,7 @@ public static class AvatarComponentDebugTools
 
         if (layers == null || !layers.isArray)
         {
-            report.Warning($"{label} が見つかりませんでした。");
+            report.Warning((ToolkitLanguage.Japanese ? $"{label} が見つかりませんでした。" : $"{label} was not found."));
             return;
         }
 
@@ -451,47 +452,47 @@ public static class AvatarComponentDebugTools
             SerializedProperty controllerProp = layer.FindPropertyRelative("animatorController");
             var controller = controllerProp != null ? controllerProp.objectReferenceValue as RuntimeAnimatorController : null;
 
-            report.Line($"[{i}] LayerType={layerType}, Controller={(controller ? controller.name : "<null>")}, Path={(controller ? AssetDatabase.GetAssetPath(controller) : "<null>")}");
+            report.Line(string.Format(L("[{0}] LayerType={1}, Controller={2}, パス={3}"), i, layerType, (controller ? controller.name : "<null>"), (controller ? AssetDatabase.GetAssetPath(controller) : "<null>")));
 
             if (controller == null) continue;
 
             var animatorController = controller as AnimatorController;
             if (animatorController == null)
             {
-                report.Line("    <AnimatorControllerではないためparametersを取得できません>");
+                report.Line(L("    <AnimatorControllerではないためparametersを取得できません>"));
                 continue;
             }
 
             foreach (var p in animatorController.parameters)
             {
-                report.Line($"    Param: {p.name} / Type: {p.type} / DefaultBool: {p.defaultBool} / DefaultFloat: {p.defaultFloat} / DefaultInt: {p.defaultInt}");
+                report.Line(string.Format(L("    Param: {0} / 型: {1} / DefaultBool: {2} / DefaultFloat: {3} / DefaultInt: {4}"), p.name, p.type, p.defaultBool, p.defaultFloat, p.defaultInt));
             }
         }
     }
 
     private static void AppendPrefabInfo(DebugReportBuilder report, GameObject go)
     {
-        report.Section("Prefab / Override Info");
+        report.Section(L("PrefabとOverride情報"));
 
         GameObject root = PrefabUtility.GetNearestPrefabInstanceRoot(go);
         if (root == null)
         {
-            report.Line("Prefab Instance: No");
+            report.Line(L("Prefabインスタンスではありません"));
             report.Blank();
             return;
         }
 
-        report.Line($"Nearest Prefab Instance Root: {GetPath(root.transform)}");
-        report.Line($"Prefab Asset Path: {PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root)}");
-        report.Line($"Prefab Instance Status: {PrefabUtility.GetPrefabInstanceStatus(root)}");
-        report.Line($"Prefab Asset Type: {PrefabUtility.GetPrefabAssetType(root)}");
+        report.Line(string.Format(L("最も近いPrefabインスタンスのルート: {0}"), GetPath(root.transform)));
+        report.Line(string.Format(L("Prefabアセットのパス: {0}"), PrefabUtility.GetPrefabAssetPathOfNearestInstanceRoot(root)));
+        report.Line(string.Format(L("Prefabインスタンスの状態: {0}"), PrefabUtility.GetPrefabInstanceStatus(root)));
+        report.Line(string.Format(L("Prefabアセットの種類: {0}"), PrefabUtility.GetPrefabAssetType(root)));
         report.Blank();
 
-        report.Subsection("Property Modifications");
+        report.Subsection(L("変更されたプロパティ"));
         var modifications = PrefabUtility.GetPropertyModifications(root);
         if (modifications == null || modifications.Length == 0)
         {
-            report.Line("No property modifications.");
+            report.Line(L("変更されたプロパティはありません。"));
         }
         else
         {
@@ -500,7 +501,7 @@ public static class AvatarComponentDebugTools
                 string targetName = m.target != null ? m.target.name : "<null>";
                 string targetType = m.target != null ? m.target.GetType().FullName : "<null>";
                 string objectRef = m.objectReference != null ? $"{m.objectReference.name} ({AssetDatabase.GetAssetPath(m.objectReference)})" : "<null>";
-                report.Line($"Target={targetName} / Type={targetType} / Property={m.propertyPath} / Value={m.value} / ObjectReference={objectRef}");
+                report.Line(string.Format(L("Target={0} / 型={1} / Property={2} / Value={3} / ObjectReference={4}"), targetName, targetType, m.propertyPath, m.value, objectRef));
             }
         }
 
@@ -510,7 +511,7 @@ public static class AvatarComponentDebugTools
 
     private static void AppendPrefabAddedRemovedInfoByReflection(DebugReportBuilder report, GameObject root)
     {
-        report.Subsection("Added / Removed Prefab Objects and Components");
+        report.Subsection(L("追加・削除されたPrefabオブジェクトとコンポーネント"));
 
         TryAppendPrefabUtilityReflectionList(report, "GetAddedGameObjects", root);
         TryAppendPrefabUtilityReflectionList(report, "GetAddedComponents", root);
@@ -522,7 +523,7 @@ public static class AvatarComponentDebugTools
         MethodInfo method = typeof(PrefabUtility).GetMethod(methodName, BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(GameObject) }, null);
         if (method == null)
         {
-            report.Line($"{methodName}: <このUnityバージョンではAPIが見つかりません>");
+            report.Line((ToolkitLanguage.Japanese ? $"{methodName}: <このUnityバージョンではAPIが見つかりません>" : $"{methodName}: <API unavailable in this Unity version>"));
             return;
         }
 
@@ -532,7 +533,7 @@ public static class AvatarComponentDebugTools
             var enumerable = result as System.Collections.IEnumerable;
             if (enumerable == null)
             {
-                report.Line($"{methodName}: <no enumerable result>");
+                report.Line(string.Format(L("{0}: <列挙できる結果がありません>"), methodName));
                 return;
             }
 
@@ -559,17 +560,17 @@ public static class AvatarComponentDebugTools
                 }
             }
 
-            if (count == 0) report.Line($"{methodName}: none");
+            if (count == 0) report.Line(string.Format(L("{0}: なし"), methodName));
         }
         catch (Exception ex)
         {
-            report.Warning($"{methodName} 取得中に例外: {ex.GetType().Name}: {ex.Message}");
+            report.Warning((ToolkitLanguage.Japanese ? $"{methodName} 取得中に例外: {ex.GetType().Name}: {ex.Message}" : $"Failed to read {methodName}: {ex.GetType().Name}: {ex.Message}"));
         }
     }
 
     private static void AppendHierarchyComponentSummary(DebugReportBuilder report, GameObject root)
     {
-        report.Section("Hierarchy Component Summary");
+        report.Section(L("階層内のコンポーネント集計"));
 
         var counts = new SortedDictionary<string, int>();
         var missingPaths = new List<string>();
@@ -590,8 +591,8 @@ public static class AvatarComponentDebugTools
             }
         }
 
-        report.Line($"GameObject Count: {transforms.Length}");
-        report.Line($"Component Type Count: {counts.Count}");
+        report.Line(string.Format(L("GameObject数: {0}"), transforms.Length));
+        report.Line(string.Format(L("コンポーネント型の数: {0}"), counts.Count));
         foreach (var pair in counts)
         {
             report.Line($"{pair.Key}: {pair.Value}");
@@ -600,10 +601,10 @@ public static class AvatarComponentDebugTools
         if (missingPaths.Count > 0)
         {
             report.Blank();
-            report.Warning($"Missing Component Count: {missingPaths.Count}");
+            report.Warning((ToolkitLanguage.Japanese ? $"Missing Component数: {missingPaths.Count}" : $"Missing Component Count: {missingPaths.Count}"));
             foreach (var path in missingPaths)
             {
-                report.Line($"Missing at: {path}");
+                report.Line(string.Format(L("欠落箇所: {0}"), path));
             }
         }
 
@@ -612,7 +613,7 @@ public static class AvatarComponentDebugTools
 
     private static void AppendLikelyAvatarRelatedAssets(DebugReportBuilder report, GameObject root)
     {
-        report.Section("Likely Avatar Related Assets / References");
+        report.Section(L("関連アセットと参照候補"));
 
         var objects = new SortedSet<string>();
         foreach (var component in root.GetComponentsInChildren<Component>(true))
@@ -642,7 +643,7 @@ public static class AvatarComponentDebugTools
 
         if (objects.Count == 0)
         {
-            report.Line("No project asset references found from serialized component properties.");
+            report.Line(L("シリアライズされたプロパティにプロジェクト内アセットへの参照はありません。"));
             report.Blank();
             return;
         }
@@ -770,7 +771,7 @@ public static class AvatarComponentDebugTools
             case SerializedPropertyType.Generic:
                 return prop.isArray ? $"Array(size={prop.arraySize})" : "<generic>";
             default:
-                return "<unsupported>";
+                return L("<未対応>");
         }
     }
 
@@ -825,9 +826,9 @@ public static class AvatarComponentDebugTools
         public DebugReportBuilder(string title)
         {
             Line($"# {title}");
-            Line($"Generated: {DateTime.Now:yyyy-MM-dd HH:mm:ss}");
+            Line(string.Format(L("生成日時: {0:yyyy-MM-dd HH:mm:ss}"), DateTime.Now));
             Line($"Unity: {Application.unityVersion}");
-            Line($"Project: {Application.dataPath}");
+            Line(string.Format(L("プロジェクト: {0}"), Application.dataPath));
             Blank();
         }
 
@@ -849,7 +850,7 @@ public static class AvatarComponentDebugTools
 
         public void Warning(string text)
         {
-            sb.AppendLine($"[Warning] {text}");
+            sb.AppendLine((ToolkitLanguage.Japanese ? $"[警告] {text}" : $"[Warning] {text}"));
             Debug.LogWarning(text);
         }
 
@@ -887,6 +888,7 @@ public sealed class AvatarDebugReportWindow : EditorWindow
 
     private void OnGUI()
     {
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
         if (textAreaStyle == null)
         {
             textAreaStyle = new GUIStyle(EditorStyles.textArea)
@@ -899,25 +901,25 @@ public sealed class AvatarDebugReportWindow : EditorWindow
 
         EditorGUILayout.BeginHorizontal(EditorStyles.toolbar);
 
-        if (GUILayout.Button("全コピー", EditorStyles.toolbarButton, GUILayout.Width(90)))
+        if (GUILayout.Button(L("全コピー"), EditorStyles.toolbarButton, GUILayout.Width(90)))
         {
             EditorGUIUtility.systemCopyBuffer = reportText ?? string.Empty;
-            Debug.Log("デバッグレポートをクリップボードへコピーしました。");
+            Debug.Log(L("デバッグレポートをクリップボードへコピーしました。"));
         }
 
-        if (GUILayout.Button("クリア", EditorStyles.toolbarButton, GUILayout.Width(70)))
+        if (GUILayout.Button(L("クリア"), EditorStyles.toolbarButton, GUILayout.Width(70)))
         {
             reportText = string.Empty;
             GUI.FocusControl(null);
         }
 
-        if (GUILayout.Button("txt保存", EditorStyles.toolbarButton, GUILayout.Width(90)))
+        if (GUILayout.Button(L("txt保存"), EditorStyles.toolbarButton, GUILayout.Width(90)))
         {
             SaveTextFile();
         }
 
         GUILayout.FlexibleSpace();
-        EditorGUILayout.LabelField("Ctrl+A / Ctrl+C でもコピーできます", EditorStyles.miniLabel, GUILayout.Width(210));
+        EditorGUILayout.LabelField(L("Ctrl+A / Ctrl+C でもコピーできます"), EditorStyles.miniLabel, GUILayout.Width(210));
         EditorGUILayout.EndHorizontal();
 
         DrawDebugLauncher();
@@ -930,23 +932,23 @@ public sealed class AvatarDebugReportWindow : EditorWindow
     private static void DrawDebugLauncher()
     {
         EditorGUILayout.BeginVertical(EditorStyles.helpBox);
-        EditorGUILayout.LabelField("デバッグメニュー", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("デバッグメニュー"), EditorStyles.boldLabel);
 
         GameObject selected = Selection.activeGameObject;
-        string selectedName = selected != null ? selected.name : "未選択";
-        EditorGUILayout.LabelField($"現在の選択: {selectedName}", EditorStyles.miniLabel);
+        string selectedName = selected != null ? selected.name : L("未選択");
+        EditorGUILayout.LabelField((ToolkitLanguage.Japanese ? $"現在の選択: {selectedName}" : $"Current selection: {selectedName}"), EditorStyles.miniLabel);
 
         EditorGUILayout.BeginHorizontal();
         GUI.enabled = selected != null;
-        if (GUILayout.Button("完全レポート"))
+        if (GUILayout.Button(L("完全レポート")))
         {
             AvatarComponentDebugTools.ShowFullSelectedDebugReport();
         }
-        if (GUILayout.Button("アバターパラメーター"))
+        if (GUILayout.Button(L("アバターパラメーター")))
         {
             AvatarComponentDebugTools.ShowSelectedAvatarParameters();
         }
-        if (GUILayout.Button("Prefab開発情報"))
+        if (GUILayout.Button(L("Prefab開発情報")))
         {
             AvatarComponentDebugTools.ShowSelectedPrefabDevelopmentInfo();
         }
@@ -955,7 +957,7 @@ public sealed class AvatarDebugReportWindow : EditorWindow
 
         EditorGUILayout.BeginHorizontal();
         GUI.enabled = selected != null;
-        if (GUILayout.Button("コンポーネント型"))
+        if (GUILayout.Button(L("コンポーネント型")))
         {
             AvatarComponentDebugTools.PrintSelectedComponentTypes();
         }
@@ -963,7 +965,7 @@ public sealed class AvatarDebugReportWindow : EditorWindow
         {
             AvatarComponentDebugTools.PrintSelectedSerializedProperties();
         }
-        if (GUILayout.Button("Field情報"))
+        if (GUILayout.Button(L("Field情報")))
         {
             AvatarComponentDebugTools.PrintSelectedFieldInfo();
         }
@@ -971,30 +973,30 @@ public sealed class AvatarDebugReportWindow : EditorWindow
         EditorGUILayout.EndHorizontal();
 
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("Scene内すべてのアバターパラメーター"))
+        if (GUILayout.Button(L("Scene内すべてのアバターパラメーター")))
         {
             AvatarComponentDebugTools.ShowAllAvatarParametersInScene();
         }
         GUI.enabled = selected != null;
-        if (GUILayout.Button("配下コンポーネント集計"))
+        if (GUILayout.Button(L("配下コンポーネント集計")))
         {
             AvatarComponentDebugTools.ContextShowHierarchyComponentSummary();
         }
-        if (GUILayout.Button("配下参照Asset一覧"))
+        if (GUILayout.Button(L("配下参照Asset一覧")))
         {
             AvatarComponentDebugTools.ContextShowReferencedAssets();
         }
         GUI.enabled = true;
         EditorGUILayout.EndHorizontal();
 
-        EditorGUILayout.HelpBox("アバターのルートを選んでいても、アバター内のPrefabや子オブジェクトを選んでいても使えます。パラメーター調査は親方向にVRCAvatarDescriptorを探します。", MessageType.Info);
+        EditorGUILayout.HelpBox(L("アバターのルートを選んでいても、アバター内のPrefabや子オブジェクトを選んでいても使えます。パラメーター調査は親方向にVRCAvatarDescriptorを探します。"), MessageType.Info);
         EditorGUILayout.EndVertical();
     }
 
     private static void SaveTextFile()
     {
         string path = EditorUtility.SaveFilePanel(
-            "デバッグレポートを保存",
+            L("デバッグレポートを保存"),
             Application.dataPath,
             "AvatarDebugReport.txt",
             "txt"
@@ -1004,7 +1006,7 @@ public sealed class AvatarDebugReportWindow : EditorWindow
 
         File.WriteAllText(path, reportText ?? string.Empty, Encoding.UTF8);
         AssetDatabase.Refresh();
-        Debug.Log($"デバッグレポートを保存しました: {path}");
+        Debug.Log((ToolkitLanguage.Japanese ? $"デバッグレポートを保存しました: {path}" : $"Saved debug report: {path}"));
     }
 }
 

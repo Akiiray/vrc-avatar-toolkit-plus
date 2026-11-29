@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -18,13 +19,13 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         public static AvatarPreflightPlan Scan(AvatarPreflightRequest request)
         {
             var descriptorType = ToolkitSelectionUtility.FindTypeByFullName(ToolkitConstants.AvatarDescriptorFullName);
-            if (descriptorType == null) throw new InvalidOperationException("VRCAvatarDescriptorを取得できません。");
+            if (descriptorType == null) throw new InvalidOperationException(L("VRCAvatarDescriptorを取得できません。"));
             ResolveSdkCollector(); // 独自のEditorOnly除外へフォールバックしない。
             var plan = new AvatarPreflightPlan { Request = request };
             if (request.TargetMode == PreflightTargetMode.PrefabFolder)
             {
                 if (string.IsNullOrEmpty(request.Folder) || !AssetDatabase.IsValidFolder(request.Folder))
-                    throw new InvalidOperationException("有効なPrefabフォルダを指定してください。");
+                    throw new InvalidOperationException(L("有効なPrefabフォルダを指定してください。"));
                 foreach (var path in ToolkitSelectionUtility.FindPrefabPathsInFolder(request.Folder))
                 {
                     if (!request.Recursive && !string.Equals(Path.GetDirectoryName(path)?.Replace('\\', '/'),
@@ -34,13 +35,13 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                         using (var scope = new ToolkitPrefabEditScope(path))
                         {
                             var descriptors = scope.Root.GetComponentsInChildren(descriptorType, true);
-                            if (descriptors.Length == 0) plan.Diagnostics.Add(path + ": VRCAvatarDescriptorなし。");
+                            if (descriptors.Length == 0) plan.Diagnostics.Add(path + L(": VRCAvatarDescriptorなし。"));
                             foreach (var descriptor in descriptors)
                                 CollectAvatar(plan, descriptor.gameObject, path + " :: " +
                                     ToolkitPathUtility.GetRelativePath(scope.Root.transform, descriptor.transform), path);
                         }
                     }
-                    catch (Exception e) { plan.Diagnostics.Add(path + ": Prefab解析失敗: " + e.GetBaseException().Message); }
+                    catch (Exception e) { plan.Diagnostics.Add(path + L(": Prefab解析失敗: ") + e.GetBaseException().Message); }
                 }
             }
             else
@@ -99,7 +100,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                         parameters[1].ParameterType == typeof(bool);
                 });
             if (_sdkCollector == null)
-                throw new InvalidOperationException("SDKのEditorOnly除外APIを取得できません。安全な解析を行えないため停止しました。");
+                throw new InvalidOperationException(L("SDKのEditorOnly除外APIを取得できません。安全な解析を行えないため停止しました。"));
         }
 
         private static IEnumerable<T> Components<T>(GameObject root) where T : Component
@@ -165,7 +166,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             if (mesh == null) return;
             if (!AssetDatabase.Contains(mesh))
             {
-                plan.Diagnostics.Add(avatar + " / " + source + ": AssetではないMesh（SDKチェック対象外）。");
+                plan.Diagnostics.Add(avatar + " / " + source + L(": AssetではないMesh（SDKチェック対象外）。"));
                 return;
             }
             AddAsset(plan, mesh, avatar, source);
@@ -176,7 +177,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             string path = AssetDatabase.GetAssetPath(obj);
             if (string.IsNullOrEmpty(path))
             {
-                plan.Diagnostics.Add(avatar + " / " + source + ": " + obj.name + " はAssetパスなし（SDKチェック対象外）。");
+                plan.Diagnostics.Add(avatar + " / " + source + ": " + obj.name + L(" はAssetパスなし（SDKチェック対象外）。"));
                 return;
             }
             if (!plan.Assets.TryGetValue(path, out var asset))
@@ -197,7 +198,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             try
             {
                 var importer = AssetImporter.GetAtPath(asset.Path);
-                if (importer == null) { asset.BlockReason = "Importerなし（SDKチェック対象外）。"; return; }
+                if (importer == null) { asset.BlockReason = L("Importerなし（SDKチェック対象外）。"); return; }
                 asset.SettingsJson = EditorJsonUtility.ToJson(importer);
                 asset.DependencyHash = AssetDatabase.GetAssetDependencyHash(asset.Path).ToString();
                 if (importer is ModelImporter model && asset.MeshReferenced)
@@ -220,27 +221,27 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     asset.Priority = texture.streamingMipmapsPriority;
                     asset.ChangeStreaming = plan.Request.Streaming && asset.Mipmaps && !asset.Streaming;
                 }
-                else asset.BlockReason = "この参照はSDKのModelImporter／TextureImporter検査の対象外です。";
+                else asset.BlockReason = L("この参照はSDKのModelImporter／TextureImporter検査の対象外です。");
                 if (asset.HasChanges) asset.BlockReason = WritableReason(asset.Path);
             }
-            catch (Exception e) { asset.BlockReason = "Importer解析失敗: " + e.GetBaseException().Message; }
+            catch (Exception e) { asset.BlockReason = L("Importer解析失敗: ") + e.GetBaseException().Message; }
         }
 
         public static string WritableReason(string path)
         {
-            if (!path.StartsWith("Assets/", StringComparison.Ordinal)) return "Packages等のAssets外アセットは修正しません。";
+            if (!path.StartsWith("Assets/", StringComparison.Ordinal)) return L("Packages等のAssets外アセットは修正しません。");
             try
             {
                 foreach (var target in new[] { path, path + ".meta" })
                 {
-                    if (!File.Exists(target)) return "ファイルが存在しません: " + target;
-                    if ((File.GetAttributes(target) & FileAttributes.ReadOnly) != 0) return "読み取り専用: " + target;
+                    if (!File.Exists(target)) return L("ファイルが存在しません: ") + target;
+                    if ((File.GetAttributes(target) & FileAttributes.ReadOnly) != 0) return L("読み取り専用: ") + target;
                     if (!AssetDatabase.IsOpenForEdit(target, out string message, StatusQueryOptions.ForceUpdate))
-                        return "書き込み不可: " + target + " / " + message;
+                        return L("書き込み不可: ") + target + " / " + message;
                 }
                 return null;
             }
-            catch (Exception e) { return "書込可否の確認失敗: " + e.GetBaseException().Message; }
+            catch (Exception e) { return L("書込可否の確認失敗: ") + e.GetBaseException().Message; }
         }
 
         public static string PreservedTextureSettings(TextureImporter importer)
@@ -250,7 +251,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             using (var serialized = new SerializedObject(importer))
             {
                 if (serialized.FindProperty("m_StreamingMipmaps") == null)
-                    throw new InvalidOperationException("Streaming以外の設定保持を確認するAPIを取得できません。");
+                    throw new InvalidOperationException(L("Streaming以外の設定保持を確認するAPIを取得できません。"));
                 var result = new StringBuilder();
                 var property = serialized.GetIterator();
                 while (property.Next(true))

@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEngine;
 using UnityEditor;
 using System;
@@ -103,9 +104,9 @@ public static class AvatarOptimizationSetup
                 List<string> parts = new List<string>();
                 if (AddAAO) parts.Add("AAO");
                 if (AddLAC) parts.Add("LAC " + LacPresetMode);
-                if (AddRBS) parts.Add("RBS睡眠V2");
-                if (AddNade) parts.Add("撫で音");
-                if (parts.Count == 0) return "何もしない";
+                if (AddRBS) parts.Add(L("RBS睡眠V2"));
+                if (AddNade) parts.Add(L("撫で音"));
+                if (parts.Count == 0) return L("何もしない");
                 return string.Join(" + ", parts.ToArray());
             }
         }
@@ -130,17 +131,17 @@ public static class AvatarOptimizationSetup
         public string ToSummary()
         {
             return
-                (DryRun ? "Dry Run 完了" : "完了") + "\n" +
-                "対象: " + TargetLabel + "\n" +
-                "対象数: " + TargetCount + "\n" +
-                "AAO追加: " + AddedAAO + "\n" +
-                "LAC追加: " + AddedLAC + "\n" +
-                "LAC Preset変更: " + ChangedLACPreset + "\n" +
-                "RBS睡眠V2追加: " + AddedRBS + "\n" +
-                "撫で音追加/再構築: " + AddedNade + "\n" +
-                "変更対象数: " + ChangedTargets + "\n" +
-                "スキップ: " + Skipped + "\n" +
-                "失敗: " + Failed;
+                (DryRun ? L("Dry Run 完了") : L("完了")) + "\n" +
+                T("対象: ", "Target: ") + TargetLabel + "\n" +
+                T("対象数: ", "Target count: ") + TargetCount + "\n" +
+                L("AAO追加: ") + AddedAAO + "\n" +
+                L("LAC追加: ") + AddedLAC + "\n" +
+                L("LAC Preset変更: ") + ChangedLACPreset + "\n" +
+                L("RBS睡眠V2追加: ") + AddedRBS + "\n" +
+                L("撫で音追加/再構築: ") + AddedNade + "\n" +
+                L("変更対象数: ") + ChangedTargets + "\n" +
+                L("スキップ: ") + Skipped + "\n" +
+                T("失敗: ", "Failures: ") + Failed;
         }
 
         public string ToFullText()
@@ -162,61 +163,61 @@ public static class AvatarOptimizationSetup
     // Tools menu: 選択フォルダ内のPrefabを処理
     // ------------------------------------------------------------
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/Avatar Setup/レガシーウィンドウ", false, 100)]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Window", false, 32)]
     public static void OpenWindow()
     {
         AvatarOptimizationSetupWindow.ShowWindow();
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/レガシー/Add AAO Only")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add AAO Only", false, 33)]
     public static void Tools_AddAAOOnly()
     {
         RunForBestCurrentSelection(new RunOptions { AddAAO = true });
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/レガシー/Add LAC Only (HighQuality)")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (HighQuality)", false, 34)]
     public static void Tools_AddLACOnly_HighQuality()
     {
         RunForBestCurrentSelection(new RunOptions { AddLAC = true, LacPresetMode = LacPresetMode.HighQuality });
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/レガシー/Add LAC Only (Quality)")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (Quality)", false, 35)]
     public static void Tools_AddLACOnly_Quality()
     {
         RunForBestCurrentSelection(new RunOptions { AddLAC = true, LacPresetMode = LacPresetMode.Quality });
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/レガシー/Add RBS Suimin V2 Only")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add RBS Suimin V2 Only", false, 36)]
     public static void Tools_AddRBSOnly()
     {
         RunForBestCurrentSelection(new RunOptions { AddRBS = true });
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/レガシー/Add Nade System Only")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add Nade System Only", false, 37)]
     public static void Tools_AddNadeOnly()
     {
         RunForBestCurrentSelection(new RunOptions { AddNade = true });
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/レガシー/Setup AAO + LAC (HighQuality)")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (HighQuality)", false, 38)]
     public static void Tools_SetupAAOAndLAC_HighQuality()
     {
         RunForBestCurrentSelection(new RunOptions { AddAAO = true, AddLAC = true, LacPresetMode = LacPresetMode.HighQuality });
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/レガシー/Setup AAO + LAC (Quality)")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (Quality)", false, 39)]
     public static void Tools_SetupAAOAndLAC_Quality()
     {
         RunForBestCurrentSelection(new RunOptions { AddAAO = true, AddLAC = true, LacPresetMode = LacPresetMode.Quality });
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/レガシー/Setup AAO + LAC + RBS + Nade (HighQuality)")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (HighQuality)", false, 40)]
     public static void Tools_SetupAll_HighQuality()
     {
         RunForBestCurrentSelection(new RunOptions { AddAAO = true, AddLAC = true, AddRBS = true, AddNade = true, LacPresetMode = LacPresetMode.HighQuality });
     }
 
-    [MenuItem("Tools/VRC Avatar Toolkit Plus/クイック導入/レガシー/Setup AAO + LAC + RBS + Nade (Quality)")]
+    [MenuItem("Tools/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (Quality)", false, 41)]
     public static void Tools_SetupAll_Quality()
     {
         RunForBestCurrentSelection(new RunOptions { AddAAO = true, AddLAC = true, AddRBS = true, AddNade = true, LacPresetMode = LacPresetMode.Quality });
@@ -226,42 +227,42 @@ public static class AvatarOptimizationSetup
     // Assets context menu: 選択Prefabを処理
     // ------------------------------------------------------------
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add AAO Only", false, 2000)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add AAO Only", false, 2000)]
     public static void Context_AddAAOOnly() { RunForProjectSelection(new RunOptions { AddAAO = true }); }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add LAC Only (HighQuality)", false, 2001)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (HighQuality)", false, 2001)]
     public static void Context_AddLACOnly_HighQuality() { RunForProjectSelection(new RunOptions { AddLAC = true, LacPresetMode = LacPresetMode.HighQuality }); }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add LAC Only (Quality)", false, 2002)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (Quality)", false, 2002)]
     public static void Context_AddLACOnly_Quality() { RunForProjectSelection(new RunOptions { AddLAC = true, LacPresetMode = LacPresetMode.Quality }); }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add RBS Suimin V2 Only", false, 2003)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add RBS Suimin V2 Only", false, 2003)]
     public static void Context_AddRBSOnly() { RunForProjectSelection(new RunOptions { AddRBS = true }); }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add Nade System Only", false, 2004)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add Nade System Only", false, 2004)]
     public static void Context_AddNadeOnly() { RunForProjectSelection(new RunOptions { AddNade = true }); }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC (HighQuality)", false, 2010)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (HighQuality)", false, 2010)]
     public static void Context_SetupAAOAndLAC_HighQuality() { RunForProjectSelection(new RunOptions { AddAAO = true, AddLAC = true, LacPresetMode = LacPresetMode.HighQuality }); }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC (Quality)", false, 2011)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (Quality)", false, 2011)]
     public static void Context_SetupAAOAndLAC_Quality() { RunForProjectSelection(new RunOptions { AddAAO = true, AddLAC = true, LacPresetMode = LacPresetMode.Quality }); }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC + RBS + Nade (HighQuality)", false, 2020)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (HighQuality)", false, 2020)]
     public static void Context_SetupAll_HighQuality() { RunForProjectSelection(new RunOptions { AddAAO = true, AddLAC = true, AddRBS = true, AddNade = true, LacPresetMode = LacPresetMode.HighQuality }); }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC + RBS + Nade (Quality)", false, 2021)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (Quality)", false, 2021)]
     public static void Context_SetupAll_Quality() { RunForProjectSelection(new RunOptions { AddAAO = true, AddLAC = true, AddRBS = true, AddNade = true, LacPresetMode = LacPresetMode.Quality }); }
 
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add AAO Only", true)]
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add LAC Only (HighQuality)", true)]
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add LAC Only (Quality)", true)]
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add RBS Suimin V2 Only", true)]
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Add Nade System Only", true)]
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC (HighQuality)", true)]
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC (Quality)", true)]
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC + RBS + Nade (HighQuality)", true)]
-    [MenuItem("Assets/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC + RBS + Nade (Quality)", true)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add AAO Only", true)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (HighQuality)", true)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (Quality)", true)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add RBS Suimin V2 Only", true)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add Nade System Only", true)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (HighQuality)", true)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (Quality)", true)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (HighQuality)", true)]
+    [MenuItem("Assets/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (Quality)", true)]
     public static bool ValidateProjectSelectionMenus()
     {
         return GetSelectedFolderPath() != null || GetSelectedPrefabAssetPaths().Length > 0;
@@ -271,42 +272,42 @@ public static class AvatarOptimizationSetup
     // GameObject context menu: Hierarchy上のPrefab/Avatarを処理
     // ------------------------------------------------------------
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add AAO Only", false, 30)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add AAO Only", false, 30)]
     public static void GameObject_AddAAOOnly() { RunForHierarchySelection(new RunOptions { AddAAO = true }); }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add LAC Only (HighQuality)", false, 31)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (HighQuality)", false, 31)]
     public static void GameObject_AddLACOnly_HighQuality() { RunForHierarchySelection(new RunOptions { AddLAC = true, LacPresetMode = LacPresetMode.HighQuality }); }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add LAC Only (Quality)", false, 32)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (Quality)", false, 32)]
     public static void GameObject_AddLACOnly_Quality() { RunForHierarchySelection(new RunOptions { AddLAC = true, LacPresetMode = LacPresetMode.Quality }); }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add RBS Suimin V2 Only", false, 33)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add RBS Suimin V2 Only", false, 33)]
     public static void GameObject_AddRBSOnly() { RunForHierarchySelection(new RunOptions { AddRBS = true }); }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add Nade System Only", false, 34)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add Nade System Only", false, 34)]
     public static void GameObject_AddNadeOnly() { RunForHierarchySelection(new RunOptions { AddNade = true }); }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC (HighQuality)", false, 40)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (HighQuality)", false, 40)]
     public static void GameObject_SetupAAOAndLAC_HighQuality() { RunForHierarchySelection(new RunOptions { AddAAO = true, AddLAC = true, LacPresetMode = LacPresetMode.HighQuality }); }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC (Quality)", false, 41)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (Quality)", false, 41)]
     public static void GameObject_SetupAAOAndLAC_Quality() { RunForHierarchySelection(new RunOptions { AddAAO = true, AddLAC = true, LacPresetMode = LacPresetMode.Quality }); }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC + RBS + Nade (HighQuality)", false, 50)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (HighQuality)", false, 50)]
     public static void GameObject_SetupAll_HighQuality() { RunForHierarchySelection(new RunOptions { AddAAO = true, AddLAC = true, AddRBS = true, AddNade = true, LacPresetMode = LacPresetMode.HighQuality }); }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC + RBS + Nade (Quality)", false, 51)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (Quality)", false, 51)]
     public static void GameObject_SetupAll_Quality() { RunForHierarchySelection(new RunOptions { AddAAO = true, AddLAC = true, AddRBS = true, AddNade = true, LacPresetMode = LacPresetMode.Quality }); }
 
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add AAO Only", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add LAC Only (HighQuality)", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add LAC Only (Quality)", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add RBS Suimin V2 Only", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Add Nade System Only", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC (HighQuality)", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC (Quality)", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC + RBS + Nade (HighQuality)", true)]
-    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Avatar Setup/Setup AAO + LAC + RBS + Nade (Quality)", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add AAO Only", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (HighQuality)", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add LAC Only (Quality)", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add RBS Suimin V2 Only", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Add Nade System Only", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (HighQuality)", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC (Quality)", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (HighQuality)", true)]
+    [MenuItem("GameObject/VRC Avatar Toolkit Plus/Quick Setup/Legacy/Setup AAO + LAC + RBS + Nade (Quality)", true)]
     public static bool ValidateHierarchySelectionMenus()
     {
         return GetSelectedHierarchyRoots().Length > 0;
@@ -320,7 +321,7 @@ public static class AvatarOptimizationSetup
     {
         if (string.IsNullOrEmpty(folderPath) || !AssetDatabase.IsValidFolder(folderPath))
         {
-            Debug.LogError("有効なフォルダを指定してください。");
+            Debug.LogError(L("有効なフォルダを指定してください。"));
             return null;
         }
 
@@ -330,7 +331,7 @@ public static class AvatarOptimizationSetup
             .Distinct()
             .ToArray();
 
-        if (!ConfirmRunIfNeeded(options, "フォルダ", folderPath, prefabPaths.Length, null)) return null;
+        if (!ConfirmRunIfNeeded(options, L("フォルダ"), folderPath, prefabPaths.Length, null)) return null;
         return RunForPrefabAssetPaths(prefabPaths, options, folderPath);
     }
 
@@ -345,12 +346,12 @@ public static class AvatarOptimizationSetup
 
         if (paths.Length == 0)
         {
-            Debug.LogError("Projectウィンドウ上のPrefab Assetを指定してください。");
+            Debug.LogError(L("Projectウィンドウ上のPrefab Assetを指定してください。"));
             return null;
         }
 
-        if (!ConfirmRunIfNeeded(options, "Project内Prefab", null, paths.Length, paths.Select(Path.GetFileNameWithoutExtension).ToArray())) return null;
-        return RunForPrefabAssetPaths(paths, options, "Project内Prefab");
+        if (!ConfirmRunIfNeeded(options, T("Project内Prefab", "Project prefabs"), null, paths.Length, paths.Select(Path.GetFileNameWithoutExtension).ToArray())) return null;
+        return RunForPrefabAssetPaths(paths, options, T("Project内Prefab", "Project prefabs"));
     }
 
     public static BatchResult RunForHierarchyObjects(GameObject[] objects, RunOptions options)
@@ -358,12 +359,12 @@ public static class AvatarOptimizationSetup
         GameObject[] roots = NormalizeHierarchyTargets(objects);
         if (roots.Length == 0)
         {
-            Debug.LogError("Hierarchy上のAvatar/Prefabインスタンスを選択してください。");
+            Debug.LogError(L("Hierarchy上のAvatar/Prefabインスタンスを選択してください。"));
             return null;
         }
 
-        if (!ConfirmRunIfNeeded(options, "Hierarchy選択", null, roots.Length, roots.Select(x => x.name).ToArray())) return null;
-        return RunForSceneObjects(roots, options, "Hierarchy選択");
+        if (!ConfirmRunIfNeeded(options, L("Hierarchy選択"), null, roots.Length, roots.Select(x => x.name).ToArray())) return null;
+        return RunForSceneObjects(roots, options, L("Hierarchy選択"));
     }
 
     // ------------------------------------------------------------
@@ -382,20 +383,20 @@ public static class AvatarOptimizationSetup
         string[] prefabPaths = GetSelectedPrefabAssetPaths();
         if (prefabPaths.Length > 0)
         {
-            if (!ConfirmRunIfNeeded(options, "Project内Prefab", null, prefabPaths.Length, prefabPaths.Select(Path.GetFileNameWithoutExtension).ToArray())) return;
-            ShowResultWindow(RunForPrefabAssetPaths(prefabPaths, options, "Project内Prefab"));
+            if (!ConfirmRunIfNeeded(options, T("Project内Prefab", "Project prefabs"), null, prefabPaths.Length, prefabPaths.Select(Path.GetFileNameWithoutExtension).ToArray())) return;
+            ShowResultWindow(RunForPrefabAssetPaths(prefabPaths, options, T("Project内Prefab", "Project prefabs")));
             return;
         }
 
         GameObject[] hierarchy = GetSelectedHierarchyRoots();
         if (hierarchy.Length > 0)
         {
-            if (!ConfirmRunIfNeeded(options, "Hierarchy選択", null, hierarchy.Length, hierarchy.Select(x => x.name).ToArray())) return;
-            ShowResultWindow(RunForSceneObjects(hierarchy, options, "Hierarchy選択"));
+            if (!ConfirmRunIfNeeded(options, L("Hierarchy選択"), null, hierarchy.Length, hierarchy.Select(x => x.name).ToArray())) return;
+            ShowResultWindow(RunForSceneObjects(hierarchy, options, L("Hierarchy選択")));
             return;
         }
 
-        Debug.LogError("対象がありません。Projectのフォルダ/Prefab、またはHierarchy上のAvatarを選択してください。");
+        Debug.LogError(L("対象がありません。Projectのフォルダ/Prefab、またはHierarchy上のAvatarを選択してください。"));
     }
 
     private static void RunForProjectSelection(RunOptions options)
@@ -410,12 +411,12 @@ public static class AvatarOptimizationSetup
         string[] prefabPaths = GetSelectedPrefabAssetPaths();
         if (prefabPaths.Length == 0)
         {
-            Debug.LogError("ProjectウィンドウでフォルダまたはPrefabを選択してください。");
+            Debug.LogError(L("ProjectウィンドウでフォルダまたはPrefabを選択してください。"));
             return;
         }
 
-        if (!ConfirmRunIfNeeded(options, "Project内Prefab", null, prefabPaths.Length, prefabPaths.Select(Path.GetFileNameWithoutExtension).ToArray())) return;
-        ShowResultWindow(RunForPrefabAssetPaths(prefabPaths, options, "Project内Prefab"));
+        if (!ConfirmRunIfNeeded(options, T("Project内Prefab", "Project prefabs"), null, prefabPaths.Length, prefabPaths.Select(Path.GetFileNameWithoutExtension).ToArray())) return;
+        ShowResultWindow(RunForPrefabAssetPaths(prefabPaths, options, T("Project内Prefab", "Project prefabs")));
     }
 
     private static void RunForHierarchySelection(RunOptions options)
@@ -423,12 +424,12 @@ public static class AvatarOptimizationSetup
         GameObject[] hierarchy = GetSelectedHierarchyRoots();
         if (hierarchy.Length == 0)
         {
-            Debug.LogError("Hierarchy上のAvatar/Prefabインスタンスを選択してください。");
+            Debug.LogError(L("Hierarchy上のAvatar/Prefabインスタンスを選択してください。"));
             return;
         }
 
-        if (!ConfirmRunIfNeeded(options, "Hierarchy選択", null, hierarchy.Length, hierarchy.Select(x => x.name).ToArray())) return;
-        ShowResultWindow(RunForSceneObjects(hierarchy, options, "Hierarchy選択"));
+        if (!ConfirmRunIfNeeded(options, L("Hierarchy選択"), null, hierarchy.Length, hierarchy.Select(x => x.name).ToArray())) return;
+        ShowResultWindow(RunForSceneObjects(hierarchy, options, L("Hierarchy選択")));
     }
 
     // ------------------------------------------------------------
@@ -444,7 +445,7 @@ public static class AvatarOptimizationSetup
             return result;
         }
 
-        Debug.Log("開始: 対象=" + targetLabel + " / Prefab数=" + prefabPaths.Length + " / DryRun=" + options.DryRun + " / 処理=" + options.DisplayName);
+        Debug.Log(L("開始: 対象=") + targetLabel + L(" / Prefab数=") + prefabPaths.Length + L(" / 試行=") + options.DryRun + L(" / 処理=") + options.DisplayName);
 
         foreach (string path in prefabPaths)
         {
@@ -454,7 +455,7 @@ public static class AvatarOptimizationSetup
                 prefabRoot = PrefabUtility.LoadPrefabContents(path);
                 if (prefabRoot == null)
                 {
-                    AddError(result, "Prefabを開けませんでした: " + path);
+                    AddError(result, L("Prefabを開けませんでした: ") + path);
                     continue;
                 }
 
@@ -468,7 +469,7 @@ public static class AvatarOptimizationSetup
             }
             catch (Exception ex)
             {
-                AddError(result, "失敗: " + path + "\n" + ex);
+                AddError(result, T("失敗: ", "Failures: ") + path + "\n" + ex);
             }
             finally
             {
@@ -508,7 +509,7 @@ public static class AvatarOptimizationSetup
             {
                 if (root == null)
                 {
-                    AddError(result, "nullの対象をスキップしました。");
+                    AddError(result, L("nullの対象をスキップしました。"));
                     continue;
                 }
 
@@ -526,7 +527,7 @@ public static class AvatarOptimizationSetup
             }
             catch (Exception ex)
             {
-                AddError(result, "失敗: " + root.name + "\n" + ex);
+                AddError(result, T("失敗: ", "Failures: ") + root.name + "\n" + ex);
             }
         }
 
@@ -556,7 +557,7 @@ public static class AvatarOptimizationSetup
                 }
                 result.AddedAAO++;
                 changed = true;
-                detail += "[AAO追加] ";
+                detail += L("[AAO追加] ");
             }
         }
 
@@ -571,7 +572,7 @@ public static class AvatarOptimizationSetup
                 }
                 result.AddedLAC++;
                 changed = true;
-                detail += "[LAC追加] ";
+                detail += L("[LAC追加] ");
             }
 
             bool presetWillChange = options.DryRun
@@ -594,7 +595,7 @@ public static class AvatarOptimizationSetup
                 if (!options.DryRun)
                 {
                     GameObject rbsInstance = PrefabUtility.InstantiatePrefab(rbsPrefabAsset, root.scene) as GameObject;
-                    if (rbsInstance == null) throw new Exception("RBS-睡眠システムVer2のPrefabインスタンス生成に失敗しました。");
+                    if (rbsInstance == null) throw new Exception(L("RBS-睡眠システムVer2のPrefabインスタンス生成に失敗しました。"));
                     if (isSceneObject) Undo.RegisterCreatedObjectUndo(rbsInstance, "Add RBS Suimin V2");
                     rbsInstance.transform.SetParent(root.transform, false);
                     EditorUtility.SetDirty(rbsInstance);
@@ -602,11 +603,11 @@ public static class AvatarOptimizationSetup
                 }
                 result.AddedRBS++;
                 changed = true;
-                detail += "[RBS睡眠V2追加] ";
+                detail += L("[RBS睡眠V2追加] ");
             }
             else
             {
-                detail += "[RBS既存検出: " + rbsDetectionReason + "] ";
+                detail += L("[RBS既存検出: ") + rbsDetectionReason + "] ";
             }
         }
 
@@ -621,21 +622,21 @@ public static class AvatarOptimizationSetup
                 }
                 result.AddedNade++;
                 changed = true;
-                detail += "[撫で音追加/再構築] ";
+                detail += L("[撫で音追加/再構築] ");
             }
         }
 
         if (changed)
         {
             result.ChangedTargets++;
-            string line = (options.DryRun ? "[DryRun] " : "[変更] ") + label + " " + detail.Trim();
+            string line = (options.DryRun ? "[DryRun] " : L("[変更] ")) + label + " " + detail.Trim();
             result.Details.Add(line);
             Debug.Log(line);
         }
         else
         {
             result.Skipped++;
-            string line = (options.DryRun ? "[DryRun][スキップ] " : "[スキップ] ") + label;
+            string line = (options.DryRun ? L("[DryRun][スキップ] ") : L("[スキップ] ")) + label;
             result.Details.Add(line);
             Debug.Log(line);
         }
@@ -649,7 +650,7 @@ public static class AvatarOptimizationSetup
     {
         VRCAvatarDescriptor avatar = avatarRoot.GetComponent<VRCAvatarDescriptor>();
         if (avatar == null) avatar = avatarRoot.GetComponentInChildren<VRCAvatarDescriptor>(true);
-        if (avatar == null) throw new Exception("VRCAvatarDescriptorが見つかりません。撫で音はアバターPrefabに対して実行してください: " + avatarRoot.name);
+        if (avatar == null) throw new Exception(L("VRCAvatarDescriptorが見つかりません。撫で音はアバターPrefabに対して実行してください: ") + avatarRoot.name);
 
         options = options == null ? new NadeOptions() : options.Clone();
         if (options.ContactRadius < MinContactRadius || options.ContactRadius > MaxContactRadius)
@@ -666,7 +667,7 @@ public static class AvatarOptimizationSetup
 
         GameObject nadeSystemPrefab = LoadPrefabByGuid(NadeSystemGUID, "NadeSystem");
         GameObject nadeSystemRoot = PrefabUtility.InstantiatePrefab(nadeSystemPrefab, avatar.transform) as GameObject;
-        if (nadeSystemRoot == null) throw new Exception("NadeSystem Prefabの生成に失敗しました。");
+        if (nadeSystemRoot == null) throw new Exception(L("NadeSystem Prefabの生成に失敗しました。"));
         if (isSceneObject) Undo.RegisterCreatedObjectUndo(nadeSystemRoot, "Add NadeSystem");
 
         NadeSystemObjects nadeObjects = FindNadeSystemObjects(nadeSystemRoot.transform);
@@ -708,7 +709,7 @@ public static class AvatarOptimizationSetup
         Vector3 avatarHeadCenter = avatar.collider_head.position + headBone.position;
 
         VRCContactReceiver rxHeadMainContact = nadeObjects.RxHeadMain.GetComponent<VRCContactReceiver>();
-        if (rxHeadMainContact == null) throw new Exception("RxHeadMain に VRCContactReceiver がありません。");
+        if (rxHeadMainContact == null) throw new Exception(L("RxHeadMain に VRCContactReceiver がありません。"));
 
         rxHeadMainContact.radius = options.ContactRadius;
         nadeObjects.RxHeadMain.transform.position = avatarHeadCenter + new Vector3(0f, options.HeadOffsetY, 0f);
@@ -797,19 +798,19 @@ public static class AvatarOptimizationSetup
     {
         if (options.AddAAO && Type.GetType(AAOTypeName) == null)
         {
-            AddError(result, "AAO型が見つかりません: " + AAOTypeName);
+            AddError(result, L("AAO型が見つかりません: ") + AAOTypeName);
             return false;
         }
 
         if (options.AddLAC && (Type.GetType(LACTypeName) == null || Type.GetType(LACEnumTypeName) == null))
         {
-            AddError(result, "LAC型またはLAC preset enum型が見つかりません。\n" + LACTypeName + "\n" + LACEnumTypeName);
+            AddError(result, L("LAC型またはLAC preset enum型が見つかりません。\n") + LACTypeName + "\n" + LACEnumTypeName);
             return false;
         }
 
         if (options.AddRBS && LoadPrefabByGuidOrNull(RBSSuiminJapanesePrefabGuid) == null)
         {
-            AddError(result, "RBS-睡眠システムVer2のPrefabが見つかりません。GUID=" + RBSSuiminJapanesePrefabGuid);
+            AddError(result, L("RBS-睡眠システムVer2のPrefabが見つかりません。GUID=") + RBSSuiminJapanesePrefabGuid);
             return false;
         }
 
@@ -820,7 +821,7 @@ public static class AvatarOptimizationSetup
             {
                 if (LoadPrefabByGuidOrNull(guid) == null)
                 {
-                    AddError(result, "撫で音ギミックのPrefabが見つかりません。GUID=" + guid);
+                    AddError(result, L("撫で音ギミックのPrefabが見つかりません。GUID=") + guid);
                     return false;
                 }
             }
@@ -868,7 +869,7 @@ public static class AvatarOptimizationSetup
                 GameObject source = PrefabUtility.GetCorrespondingObjectFromSource(childObject);
                 if (source == rbsPrefabAsset)
                 {
-                    reason = "Prefab source一致";
+                    reason = L("Prefab source一致");
                     return true;
                 }
 
@@ -878,7 +879,7 @@ public static class AvatarOptimizationSetup
                     string sourcePath = AssetDatabase.GetAssetPath(source);
                     if (!string.IsNullOrEmpty(sourcePath) && sourcePath == rbsPrefabPath)
                     {
-                        reason = "Prefab path一致";
+                        reason = L("Prefab path一致");
                         return true;
                     }
                 }
@@ -886,7 +887,7 @@ public static class AvatarOptimizationSetup
                 GameObject nearestSource = PrefabUtility.GetCorrespondingObjectFromSource(PrefabUtility.GetNearestPrefabInstanceRoot(childObject));
                 if (nearestSource == rbsPrefabAsset)
                 {
-                    reason = "Prefab instance root一致";
+                    reason = L("Prefab instance root一致");
                     return true;
                 }
             }
@@ -897,13 +898,13 @@ public static class AvatarOptimizationSetup
 
             if (!string.IsNullOrEmpty(normalizedPrefabRootName) && normalizedChildName == normalizedPrefabRootName)
             {
-                reason = "Prefab root名一致: " + childObject.name;
+                reason = L("Prefab root名一致: ") + childObject.name;
                 return true;
             }
 
             if (LooksLikeRBSSuiminObjectName(normalizedChildName))
             {
-                reason = "RBS名シグネチャ一致: " + childObject.name;
+                reason = L("RBS名シグネチャ一致: ") + childObject.name;
                 return true;
             }
         }
@@ -976,7 +977,7 @@ public static class AvatarOptimizationSetup
         string targetPresetName = GetPresetName(presetMode);
         if (!Enum.IsDefined(presetEnumType, targetPresetName))
         {
-            Debug.LogWarning("LAC Preset enumに存在しない値です: " + targetPresetName);
+            Debug.LogWarning(L("LAC Preset enumに存在しない値です: ") + targetPresetName);
             return false;
         }
 
@@ -999,7 +1000,7 @@ public static class AvatarOptimizationSetup
         string targetPresetName = GetPresetName(presetMode);
         if (!Enum.IsDefined(presetEnumType, targetPresetName))
         {
-            Debug.LogWarning("LAC Preset enumに存在しない値です: " + targetPresetName);
+            Debug.LogWarning(L("LAC Preset enumに存在しない値です: ") + targetPresetName);
             return false;
         }
 
@@ -1045,7 +1046,7 @@ public static class AvatarOptimizationSetup
             return true;
         }
 
-        Debug.LogWarning("LACのApplyPreset/Presetフィールド/Presetプロパティが見つかりません。");
+        Debug.LogWarning(L("LACのApplyPreset/Presetフィールド/Presetプロパティが見つかりません。"));
         return false;
     }
 
@@ -1166,7 +1167,7 @@ public static class AvatarOptimizationSetup
         string targetText;
         if (!string.IsNullOrEmpty(folderPath))
         {
-            targetText = "フォルダ: " + folderPath + "\n対象Prefab数: " + count;
+            targetText = L("フォルダ: ") + folderPath + L("\n対象Prefab数: ") + count;
         }
         else if (count == 1 && names != null && names.Length == 1)
         {
@@ -1174,7 +1175,7 @@ public static class AvatarOptimizationSetup
         }
         else
         {
-            targetText = targetKind + " 数: " + count;
+            targetText = targetKind + L(" 数: ") + count;
             if (names != null && names.Length > 0 && names.Length <= 5)
             {
                 targetText += "\n" + string.Join("\n", names);
@@ -1182,13 +1183,13 @@ public static class AvatarOptimizationSetup
         }
 
         string message =
-            "次の処理を実行します。\n\n" +
-            "処理: " + options.DisplayName + "\n" +
+            L("次の処理を実行します。\n\n") +
+            L("処理: ") + options.DisplayName + "\n" +
             "DryRun: " + options.DryRun + "\n\n" +
             targetText + "\n\n" +
-            "続行しますか？";
+            L("続行しますか？");
 
-        return EditorUtility.DisplayDialog("VRC Avatar Toolkit Plus - Avatar Setup", message, "実行", "キャンセル");
+        return EditorUtility.DisplayDialog(L("アバター導入"), message, T("実行", "Run"), L("キャンセル"));
     }
 
     // ------------------------------------------------------------
@@ -1246,9 +1247,10 @@ public class AvatarOptimizationSetupWindow : EditorWindow
 
     private void OnGUI()
     {
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
         _scroll = EditorGUILayout.BeginScrollView(_scroll);
 
-        EditorGUILayout.LabelField("VRC Avatar Toolkit Plus / Avatar Setup", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("VRC Avatar Toolkit Plus / アバター導入"), EditorStyles.boldLabel);
         EditorGUILayout.Space();
 
         DrawTargetMode();
@@ -1266,14 +1268,14 @@ public class AvatarOptimizationSetupWindow : EditorWindow
 
     private void DrawTargetMode()
     {
-        EditorGUILayout.LabelField("対象", EditorStyles.boldLabel);
-        _targetMode = (AvatarOptimizationSetup.TargetMode)EditorGUILayout.EnumPopup("Mode", _targetMode);
+        EditorGUILayout.LabelField(L("対象"), EditorStyles.boldLabel);
+        _targetMode = (AvatarOptimizationSetup.TargetMode)Option(L("対象モード"), _targetMode);
 
-        if (GUILayout.Button("現在の選択を取り込む")) PullCurrentSelection();
+        if (GUILayout.Button(L("現在の選択を取り込む"))) PullCurrentSelection();
 
         if (_targetMode == AvatarOptimizationSetup.TargetMode.SelectedFolder)
         {
-            _folder = EditorGUILayout.ObjectField("Folder", _folder, typeof(DefaultAsset), false) as DefaultAsset;
+            _folder = EditorGUILayout.ObjectField(L("フォルダ"), _folder, typeof(DefaultAsset), false) as DefaultAsset;
         }
         else if (_targetMode == AvatarOptimizationSetup.TargetMode.SelectedProjectPrefabs)
         {
@@ -1287,50 +1289,50 @@ public class AvatarOptimizationSetupWindow : EditorWindow
 
     private void DrawInstallOptions()
     {
-        EditorGUILayout.LabelField("導入するもの", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("導入するもの"), EditorStyles.boldLabel);
         _addAAO = EditorGUILayout.ToggleLeft("AAO", _addAAO);
         _addLAC = EditorGUILayout.ToggleLeft("LAC", _addLAC);
         using (new EditorGUI.DisabledScope(!_addLAC))
         {
             _lacPreset = (AvatarOptimizationSetup.LacPresetMode)EditorGUILayout.EnumPopup("LAC Preset", _lacPreset);
         }
-        _addRBS = EditorGUILayout.ToggleLeft("RBS-睡眠システムVer2", _addRBS);
-        _addNade = EditorGUILayout.ToggleLeft("【赤夜式】撫で音ギミック", _addNade);
-        _dryRun = EditorGUILayout.ToggleLeft("DryRun / テストモード", _dryRun);
+        _addRBS = EditorGUILayout.ToggleLeft(L("RBS-睡眠システムVer2"), _addRBS);
+        _addNade = EditorGUILayout.ToggleLeft(L("【赤夜式】撫で音ギミック"), _addNade);
+        _dryRun = EditorGUILayout.ToggleLeft(L("DryRun / テストモード"), _dryRun);
     }
 
     private void DrawNadeOptions()
     {
         using (new EditorGUI.DisabledScope(!_addNade))
         {
-            EditorGUILayout.LabelField("撫で音オプション", EditorStyles.boldLabel);
-            _nade.InstallFootSystem = EditorGUILayout.ToggleLeft("足用システムを導入", _nade.InstallFootSystem);
-            _nade.InstallNadeShaderForHands = EditorGUILayout.ToggleLeft("手用の撫で影を導入", _nade.InstallNadeShaderForHands);
+            EditorGUILayout.LabelField(L("撫で音オプション"), EditorStyles.boldLabel);
+            _nade.InstallFootSystem = EditorGUILayout.ToggleLeft(L("足用システムを導入"), _nade.InstallFootSystem);
+            _nade.InstallNadeShaderForHands = EditorGUILayout.ToggleLeft(L("手用の撫で影を導入"), _nade.InstallNadeShaderForHands);
             using (new EditorGUI.DisabledScope(!_nade.InstallFootSystem))
             {
-                _nade.InstallNadeShaderForFeet = EditorGUILayout.ToggleLeft("足用の撫で影を導入", _nade.InstallNadeShaderForFeet);
+                _nade.InstallNadeShaderForFeet = EditorGUILayout.ToggleLeft(L("足用の撫で影を導入"), _nade.InstallNadeShaderForFeet);
             }
-            _nade.InstallNadeShaderForHead = EditorGUILayout.ToggleLeft("頭用の撫で影を導入", _nade.InstallNadeShaderForHead);
-            _nade.InstallNadeSphere = EditorGUILayout.ToggleLeft("NadeSphereを導入", _nade.InstallNadeSphere);
-            _nade.ContactRadius = EditorGUILayout.FloatField("Contact Radius", _nade.ContactRadius);
-            _nade.HeadOffsetY = EditorGUILayout.FloatField("Head Offset Y", _nade.HeadOffsetY);
+            _nade.InstallNadeShaderForHead = EditorGUILayout.ToggleLeft(L("頭用の撫で影を導入"), _nade.InstallNadeShaderForHead);
+            _nade.InstallNadeSphere = EditorGUILayout.ToggleLeft(L("NadeSphereを導入"), _nade.InstallNadeSphere);
+            _nade.ContactRadius = EditorGUILayout.FloatField(L("Contact半径"), _nade.ContactRadius);
+            _nade.HeadOffsetY = EditorGUILayout.FloatField(L("頭のYオフセット"), _nade.HeadOffsetY);
         }
     }
 
     private void DrawButtons()
     {
-        EditorGUILayout.LabelField("実行", EditorStyles.boldLabel);
-        if (GUILayout.Button("選択した設定で実行")) RunCurrent();
+        EditorGUILayout.LabelField(T("実行", "Run"), EditorStyles.boldLabel);
+        if (GUILayout.Button(L("選択した設定で実行"))) RunCurrent();
 
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("AAOのみ")) RunPreset(true, false, false, false, _lacPreset);
-        if (GUILayout.Button("LAC HQのみ")) RunPreset(false, true, false, false, AvatarOptimizationSetup.LacPresetMode.HighQuality);
-        if (GUILayout.Button("LAC Qualityのみ")) RunPreset(false, true, false, false, AvatarOptimizationSetup.LacPresetMode.Quality);
+        if (GUILayout.Button(L("AAOのみ"))) RunPreset(true, false, false, false, _lacPreset);
+        if (GUILayout.Button(L("LAC HQのみ"))) RunPreset(false, true, false, false, AvatarOptimizationSetup.LacPresetMode.HighQuality);
+        if (GUILayout.Button(L("LAC Qualityのみ"))) RunPreset(false, true, false, false, AvatarOptimizationSetup.LacPresetMode.Quality);
         EditorGUILayout.EndHorizontal();
 
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("RBSのみ")) RunPreset(false, false, true, false, _lacPreset);
-        if (GUILayout.Button("撫で音のみ")) RunPreset(false, false, false, true, _lacPreset);
+        if (GUILayout.Button(L("RBSのみ"))) RunPreset(false, false, true, false, _lacPreset);
+        if (GUILayout.Button(L("撫で音のみ"))) RunPreset(false, false, false, true, _lacPreset);
         EditorGUILayout.EndHorizontal();
 
         EditorGUILayout.BeginHorizontal();
@@ -1339,15 +1341,15 @@ public class AvatarOptimizationSetupWindow : EditorWindow
         EditorGUILayout.EndHorizontal();
 
         EditorGUILayout.BeginHorizontal();
-        if (GUILayout.Button("全部 HQ")) RunPreset(true, true, true, true, AvatarOptimizationSetup.LacPresetMode.HighQuality);
-        if (GUILayout.Button("全部 Quality")) RunPreset(true, true, true, true, AvatarOptimizationSetup.LacPresetMode.Quality);
+        if (GUILayout.Button(L("全部 HQ"))) RunPreset(true, true, true, true, AvatarOptimizationSetup.LacPresetMode.HighQuality);
+        if (GUILayout.Button(L("全部 Quality"))) RunPreset(true, true, true, true, AvatarOptimizationSetup.LacPresetMode.Quality);
         EditorGUILayout.EndHorizontal();
     }
 
     private void DrawLastResult()
     {
         if (_lastResult == null) return;
-        EditorGUILayout.LabelField("直近の結果", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(L("直近の結果"), EditorStyles.boldLabel);
         EditorGUILayout.TextArea(_lastResult.ToFullText(), GUILayout.MinHeight(160));
     }
 
@@ -1465,7 +1467,7 @@ public class AvatarOptimizationResultWindow : EditorWindow
 
     public static void Show(AvatarOptimizationSetup.BatchResult result)
     {
-        AvatarOptimizationResultWindow window = GetWindow<AvatarOptimizationResultWindow>("Avatar Setup Result");
+        AvatarOptimizationResultWindow window = GetWindow<AvatarOptimizationResultWindow>(L("アバター導入結果"));
         window._result = result;
         window.minSize = new Vector2(520, 360);
         window.Show();
@@ -1473,13 +1475,14 @@ public class AvatarOptimizationResultWindow : EditorWindow
 
     private void OnGUI()
     {
+        Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage.Title(this);
         if (_result == null)
         {
-            EditorGUILayout.LabelField("結果がありません。");
+            EditorGUILayout.LabelField(L("結果がありません。"));
             return;
         }
 
-        EditorGUILayout.LabelField(_result.DryRun ? "Dry Run Result" : "Result", EditorStyles.boldLabel);
+        EditorGUILayout.LabelField(_result.DryRun ? L("試行結果") : L("実行結果"), EditorStyles.boldLabel);
         _scroll = EditorGUILayout.BeginScrollView(_scroll);
         EditorGUILayout.TextArea(_result.ToFullText(), GUILayout.ExpandHeight(true));
         EditorGUILayout.EndScrollView();

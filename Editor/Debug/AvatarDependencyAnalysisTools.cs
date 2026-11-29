@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using UnityEngine;
 using UnityEditor;
 using System;
@@ -20,7 +21,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
     /// </summary>
     public static class AvatarDependencyAnalysisTools
     {
-        private const string WindowTitle = "VRC Avatar Toolkit Plus - 依存関係解析";
+        private static string WindowTitle => L("VRC Avatar Toolkit Plus - 依存関係解析");
 
         private const string AvatarDescriptorFullName = "VRC.SDK3.Avatars.Components.VRCAvatarDescriptor";
         private const string LLCV2ComponentTypeName = "io.github.azukimochi.LightLimitChangerComponent";
@@ -128,21 +129,21 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 new [] { "LightLimit", "Light Limit", "Changer", "MA", "Menu", "Parameter" }
             ),
             new PrefabDependencyDefinition(
-                "可愛いポーズツール",
+                L("可愛いポーズツール"),
                 new [] { "可愛い", "かわいい", "Kawaii", "Pose", "ポーズ", "8bit", "足の高さ" },
                 new [] { "可愛い", "かわいい", "Kawaii", "Pose", "Sit", "MA", "Menu", "Parameter" }
             )
         };
 
-        [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/依存関係解析/選択中アバターを解析")]
+        [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Dependencies/Scan Avatar", false, 60)]
         public static void AnalyzeSelectedAvatarDependencies()
         {
-            var report = new ReportBuilder("Selected Avatar Dependency Analysis");
+            var report = new ReportBuilder(L("選択アバターの依存関係解析"));
 
             GameObject selected = Selection.activeGameObject;
             if (selected == null)
             {
-                report.Warning("GameObjectを選択してください。アバター直下でも、アバター配下の子オブジェクトでも構いません。");
+                report.Warning(L("GameObjectを選択してください。アバター直下でも、アバター配下の子オブジェクトでも構いません。"));
                 ShowReport(report);
                 return;
             }
@@ -150,10 +151,10 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             Component descriptor = FindAvatarDescriptor(selected);
             GameObject avatarRoot = descriptor != null ? descriptor.gameObject : selected;
 
-            report.Section("解析対象");
-            report.Line($"Selected: {GetPath(selected.transform)}");
-            report.Line($"Avatar Root Guess: {GetPath(avatarRoot.transform)}");
-            report.Line($"Avatar Descriptor: {(descriptor != null ? "Found" : "Not Found / selected object used as root")}");
+            report.Section(L("解析対象"));
+            report.Line(string.Format(L("選択対象: {0}"), GetPath(selected.transform)));
+            report.Line(string.Format(L("推定アバタールート: {0}"), GetPath(avatarRoot.transform)));
+            report.Line(string.Format("Avatar Descriptor: {0}", (descriptor != null ? L("検出") : L("未検出（選択オブジェクトを起点にします）"))));
             report.Blank();
 
             AppendProjectPackageHints(report);
@@ -167,10 +168,10 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             ShowReport(report);
         }
 
-        [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/依存関係解析/Project全体を解析")]
+        [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Dependencies/Scan Project", false, 61)]
         public static void AnalyzeProjectDependencies()
         {
-            var report = new ReportBuilder("Project Dependency Analysis");
+            var report = new ReportBuilder(L("プロジェクトの依存関係解析"));
 
             AppendProjectPackageHints(report);
             AppendComponentDependencyStatus(report);
@@ -182,15 +183,15 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             ShowReport(report);
         }
 
-        [MenuItem("Tools/VRC Avatar Toolkit Plus/デバッグ/依存関係解析/選択中Prefabのシグネチャを表示")]
+        [MenuItem("Tools/VRC Avatar Toolkit Plus/Debug/Dependencies/Prefab Signature", false, 62)]
         public static void AnalyzeSelectedPrefabSignature()
         {
-            var report = new ReportBuilder("Selected Prefab Signature");
+            var report = new ReportBuilder(L("選択Prefabのシグネチャ"));
 
             GameObject selected = Selection.activeGameObject;
             if (selected == null)
             {
-                report.Warning("PrefabまたはPrefabインスタンスを選択してください。");
+                report.Warning(L("PrefabまたはPrefabインスタンスを選択してください。"));
                 ShowReport(report);
                 return;
             }
@@ -203,7 +204,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
             if (string.IsNullOrEmpty(assetPath) || !assetPath.EndsWith(".prefab", StringComparison.OrdinalIgnoreCase))
             {
-                report.Warning("選択対象からPrefab Asset Pathを取得できませんでした。Project上のPrefab、またはPrefabインスタンスを選択してください。");
+                report.Warning(L("選択対象からPrefab Asset Pathを取得できませんでした。Project上のPrefab、またはPrefabインスタンスを選択してください。"));
                 ShowReport(report);
                 return;
             }
@@ -212,20 +213,20 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             ShowReport(report);
         }
 
-        [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/依存関係解析/このアバターを解析", false, 30)]
+        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Dependencies/Scan Avatar", false, 30)]
         public static void ContextAnalyzeSelectedAvatarDependencies()
         {
             AnalyzeSelectedAvatarDependencies();
         }
 
-        [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/依存関係解析/このPrefabのシグネチャを表示", false, 31)]
+        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Dependencies/Prefab Signature", false, 31)]
         public static void ContextAnalyzeSelectedPrefabSignature()
         {
             AnalyzeSelectedPrefabSignature();
         }
 
-        [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/依存関係解析/このアバターを解析", true)]
-        [MenuItem("GameObject/VRC Avatar Toolkit Plus/デバッグ/依存関係解析/このPrefabのシグネチャを表示", true)]
+        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Dependencies/Scan Avatar", true)]
+        [MenuItem("GameObject/VRC Avatar Toolkit Plus/Debug/Dependencies/Prefab Signature", true)]
         private static bool ValidateContextNeedsGameObject()
         {
             return Selection.activeGameObject != null;
@@ -233,7 +234,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private static void AppendProjectPackageHints(ReportBuilder report)
         {
-            report.Section("VPM / Package Hints");
+            report.Section(L("VPM・パッケージの情報"));
 
             AppendTextFileMatches(report, "Packages/manifest.json");
             AppendTextFileMatches(report, "Packages/packages-lock.json");
@@ -258,7 +259,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
             if (matchedPackageJsonCount == 0)
             {
-                report.Line("Assets/Packages配下の関連 package.json は未検出、またはキーワードに一致しませんでした。");
+                report.Line(L("Assets/Packages配下の関連 package.json は未検出、またはキーワードに一致しませんでした。"));
             }
 
             report.Blank();
@@ -268,18 +269,18 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         {
             if (!File.Exists(path))
             {
-                report.Line($"{path}: not found");
+                report.Line(string.Format(L("{0}: 未検出"), path));
                 return;
             }
 
             string text = TryReadAllText(path);
-            report.Line($"{path}: found");
+            report.Line(string.Format(L("{0}: 検出済み"), path));
 
             foreach (string keyword in CollectAllPackageKeywords())
             {
                 if (text.IndexOf(keyword, StringComparison.OrdinalIgnoreCase) >= 0)
                 {
-                    report.Line($"  Match: {keyword}");
+                    report.Line(string.Format(L("  一致: {0}"), keyword));
                     AppendJsonLineContaining(report, text, keyword, "    ");
                 }
             }
@@ -287,7 +288,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private static void AppendComponentDependencyStatus(ReportBuilder report)
         {
-            report.Section("Component Type Dependency Status");
+            report.Section(L("コンポーネント型の依存関係"));
 
             foreach (var dependency in ComponentDependencies)
             {
@@ -299,19 +300,19 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     Type type = FindType(fullName);
                     if (type == null)
                     {
-                        report.Line($"[NG] Type Not Found: {fullName}");
+                        report.Line(string.Format(L("[NG] 型が見つかりません: {0}"), fullName));
                     }
                     else
                     {
                         anyFound = true;
                         AssemblyName asm = type.Assembly.GetName();
                         report.Line($"[OK] {fullName}");
-                        report.Line($"     Assembly: {asm.Name} / Version: {asm.Version}");
-                        report.Line($"     Location: {SafeAssemblyLocation(type.Assembly)}");
+                        report.Line(string.Format(L("     アセンブリ: {0} / バージョン: {1}"), asm.Name, asm.Version));
+                        report.Line(string.Format(L("     場所: {0}"), SafeAssemblyLocation(type.Assembly)));
                     }
                 }
 
-                report.Line($"Status: {(anyFound ? "Detected" : "Not Detected")}");
+                report.Line(string.Format(L("状態: {0}"), (anyFound ? L("検出済み") : L("未検出"))));
                 report.Blank();
             }
         }
@@ -319,7 +320,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private static void AppendLightLimitChangerVariantStatus(ReportBuilder report)
         {
-            report.Section("LightLimitChanger Variant Status");
+            report.Section(L("LightLimitChangerの種別"));
 
             Type v2ComponentType = FindType(LLCV2ComponentTypeName);
             Type v1SettingsType = FindType(LLCV1SettingsTypeName);
@@ -328,58 +329,58 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             MethodInfo v2SetupMethod = v2ContextMenuType?.GetMethod("Setup", BindingFlags.Public | BindingFlags.Static, null, Type.EmptyTypes, null);
             MethodInfo v1ApplyMethod = v1InstallerType?.GetMethod("ApplytoAvatar", BindingFlags.Public | BindingFlags.Static, null, new[] { typeof(MenuCommand) }, null);
 
-            report.Line("V2 Component: " + FormatTypeStatus(v2ComponentType));
-            report.Line("V2 Setup(): " + (v2SetupMethod != null ? "OK" : "NG / Method not found"));
-            report.Line("V1 Settings: " + FormatTypeStatus(v1SettingsType));
-            report.Line("V1 ApplytoAvatar(MenuCommand): " + (v1ApplyMethod != null ? "OK" : "NG / Method not found"));
+            report.Line(L("V2コンポーネント: ") + FormatTypeStatus(v2ComponentType));
+            report.Line("V2 Setup(): " + (v2SetupMethod != null ? "OK" : L("未検出 / メソッドなし")));
+            report.Line(L("V1設定: ") + FormatTypeStatus(v1SettingsType));
+            report.Line("V1 ApplytoAvatar(MenuCommand): " + (v1ApplyMethod != null ? "OK" : L("未検出 / メソッドなし")));
 
             string variant;
             if (v2ComponentType != null || v2SetupMethod != null)
-                variant = "V2 detected";
+                variant = L("V2を検出");
             else if (v1SettingsType != null || v1ApplyMethod != null)
-                variant = "V1 detected";
+                variant = L("V1を検出");
             else
-                variant = "unknown";
+                variant = T("不明", "unknown");
 
-            report.Line("Variant: " + variant);
+            report.Line(L("種別: ") + variant);
             report.Blank();
         }
 
         private static string FormatTypeStatus(Type type)
         {
-            if (type == null) return "NG / Type not found";
+            if (type == null) return L("未検出 / 型なし");
             return "OK / " + type.Assembly.GetName().Name;
         }
 
         private static void AppendLacPresetStatus(ReportBuilder report)
         {
-            report.Section("LAC Preset Enum Status");
+            report.Section(L("LACプリセットの状態"));
 
             Type enumType = FindType("dev.limitex.avatar.compressor.CompressorPreset");
             if (enumType == null)
             {
-                report.Warning("LACのCompressorPreset型が見つかりません。LAC未導入、または型名/Assembly名が変わっている可能性があります。");
+                report.Warning(L("LACのCompressorPreset型が見つかりません。LAC未導入、または型名/Assembly名が変わっている可能性があります。"));
                 report.Blank();
                 return;
             }
 
-            report.Line($"Enum Type: {enumType.FullName}");
-            report.Line($"Assembly: {enumType.Assembly.GetName().Name}");
+            report.Line(string.Format(L("列挙型: {0}"), enumType.FullName));
+            report.Line(string.Format(L("アセンブリ: {0}"), enumType.Assembly.GetName().Name));
 
             if (!enumType.IsEnum)
             {
-                report.Warning("検出したCompressorPresetはEnumではありません。LAC側の構造変更の可能性があります。");
+                report.Warning(L("検出したCompressorPresetはEnumではありません。LAC側の構造変更の可能性があります。"));
                 report.Blank();
                 return;
             }
 
             string[] names = Enum.GetNames(enumType);
-            report.Line("Enum Values: " + string.Join(", ", names));
+            report.Line(L("列挙値: ") + string.Join(", ", names));
 
             string[] expected = { "HighQuality", "Quality", "Balanced", "Aggressive", "Maximum" };
             foreach (string preset in expected)
             {
-                report.Line($"Preset {preset}: {(Array.IndexOf(names, preset) >= 0 ? "OK" : "Missing")}");
+                report.Line(string.Format(L("プリセット {0}: {1}"), preset, (Array.IndexOf(names, preset) >= 0 ? "OK" : L("欠落"))));
             }
 
             report.Blank();
@@ -387,7 +388,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private static void AppendInstalledComponentStatus(ReportBuilder report, GameObject avatarRoot)
         {
-            report.Section("Selected Avatar Component Install Status");
+            report.Section(L("選択アバターの導入済みコンポーネント"));
 
             var allComponents = avatarRoot.GetComponentsInChildren<Component>(true);
 
@@ -403,16 +404,16 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     if (!ContainsString(dependency.TypeFullNames, fullName)) continue;
 
                     count++;
-                    report.Line($"Found: {fullName} / GameObject: {GetPath(component.transform)}");
+                    report.Line(string.Format(L("検出: {0} / GameObject: {1}"), fullName, GetPath(component.transform)));
                 }
 
                 if (count == 0)
                 {
-                    report.Line("Not found in selected avatar hierarchy.");
+                    report.Line(L("選択アバターの階層内に見つかりません。"));
                 }
                 else
                 {
-                    report.Line($"Count: {count}");
+                    report.Line(string.Format(L("件数: {0}"), count));
                 }
 
                 report.Blank();
@@ -421,7 +422,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private static void AppendInstalledPrefabLikeStatus(ReportBuilder report, GameObject avatarRoot)
         {
-            report.Section("Selected Avatar Prefab-like Install Hints");
+            report.Section(L("選択アバターの導入済みPrefab候補"));
 
             Transform[] transforms = avatarRoot.GetComponentsInChildren<Transform>(true);
             Component[] components = avatarRoot.GetComponentsInChildren<Component>(true);
@@ -436,7 +437,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     if (ContainsAny(t.name, dependency.InstallSignatureKeywords))
                     {
                         nameHits++;
-                        report.Line($"Name Hit: {GetPath(t)}");
+                        report.Line(string.Format(L("一致した名前: {0}"), GetPath(t)));
                     }
                 }
 
@@ -448,15 +449,15 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     if (ContainsAny(fullName, dependency.InstallSignatureKeywords))
                     {
                         componentHits++;
-                        report.Line($"Component Hit: {fullName} / {GetPath(c.transform)}");
+                        report.Line(string.Format(L("一致したコンポーネント: {0} / {1}"), fullName, GetPath(c.transform)));
                     }
                 }
 
-                report.Line($"Name Hits: {nameHits}, Component Hits: {componentHits}");
+                report.Line(string.Format(L("名前の一致数: {0}, 一致したコンポーネント数: {1}"), nameHits, componentHits));
 
                 if (nameHits == 0 && componentHits == 0)
                 {
-                    report.Line("導入済みらしい痕跡は未検出です。ただし名前変更済みPrefabは検出できない場合があります。");
+                    report.Line(L("導入済みらしい痕跡は未検出です。ただし名前変更済みPrefabは検出できない場合があります。"));
                 }
 
                 report.Blank();
@@ -465,10 +466,10 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private static void AppendPrefabCandidateStatus(ReportBuilder report, bool quick)
         {
-            report.Section("Project Prefab Candidates");
+            report.Section(L("Project内のPrefab候補"));
 
             string[] prefabGuids = AssetDatabase.FindAssets("t:Prefab", new[] { "Assets", "Packages" });
-            report.Line($"Prefab Count: {prefabGuids.Length}");
+            report.Line(string.Format(L("Prefab数: {0}"), prefabGuids.Length));
 
             int maxSignatureDump = quick ? 3 : 12;
 
@@ -490,12 +491,12 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
                 if (candidates.Count == 0)
                 {
-                    report.Line("Project上の候補Prefabは未検出です。");
+                    report.Line(L("Project上の候補Prefabは未検出です。"));
                     report.Blank();
                     continue;
                 }
 
-                report.Line($"Candidate Count: {candidates.Count}");
+                report.Line(string.Format(L("候補数: {0}"), candidates.Count));
                 for (int i = 0; i < candidates.Count; i++)
                 {
                     string path = candidates[i];
@@ -509,7 +510,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
                 if (candidates.Count > maxSignatureDump)
                 {
-                    report.Line($"... Signature dump omitted: {candidates.Count - maxSignatureDump} prefab(s)");
+                    report.Line(string.Format(L("残り{0}件のPrefabの詳細を省略しました"), candidates.Count - maxSignatureDump));
                 }
 
                 report.Blank();
@@ -524,13 +525,13 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 prefabRoot = PrefabUtility.LoadPrefabContents(assetPath);
                 if (prefabRoot == null)
                 {
-                    report.Warning($"Prefabを開けませんでした: {assetPath}");
+                    report.Warning((ToolkitLanguage.Japanese ? $"Prefabを開けませんでした: {assetPath}" : $"Could not open prefab: {assetPath}"));
                     return;
                 }
 
                 string guid = AssetDatabase.AssetPathToGUID(assetPath);
                 report.Line($"  Prefab: {prefabRoot.name}");
-                report.Line($"  Path: {assetPath}");
+                report.Line(string.Format(L("  パス: {0}"), assetPath));
                 report.Line($"  GUID: {guid}");
 
                 var componentCounts = new SortedDictionary<string, int>();
@@ -550,14 +551,14 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                     }
                 }
 
-                report.Line($"  Component Type Count: {componentCounts.Count}");
+                report.Line(string.Format(L("  コンポーネント型の数: {0}"), componentCounts.Count));
                 int limit = fullDump ? int.MaxValue : 40;
                 int n = 0;
                 foreach (var pair in componentCounts)
                 {
                     if (n >= limit)
                     {
-                        report.Line("    ... component list omitted");
+                        report.Line(L("    残りのコンポーネントを省略"));
                         break;
                     }
                     report.Line($"    {pair.Key}: {pair.Value}");
@@ -566,21 +567,21 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
                 if (missingPaths.Count > 0)
                 {
-                    report.Line($"  Missing Components: {missingPaths.Count}");
+                    report.Line(string.Format(L("  欠落コンポーネント: {0}"), missingPaths.Count));
                     foreach (string p in missingPaths)
                     {
-                        report.Line($"    Missing at: {p}");
+                        report.Line(string.Format(L("    欠落箇所: {0}"), p));
                     }
                 }
 
-                report.Line("  Child Objects:");
+                report.Line(L("  子オブジェクト:"));
                 int childLimit = fullDump ? int.MaxValue : 60;
                 int childCount = 0;
                 foreach (var t in prefabRoot.GetComponentsInChildren<Transform>(true))
                 {
                     if (childCount >= childLimit)
                     {
-                        report.Line("    ... child list omitted");
+                        report.Line(L("    残りの子オブジェクトを省略"));
                         break;
                     }
                     report.Line($"    {GetPath(t)}");
@@ -589,7 +590,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             }
             catch (Exception ex)
             {
-                report.Warning($"Prefab解析中に例外: {assetPath} / {ex.GetType().Name}: {ex.Message}");
+                report.Warning((ToolkitLanguage.Japanese ? $"Prefab解析中に例外: {assetPath} / {ex.GetType().Name}: {ex.Message}" : $"Prefab analysis failed: {assetPath} / {ex.GetType().Name}: {ex.Message}"));
             }
             finally
             {
@@ -602,7 +603,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         private static void AppendAssemblySummary(ReportBuilder report)
         {
-            report.Section("Related Assembly Summary");
+            report.Section(L("関連アセンブリの概要"));
 
             var keywords = CollectAllPackageKeywords();
             foreach (Assembly assembly in AppDomain.CurrentDomain.GetAssemblies())
@@ -615,8 +616,8 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 string combined = name.Name + " " + location;
                 if (!ContainsAny(combined, keywords)) continue;
 
-                report.Line($"Assembly: {name.Name} / Version: {name.Version}");
-                report.Line($"Location: {location}");
+                report.Line(string.Format(L("アセンブリ: {0} / バージョン: {1}"), name.Name, name.Version));
+                report.Line(string.Format(L("場所: {0}"), location));
                 report.Blank();
             }
         }
@@ -770,7 +771,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             }
             catch
             {
-                return "<unreadable>";
+                return L("<読み取り不可>");
             }
         }
 
@@ -828,9 +829,9 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             public ReportBuilder(string title)
             {
                 Line("# " + title);
-                Line("Generated: " + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
+                Line(L("生成日時: ") + DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss"));
                 Line("Unity: " + Application.unityVersion);
-                Line("Project: " + Application.dataPath);
+                Line(L("プロジェクト: ") + Application.dataPath);
                 Blank();
             }
 
@@ -852,7 +853,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
             public void Warning(string text)
             {
-                sb.AppendLine("[Warning] " + text);
+                sb.AppendLine(L("[警告] ") + text);
                 Debug.LogWarning(text);
             }
 

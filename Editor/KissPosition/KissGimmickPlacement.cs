@@ -1,3 +1,4 @@
+using static Akiiray.VRCAvatarToolkitPlus.Editor.ToolkitLanguage;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -38,7 +39,8 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
 
         internal static List<KissGimmickPlacement> Find(VRCAvatarDescriptor avatar, out int incomplete)
         {
-            var all = avatar.GetComponentsInChildren<Transform>(true);
+            var all = avatar.GetComponentsInChildren<Transform>(true)
+                .Where(t => t.GetComponentInParent<VRCAvatarDescriptor>(true) == avatar).ToArray();
             var head = KissFaceAnalysis.Head(avatar);
             var components = all.SelectMany(t => t.GetComponents<Component>())
                 .Where(c => c && (c.GetType().Name == "VRCContactSender" || c.GetType().Name == "VRCContactReceiver")).ToArray();
@@ -46,19 +48,14 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             foreach (var c in components)
             {
                 var data = new SerializedObject(c);
-                var tags = data.FindProperty("collisionTags");
-                if (tags == null) continue;
-                var values = Enumerable.Range(0, tags.arraySize).Select(i => tags.GetArrayElementAtIndex(i).stringValue).ToArray();
-                bool sound = c.GetType().Name == "VRCContactReceiver" && data.FindProperty("parameter")?.stringValue == "KissSFX";
-                bool real = c.GetType().Name == "VRCContactSender" && values.Contains(MouthTag);
-                if (!sound && !real) continue;
-                if (sound && !values.Contains("Head")) continue;
+                bool sound = c.GetType().Name == "VRCContactReceiver";
+                if (!Primary(c, sound)) continue;
                 Transform move = sound ? c.transform : FindRealRoot(c.transform, avatar.transform, head);
                 var item = new KissGimmickPlacement { Sound = sound, Contact = c, Move = move };
                 results.Add(item);
-                if (!move)
+                if (!move || move == avatar.transform || !move.parent)
                 {
-                    item.Problem = "RealKiss の移動ルートを安全に特定できません。";
+                    item.Problem = L("RealKiss の移動ルートを安全に特定できません。");
                     continue;
                 }
                 var position = data.FindProperty("position");
@@ -68,13 +65,13 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 var customRoot = data.FindProperty("rootTransform")?.objectReferenceValue;
                 if (customRoot && customRoot != c.transform)
                 {
-                    item.Problem = "Contact が別の Root Transform を参照しています。";
+                    item.Problem = L("Contact が別の Root Transform を参照しています。");
                     continue;
                 }
                 if (position == null || rotation == null || radius == null || shape == null ||
                     (shape.intValue != 0 && shape.intValue != 1) || radius.floatValue <= 0)
                 {
-                    item.Problem = "Contact の形状または設定を識別できません。";
+                    item.Problem = L("Contact の形状または設定を識別できません。");
                     continue;
                 }
                 item.Offset = position.vector3Value;
@@ -84,35 +81,49 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
                 item.Shape = shape.intValue;
 
                 if (!head || (!move.IsChildOf(head) && !(sound && HasHeadProxy(move))))
-                    item.Problem = "Head への追従を確認できません。";
+                    item.Problem = L("Head への追従を確認できません。");
                 if (!sound) continue;
 
-                var constraints = move.parent.GetComponentsInChildren<ParentConstraint>(true)
-                    .Where(x => x.sourceCount > 0 && GetSourcesReference(x, move) &&
-                        x.GetComponentInChildren<AudioSource>(true)).ToArray();
-                if (constraints.Length == 1)
-                {
-                    item.Constraint = constraints[0];
-                    item.Audio = constraints[0].transform;
-                    var constraint = item.Constraint;
-                    if (constraint.enabled && constraint.constraintActive &&
-                        (constraint.sourceCount != 1 || constraint.GetSource(0).weight < .999f || constraint.weight < .999f ||
-                            constraint.translationAxis != (Axis.X | Axis.Y | Axis.Z)))
-                        item.Problem = "音源の Parent Constraint が単一ソースの完全な位置追従になっていません。";
-                }
-                else
-                {
-                    item.Problem = "CenterOfHead を参照する音源を一意に特定できません。";
-                }
+                InspectAudio(item);
             }
             foreach (var duplicates in results.Where(x => x.Move).GroupBy(x => x.Move).Where(g => g.Count() > 1))
-                foreach (var item in duplicates) item.Problem = "同じ移動対象に複数の主 Contact が存在します。";
+                foreach (var item in duplicates) item.Problem = L("同じ移動対象に複数の主 Contact が存在します。");
             var rootSet = new HashSet<Transform>();
             foreach (var item in results)
                 for (var t = item.Contact.transform; t && t != avatar.transform; t = t.parent)
                     rootSet.Add(t);
-            incomplete = all.Count(t => !rootSet.Contains(t) && (Source(t, RealAsset) || Source(t, SoundAsset)));
+            incomplete = all.Count(t => !rootSet.Contains(t) && (Source(t, RealAsset) || Source(t, SoundAsset) || Source(t, KissInstallation.Sound)));
             return results;
+        }
+
+        internal static void InspectAudio(KissGimmickPlacement item)
+        {
+            var constraints = item.Move.parent.GetComponentsInChildren<ParentConstraint>(true)
+                .Where(x => x.sourceCount > 0 && GetSourcesReference(x, item.Move) &&
+                    x.GetComponentInChildren<AudioSource>(true)).ToArray();
+            if (constraints.Length == 1)
+            {
+                item.Constraint = constraints[0];
+                item.Audio = constraints[0].transform;
+                var constraint = item.Constraint;
+                if (constraint.enabled && constraint.constraintActive &&
+                    (constraint.sourceCount != 1 || constraint.GetSource(0).weight < .999f || constraint.weight < .999f ||
+                        constraint.translationAxis != (Axis.X | Axis.Y | Axis.Z)))
+                    item.Problem = L("音源の Parent Constraint が単一ソースの完全な位置追従になっていません。");
+            }
+            else
+            {
+                item.Problem = L("CenterOfHead を参照する音源を一意に特定できません。");
+            }
+        }
+
+        internal static bool Primary(Component c, bool sound)
+        {
+            if (!c || c.GetType().Name != (sound ? "VRCContactReceiver" : "VRCContactSender")) return false;
+            var data = new SerializedObject(c);
+            var tags = data.FindProperty("collisionTags");
+            return tags != null && (!sound || data.FindProperty("parameter")?.stringValue == "KissSFX") &&
+                Enumerable.Range(0, tags.arraySize).Any(i => tags.GetArrayElementAtIndex(i).stringValue == (sound ? "Head" : MouthTag));
         }
 
         private static bool GetSourcesReference(ParentConstraint constraint, Transform target)
@@ -122,7 +133,7 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
             return false;
         }
 
-        private static bool HasHeadProxy(Transform t)
+        internal static bool HasHeadProxy(Transform t)
         {
             var proxy = t.GetComponents<Component>().FirstOrDefault(c => c && c.GetType().FullName ==
                 "nadena.dev.modular_avatar.core.ModularAvatarBoneProxy");
@@ -172,13 +183,13 @@ namespace Akiiray.VRCAvatarToolkitPlus.Editor
         {
             Vector3 delta = target - Center;
             bool follows = Constraint && Constraint.enabled && Constraint.constraintActive;
-            Undo.RecordObject(Move, "Kissギミック位置調整");
+            Undo.RecordObject(Move, L("Kissギミック位置調整"));
             Move.position += delta;
             PrefabUtility.RecordPrefabInstancePropertyModifications(Move);
             // 有効な Constraint は CenterOfHead と一緒に追従し、既存のオフセットを保持する。
             if (Audio && !follows && !Audio.IsChildOf(Move))
             {
-                Undo.RecordObject(Audio, "Kissギミック位置調整");
+                Undo.RecordObject(Audio, L("Kissギミック位置調整"));
                 Audio.position += delta;
                 PrefabUtility.RecordPrefabInstancePropertyModifications(Audio);
             }
