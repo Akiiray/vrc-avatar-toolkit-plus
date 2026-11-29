@@ -1,19 +1,40 @@
 # 変更履歴
 
-## v0.3.0 - 開発中
+## v0.3.0 - 2026-11-29
 
 ### Added
 
-- メニューを用途別に整理し、Languageから日本語・英語を選択できます。
-- 専用のKiss Gimmick Setupで複数アバターへの導入と自動位置調整、詳細ウィンドウでXYZの相対調整ができます。
+#### Kiss Gimmick Setup
 
-- 導入済みのRealKissSystemとJustKissSFXを調整する専用ウィンドウを追加しました。
-- 複数Visemeを使った位置推定、Scene Viewのプレビュー、微調整、一括適用とUndo／Redoに対応しました。
+- インポート済みのRealKissSystemとJustKissSFXを検出し、Hierarchyの複数アバターへ自動導入・位置調整できます。
+- 自動調整の可否を事前に確認できます。推定に失敗した場合は、設定に応じてPrefabのみを導入できます。
+- 重複導入を防止し、選択したギミックを削除して入れ直せます。RKSActivatorは右人差し指の末節へ導入できます。
+- 導入結果から詳細位置調整ウィンドウを開けます。
+
+#### Kiss Gimmick Position Adjuster
+
+- 現在の顔メッシュと複数のVisemeから配置を推定し、XYZ相対位置を数値、スライダー、増減ボタン、Scene Viewハンドルで微調整できます。
+- JustKissSFXは鼻先、鼻と口の中点、口元を基準にできます。
+- Contact範囲と音源をプレビューできます。推定位置へのリセット、適用済み位置への復帰、プレビュー解除、一括適用とUndo／Redoに対応します。
+
+### Changed
+
+- Toolsメニューを用途別に再編し、Avatar Settings、Prefab & Material Copy、Avatar Repair、Quick Setup、Debugに既存機能を整理しました。
+- Toolkitの表示をLanguageメニューで日本語・英語に切り替えられます。初期言語は日本語で、選択はEditorのユーザー設定に保存します。
+- アバター導入とKissギミック導入でHierarchyの対象枠の操作を共通化しました。位置調整は1体ずつ操作できます。
+
+### Fixed
+
+- Kissギミックのプレビュー時に標準GizmosとContactワイヤーが二重表示される問題を抑制しました。
+- Unityの.metaファイルとGitの除外規則を整備しました。
 
 ### Notes
 
-- 負・非一様スケールや有効なVisemeが不足する場合は自動調整を停止します。
-- Unityでの手動操作とVRChat実機でのContact発火・音源追従は未検証です。
+- 0.3.0-preview.4でユーザーによる動作確認が完了しました。
+- RealKissSystem 1.4.0 MA版、JustKissSFX 1.11 MA版（通常／WD Off）に対応します。商用アセットは別途入手し、プロジェクトへインポートしてください。
+- Kissギミックは専用ウィンドウからHierarchy上のアバターに導入します。Toolkit SetupとQuick Setupには含まれません。
+- 負・非一様スケールやViseme不足などで、自動調整できない場合があります。
+- VRChat内のContact発火や音の聞こえ方は、使用するアバターと環境で確認してください。
 
 ## v0.2.18 - 2026-10-14
 

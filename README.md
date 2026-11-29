@@ -75,7 +75,7 @@ BlendShape NormalsはSDK Auto Fix相当のLegacy有効化（初期値）、Impor
 
 ## Kissギミック導入・位置調整
 
-`Avatar Setup > Kiss Gimmick Setup` で、選択したHierarchyアバターにRealKiss・JustKissSFXのMA版Prefabを導入できます。通常のToolkit SetupとQuick Setupは独立しています。`Language > 日本語 / English` で各ウィンドウの表示言語を選択できます。
+`Avatar Setup > Kiss Gimmick Setup` で、選択したHierarchyアバターにRealKiss・JustKissSFXのMA版Prefabを導入できます。RKSActivatorは右人差し指の末節に導入できます。通常のToolkit SetupとQuick Setupは独立しています。`Language > 日本語 / English` で各ウィンドウの表示言語を選択できます。
 
 導入済みの RealKissSystem・JustKissSFX の位置を推定し、Scene View で確認・微調整してから適用できます。 [操作・対応構成](Documentation~/KissPositionAdjuster.md)
 

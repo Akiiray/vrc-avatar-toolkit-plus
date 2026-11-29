@@ -1,6 +1,6 @@
 # Kissギミック位置調整
 
-導入済みのRealKissSystemとJustKissSFXの位置を、アバターの現在の顔形状から推定します。商用アセットは別途入手し、先にアバターへ導入してください。初期対応はRealKissSystem 1.4.0のMA版とJustKissSFX 1.11のMA版（通常／WD Off）です。移動ルートと追従構造を確認できる構成を対象にします。
+導入済みのRealKissSystemとJustKissSFXの位置を、アバターの現在の顔形状から推定します。商用アセットは別途入手し、プロジェクトへインポートしてください。アバターへの導入には下記のKiss Gimmick Setupを使えます。初期対応はRealKissSystem 1.4.0のMA版とJustKissSFX 1.11のMA版（通常／WD Off）です。移動ルートと追従構造を確認できる構成を対象にします。
 
 ## 導入
 
